@@ -76,11 +76,7 @@
 
   /* Tarjetas */
   .lv-card { position: relative; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--lv-r); padding: var(--cds-pad-lg); min-width: 0; display: grid; gap: var(--cds-gap-sm); align-content: start; box-shadow: var(--lv-shadow); }
-  .lv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
-  .lv-kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 30px; }
   .lv-kpi-label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); line-height: 1.4; }
-  .lv-kpi-logo, .lv-kpi-logos img { width: 30px; height: 30px; object-fit: contain; flex: none; }
-  .lv-kpi-logos { display: inline-flex; gap: 2px; flex: none; }
   .lv-kpi-value { margin: 0; font-family: var(--lv-numf); font-weight: 700; font-size: 40px; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .lv-kpi-value.lv-kpi-text { font-family: var(--lv-cond); font-size: 26px; line-height: 1.15; }
   .lv-kpi-foot { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
@@ -124,9 +120,6 @@
   .lv-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: middle; white-space: nowrap; }
   .lv-table tr:last-child td { border-bottom: 0; }
   .lv-table .lv-num { text-align: right; }
-  .lv-table .lv-strong td { background: var(--lv-hl); font-weight: 600; border-bottom-color: transparent; }
-  .lv-table .lv-strong td:first-child { border-radius: 10px 0 0 10px; }
-  .lv-table .lv-strong td:last-child { border-radius: 0 10px 10px 0; }
   .lv-team { display: inline-flex; align-items: center; gap: 8px; }
   .lv-team .lv-ico { width: 22px; height: 22px; object-fit: contain; flex: none; }
   .lv-team .lv-ico + .lv-ico { margin-left: -5px; }
@@ -233,6 +226,7 @@
   .lv-foot-logo { color: #fff; height: 26px; }
 
   @container (max-width: 560px) {
+    .lv-table-meter .lv-meter { display: block; margin: 5px 0 0; }
     .lv-hero { padding: 20px 18px 62px; border-radius: 18px; }
     .lv-hero .lv-ball { width: 250px; height: 250px; right: -90px; top: -100px; }
     .lv-brand-head { height: 20px; }
@@ -260,53 +254,7 @@
     <div class="lv-seam" data-draw="costura" data-fill="bg" aria-hidden="true"></div>
   </header>
 
-  <section class="lv-kpis" id="resumen">
-    <div class="lv-card" id="kpi-tiburones">
-      <div class="lv-kpi-top"><p class="lv-kpi-label">Tiburones llega al Round Robin</p><img class="lv-kpi-logo" data-logo="5ac111" alt="" aria-hidden="true"></div>
-      <p class="lv-kpi-value lv-grad"><span data-draw="kpi-tib" class="dash-skeleton">—</span></p>
-      <p class="lv-kpi-foot">Directo o ganando la Serie del Comodín</p>
-    </div>
-    <div class="lv-card" id="kpi-extra">
-      <div class="lv-kpi-top"><p class="lv-kpi-label">Juego extra por el 6.º puesto</p></div>
-      <p class="lv-kpi-value lv-grad"><span data-draw="kpi-extra" class="dash-skeleton">—</span></p>
-      <p class="lv-kpi-foot">Probabilidad de que haga falta</p>
-    </div>
-    <div class="lv-card" id="kpi-comodin">
-      <div class="lv-kpi-top"><p class="lv-kpi-label">Serie del Comodín más probable</p><span class="lv-kpi-logos" data-draw="kpi-com-logos" aria-hidden="true"></span></div>
-      <p class="lv-kpi-value lv-kpi-text"><span data-draw="kpi-com-serie" class="dash-skeleton">—</span></p>
-      <p class="lv-kpi-foot"><span data-draw="kpi-com-prob" class="dash-skeleton">—</span> de probabilidad (6.º @ 5.º)</p>
-    </div>
-    <div class="lv-card" id="kpi-proximo">
-      <div class="lv-kpi-top"><p class="lv-kpi-label">Próximo juego de Tiburones</p><span class="lv-kpi-logos" data-draw="kpi-prox-logos" aria-hidden="true"></span></div>
-      <p class="lv-kpi-value lv-kpi-text"><span data-draw="kpi-prox-juego" class="dash-skeleton">—</span></p>
-      <p class="lv-kpi-foot"><span data-draw="kpi-prox-fecha" class="dash-skeleton">—</span> · <span data-draw="kpi-prox-prob" class="dash-skeleton">—</span> de probabilidad de ganar</p>
-    </div>
-  </section>
-
-  <section class="lv-card" id="camino">
-    <h2 class="lv-h2">Camino al Round Robin</h2>
-    <p class="lv-desc">Dónde termina cada equipo la ronda eliminatoria. Los cuatro primeros van directo al Round Robin; el 5.º y el 6.º juegan la Serie del Comodín por el último cupo.</p>
-    <ul class="lv-legend">
-      <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Round Robin directo (1.º–4.º)</li>
-      <li><span class="lv-sw" style="background: var(--lv-c2)"></span>Comodín como 5.º</li>
-      <li><span class="lv-sw" style="background: var(--lv-c3)"></span>Comodín como 6.º</li>
-      <li><span class="lv-sw" style="background: var(--lv-muted)"></span>Eliminado (7.º–8.º)</li>
-    </ul>
-    <div class="lv-chart dash-skeleton" data-draw="camino"></div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-  </section>
-
-  <section class="lv-card" id="rr-total">
-    <h2 class="lv-h2">Probabilidad total de llegar al Round Robin</h2>
-    <p class="lv-desc">Suma de la clasificación directa y de ganar la Serie del Comodín (máximo 2 juegos en casa del 5.º, que pasa con una victoria; el 6.º necesita ganar los dos).</p>
-    <ul class="lv-legend">
-      <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Directo</li>
-      <li><span class="lv-sw" style="background: var(--lv-c2)"></span>Ganando el Comodín</li>
-    </ul>
-    <div class="lv-chart dash-skeleton" data-draw="rrtotal"></div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-  </section>
-
+  <!-- Resultados de la última jornada -->
   <section class="lv-card" id="resultados">
     <h2 class="lv-h2"><span>Resultados del <span data-draw="res-dia">—</span></span></h2>
     <p class="lv-desc">Marcadores de la última jornada y cómo cambió la probabilidad de cada equipo: antes, con los resultados hasta el <span data-draw="res-ref">—</span>, y ahora. R: carreras, H: hits, E: errores. G, P y S: lanzador ganador, perdedor y salvado.</p>
@@ -314,6 +262,7 @@
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
+  <!-- Tabla de posiciones -->
   <section class="lv-card" id="tabla-posiciones">
     <h2 class="lv-h2">Tabla de posiciones</h2>
     <div class="lv-tablewrap">
@@ -346,13 +295,9 @@
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
-  <section class="lv-card" id="por-definir">
-    <h2 class="lv-h2"><span>Qué se puede definir el <span data-draw="jornada-dia">—</span></span></h2>
-    <p class="lv-desc">Lo que queda matemáticamente decidido según quién gane. No es una probabilidad: se revisan todos los finales posibles, con los desempates del reglamento.</p>
-    <div class="lv-ifs dash-skeleton" data-draw="definir"></div>
-    <h3 class="lv-sub-h" id="sin-decidir">Lo que esa jornada no puede decidir</h3>
-    <div data-draw="abiertos"></div>
-    <h3 class="lv-sub-h" id="juegos-jornada">Los juegos de la jornada</h3>
+  <!-- Próxima jornada: juegos y lo que se define -->
+  <section class="lv-card" id="proxima-jornada">
+    <h2 class="lv-h2"><span>Próxima jornada: <span data-draw="jornada-dia">—</span></span></h2>
     <p class="lv-desc">Visitante @ home club, hora de Venezuela.</p>
     <div class="lv-tablewrap">
       <table class="lv-table">
@@ -360,9 +305,143 @@
         <tbody data-draw="jornada"></tbody>
       </table>
     </div>
+    <h3 class="lv-sub-h" id="por-definir">Qué se puede definir ese día</h3>
+    <p class="lv-desc">Lo que queda matemáticamente decidido según quién gane. No es una probabilidad: se revisan todos los finales posibles, con los desempates del reglamento.</p>
+    <div class="lv-ifs dash-skeleton" data-draw="definir"></div>
+    <h3 class="lv-sub-h" id="sin-decidir">Lo que esa jornada no puede decidir</h3>
+    <div data-draw="abiertos"></div>
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
+  <!-- Carrusel general -->
+  <section class="lv-card" id="camino">
+    <h2 class="lv-h2">Camino al Round Robin</h2>
+    <p class="lv-desc">Dónde termina cada equipo la ronda eliminatoria. Los cuatro primeros van directo al Round Robin; el 5.º y el 6.º juegan la Serie del Comodín por el último cupo.</p>
+    <ul class="lv-legend">
+      <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Round Robin directo (1.º–4.º)</li>
+      <li><span class="lv-sw" style="background: var(--lv-c2)"></span>Comodín como 5.º</li>
+      <li><span class="lv-sw" style="background: var(--lv-c3)"></span>Comodín como 6.º</li>
+      <li><span class="lv-sw" style="background: var(--lv-muted)"></span>Eliminado (7.º–8.º)</li>
+    </ul>
+    <div class="lv-chart dash-skeleton" data-draw="camino"></div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <section class="lv-card" id="rr-total">
+    <h2 class="lv-h2">Probabilidad total de llegar al Round Robin</h2>
+    <p class="lv-desc">Suma de la clasificación directa y de ganar la Serie del Comodín (máximo 2 juegos en casa del 5.º, que pasa con una victoria; el 6.º necesita ganar los dos).</p>
+    <ul class="lv-legend">
+      <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Directo</li>
+      <li><span class="lv-sw" style="background: var(--lv-c2)"></span>Ganando el Comodín</li>
+    </ul>
+    <div class="lv-chart dash-skeleton" data-draw="rrtotal"></div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <section class="lv-card" id="serie-comodin">
+    <h2 class="lv-h2">Serie del Comodín</h2>
+    <p class="lv-desc">6.º @ 5.º. Máximo dos juegos, ambos en casa del 5.º: le basta una victoria; el 6.º necesita ganar los dos.</p>
+    <div class="lv-grid2">
+      <div id="comodin-pares-box">
+        <h3 class="lv-sub-h" id="comodin-pares">Emparejamientos más probables</h3>
+        <div class="lv-chart dash-skeleton" data-draw="comodin"></div>
+      </div>
+      <div id="comodin-via-box">
+        <h3 class="lv-sub-h" id="comodin-via">Quién se lleva ese último cupo</h3>
+        <div class="lv-chart dash-skeleton" data-draw="comodin-via"></div>
+      </div>
+    </div>
+    <h3 class="lv-sub-h" id="comodin-puesto">Lo que vale terminar 5.º en vez de 6.º</h3>
+    <p class="lv-desc">Probabilidad de ganar la serie según el puesto con el que se llega a ella. Una raya indica que el equipo no puede llegar en ese puesto.</p>
+    <div class="lv-tablewrap">
+      <table class="lv-table lv-table-meter">
+        <thead><tr><th>Equipo</th><th>Si termina 5.º</th><th>Si termina 6.º</th></tr></thead>
+        <tbody data-draw="comodin-puesto"></tbody>
+      </table>
+    </div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <section class="lv-card" id="juego-extra">
+    <h2 class="lv-h2">Juego extra por el 6.º puesto</h2>
+    <div class="lv-big"><span class="lv-big-n lv-grad dash-skeleton" data-draw="extra-total">—</span><span class="lv-big-t">de probabilidad de que haga falta</span></div>
+    <p class="lv-desc">Enfrentamientos más probables, visitante @ home club. Es home club el mejor posicionado según los criterios de desempate.</p>
+    <div class="lv-chart dash-skeleton" data-draw="extra"></div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <section class="lv-card" id="posiciones">
+    <h2 class="lv-h2">Distribución de la posición final</h2>
+    <p class="lv-desc">Porcentaje de simulaciones en que cada equipo termina en cada puesto. Cuanto más intenso el color, más probable.</p>
+    <div class="lv-chart dash-skeleton" data-draw="heatmap"></div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <section class="lv-card" id="numeros-magicos">
+    <h2 class="lv-h2">Números mágicos</h2>
+    <p class="lv-desc">Cuántos de sus juegos restantes tiene que ganar (o perder) cada equipo para asegurar (o perder) su lugar, pase lo que pase con los demás y contando como perdido cualquier desempate. Calculado con el calendario exacto.</p>
+    <div class="lv-tablewrap">
+      <table class="lv-table">
+        <thead>
+          <tr>
+            <th>Equipo</th>
+            <th class="lv-num">Quedan</th>
+            <th>Victorias para el RR directo</th>
+            <th>Victorias para asegurar el Comodín</th>
+            <th>Derrotas que lo sacan del RR directo</th>
+            <th>Derrotas que lo eliminan de todo</th>
+          </tr>
+        </thead>
+        <tbody data-draw="magicos"></tbody>
+      </table>
+    </div>
+    <ul class="lv-notes">
+      <li>“Necesita ayuda”: ni ganando todos sus juegos lo asegura por sí solo; depende también de otros resultados.</li>
+      <li>“Depende de rivales”: aunque pierda todos sus juegos, todavía hay combinaciones que lo mantienen con vida.</li>
+    </ul>
+    <ul class="lv-notes" data-draw="magicos-notas"></ul>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <details class="lv-card lv-details" id="tabla-completa">
+    <summary>Ver todas las probabilidades en tabla</summary>
+    <div class="lv-tablewrap">
+      <table class="lv-table">
+        <thead>
+          <tr>
+            <th>Equipo</th>
+            <th class="lv-num">G</th>
+            <th class="lv-num">P</th>
+            <th class="lv-num">Victorias proyectadas</th>
+            <th class="lv-num">RR directo</th>
+            <th class="lv-num">5.º</th>
+            <th class="lv-num">6.º</th>
+            <th class="lv-num">Eliminado</th>
+            <th class="lv-num">Juega juego extra</th>
+            <th class="lv-num">Gana el Comodín</th>
+            <th class="lv-num">RR total</th>
+          </tr>
+        </thead>
+        <tbody data-draw="tabla"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="lv-card lv-details" id="metodo">
+    <summary>Cómo se calcula</summary>
+    <ul>
+      <li>Se simula el resto de la ronda eliminatoria juego por juego, con el calendario real, muchas veces. Cada probabilidad es el porcentaje de simulaciones en que ocurre.</li>
+      <li>La fuerza de cada equipo mezcla, a partes iguales, su temporada completa y sus últimos 15 juegos. En los dos casos cuentan el récord y las carreras anotadas y permitidas, ajustados hacia .500 porque las muestras son cortas. El home club gana el 55% de los juegos entre equipos parejos (en 2026/27 los home clubs ganan cerca del 57%).</li>
+      <li>La forma reciente y el 55% de localía entraron con los datos del 17/12/2026. En la evolución día a día, las fechas anteriores usan el modelo de antes (sin forma reciente y con 54,5% de localía), así que parte del cambio de ese día viene del modelo.</li>
+      <li>Desempates según el reglamento: del 1.º al 4.º por criterios (primero, quién llegó antes a su total de victorias); los empates por el 6.º puesto, y por el 5.º cuando dejan a alguien fuera, se juegan en el terreno.</li>
+      <li>La serie particular entre equipos parte de los resultados reales y se va sumando con cada juego simulado. Si después de ella sigue el empate, deciden las carreras, como dice el reglamento: primero las de los juegos entre los empatados y luego las de toda la temporada. Cuentan los marcadores reales de los juegos ya jugados; a los que faltan se les da uno de los marcadores de esta temporada. Este desempate entró con los datos del 21/12/2026; antes esos empates se sorteaban, así que una pequeña parte del cambio de ese día viene de la regla.</li>
+      <li>Lo que se puede definir en cada jornada tampoco es una simulación: se recorren todos los finales posibles, con los desempates, y solo aparece lo que se cumple en todos ellos.</li>
+      <li>La efectividad por inning sale de las estadísticas públicas de MLB sobre la LVBP; no interviene en las probabilidades.</li>
+      <li>Los números mágicos no son simulaciones: se calculan revisando todas las combinaciones posibles de resultados. Un 100% en las gráficas significa que no hubo ningún caso contrario en las simulaciones, no que esté matemáticamente asegurado.</li>
+    </ul>
+  </details>
+
+  <!-- Duelo por los cupos directos -->
   <section class="lv-card" id="cupos-directos">
     <h2 class="lv-h2"><span>La pelea por <span data-draw="cupos-titulo">—</span></span></h2>
     <p class="lv-desc">Probabilidad de quedar entre los cuatro primeros de los equipos que todavía la pelean, según cuántos de sus juegos restantes ganen. En cada casilla, el récord con el que terminaría; debajo, la probabilidad de que gane exactamente esa cantidad. Cuanto más intenso el color, más probable.</p>
@@ -397,63 +476,15 @@
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
-  <div class="lv-grid2">
-    <section class="lv-card" id="juego-extra">
-      <h2 class="lv-h2">Juego extra por el 6.º puesto</h2>
-      <div class="lv-big"><span class="lv-big-n lv-grad dash-skeleton" data-draw="extra-total">—</span><span class="lv-big-t">de probabilidad de que haga falta</span></div>
-      <p class="lv-desc">Enfrentamientos más probables, visitante @ home club. Es home club el mejor posicionado según los criterios de desempate.</p>
-      <div class="lv-chart dash-skeleton" data-draw="extra"></div>
-      <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-    </section>
-    <section class="lv-card" id="serie-comodin">
-      <h2 class="lv-h2">Serie del Comodín más probable</h2>
-      <p class="lv-desc">6.º @ 5.º. Ambos juegos se juegan en casa del 5.º.</p>
-      <div class="lv-chart dash-skeleton" data-draw="comodin"></div>
-      <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-    </section>
-  </div>
-
-  <div class="lv-grid2">
-    <section class="lv-card" id="evolucion-general">
-      <h2 class="lv-h2">Evolución día a día</h2>
-      <p class="lv-desc">Probabilidad de cada equipo de llegar al Round Robin en cada actualización. En cada recuadro, su línea en azul y el resto de la liga en gris, con la misma escala de 0% a 100% (punteado, el 50%). Junto al valor actual, el cambio en puntos desde la actualización anterior.</p>
-      <div class="lv-chart dash-skeleton" data-draw="evolucion-liga"></div>
-      <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-    </section>
-    <section class="lv-card" id="posiciones">
-      <h2 class="lv-h2">Distribución de la posición final</h2>
-      <p class="lv-desc">Porcentaje de simulaciones en que cada equipo termina en cada puesto. Cuanto más intenso el color, más probable.</p>
-      <div class="lv-chart dash-skeleton" data-draw="heatmap"></div>
-      <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-    </section>
-  </div>
-
-  <section class="lv-card" id="numeros-magicos">
-    <h2 class="lv-h2">Números mágicos</h2>
-    <p class="lv-desc">Cuántos de sus juegos restantes tiene que ganar (o perder) cada equipo para asegurar (o perder) su lugar, pase lo que pase con los demás y contando como perdido cualquier desempate. Calculado con el calendario exacto.</p>
-    <div class="lv-tablewrap">
-      <table class="lv-table">
-        <thead>
-          <tr>
-            <th>Equipo</th>
-            <th class="lv-num">Quedan</th>
-            <th>Victorias para el RR directo</th>
-            <th>Victorias para asegurar el Comodín</th>
-            <th>Derrotas que lo sacan del RR directo</th>
-            <th>Derrotas que lo eliminan de todo</th>
-          </tr>
-        </thead>
-        <tbody data-draw="magicos"></tbody>
-      </table>
-    </div>
-    <ul class="lv-notes">
-      <li>“Necesita ayuda”: ni ganando todos sus juegos lo asegura por sí solo; depende también de otros resultados.</li>
-      <li>“Depende de rivales”: aunque pierda todos sus juegos, todavía hay combinaciones que lo mantienen con vida.</li>
-    </ul>
-    <ul class="lv-notes" data-draw="magicos-notas"></ul>
+  <!-- Evolución de las probabilidades -->
+  <section class="lv-card" id="evolucion-general">
+    <h2 class="lv-h2">Evolución día a día</h2>
+    <p class="lv-desc">Probabilidad de cada equipo de llegar al Round Robin en cada actualización. En cada recuadro, su línea en azul y el resto de la liga en gris, con la misma escala de 0% a 100% (punteado, el 50%). Junto al valor actual, el cambio en puntos desde la actualización anterior.</p>
+    <div class="lv-chart dash-skeleton" data-draw="evolucion-liga"></div>
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
+  <!-- Especial Tiburones -->
   <section class="lv-card lv-focus" id="tiburones">
     <div class="lv-band">
       <div class="lv-ball" data-draw="pelota" aria-hidden="true"></div>
@@ -546,44 +577,6 @@
       <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
     </div>
   </section>
-
-  <details class="lv-card lv-details" id="tabla-completa">
-    <summary>Ver todas las probabilidades en tabla</summary>
-    <div class="lv-tablewrap">
-      <table class="lv-table">
-        <thead>
-          <tr>
-            <th>Equipo</th>
-            <th class="lv-num">G</th>
-            <th class="lv-num">P</th>
-            <th class="lv-num">Victorias proyectadas</th>
-            <th class="lv-num">RR directo</th>
-            <th class="lv-num">5.º</th>
-            <th class="lv-num">6.º</th>
-            <th class="lv-num">Eliminado</th>
-            <th class="lv-num">Juega juego extra</th>
-            <th class="lv-num">Gana el Comodín</th>
-            <th class="lv-num">RR total</th>
-          </tr>
-        </thead>
-        <tbody data-draw="tabla"></tbody>
-      </table>
-    </div>
-  </details>
-
-  <details class="lv-card lv-details" id="metodo">
-    <summary>Cómo se calcula</summary>
-    <ul>
-      <li>Se simula el resto de la ronda eliminatoria juego por juego, con el calendario real, muchas veces. Cada probabilidad es el porcentaje de simulaciones en que ocurre.</li>
-      <li>La fuerza de cada equipo mezcla, a partes iguales, su temporada completa y sus últimos 15 juegos. En los dos casos cuentan el récord y las carreras anotadas y permitidas, ajustados hacia .500 porque las muestras son cortas. El home club gana el 55% de los juegos entre equipos parejos (en 2026/27 los home clubs ganan cerca del 57%).</li>
-      <li>La forma reciente y el 55% de localía entraron con los datos del 17/12/2026. En la evolución día a día, las fechas anteriores usan el modelo de antes (sin forma reciente y con 54,5% de localía), así que parte del cambio de ese día viene del modelo.</li>
-      <li>Desempates según el reglamento: del 1.º al 4.º por criterios (primero, quién llegó antes a su total de victorias); los empates por el 6.º puesto, y por el 5.º cuando dejan a alguien fuera, se juegan en el terreno.</li>
-      <li>La serie particular entre equipos parte de los resultados reales y se va sumando con cada juego simulado. Si después de ella sigue el empate, deciden las carreras, como dice el reglamento: primero las de los juegos entre los empatados y luego las de toda la temporada. Cuentan los marcadores reales de los juegos ya jugados; a los que faltan se les da uno de los marcadores de esta temporada. Este desempate entró con los datos del 21/12/2026; antes esos empates se sorteaban, así que una pequeña parte del cambio de ese día viene de la regla.</li>
-      <li>Lo que se puede definir en cada jornada tampoco es una simulación: se recorren todos los finales posibles, con los desempates, y solo aparece lo que se cumple en todos ellos.</li>
-      <li>La efectividad por inning sale de las estadísticas públicas de MLB sobre la LVBP; no interviene en las probabilidades.</li>
-      <li>Los números mágicos no son simulaciones: se calculan revisando todas las combinaciones posibles de resultados. Un 100% en las gráficas significa que no hubo ningún caso contrario en las simulaciones, no que esté matemáticamente asegurado.</li>
-    </ul>
-  </details>
 
   <footer class="lv-foot" id="pie">
     <p class="lv-foot-t">Datos hasta el <span data-draw="fecha" class="dash-skeleton">—</span> · <span data-draw="sims" class="dash-skeleton">—</span> temporadas simuladas</p>
@@ -966,28 +959,10 @@
   dash.draw('fecha', function (el) { lv.text(el, 'resumen', function (d) { return d[0].datos_hasta; }); });
   dash.draw('restantes', function (el) { lv.text(el, 'resumen', function (d) { return lv.num(d[0].juegos_restantes); }); });
   dash.draw('sims', function (el) { lv.text(el, 'resumen', function (d) { return lv.num(d[0].simulaciones); }); });
-  dash.draw('kpi-extra', function (el) { lv.text(el, 'resumen', function (d) { return lv.pct(d[0].juego_extra); }); });
   dash.draw('extra-total', function (el) { lv.text(el, 'resumen', function (d) { return lv.pct(d[0].juego_extra); }); });
-  dash.draw('kpi-com-serie', function (el) { lv.text(el, 'comodin', function (d) { return d[0] && d[0].serie; }); });
-  dash.draw('kpi-com-prob', function (el) { lv.text(el, 'comodin', function (d) { return d[0] && lv.pct(d[0].prob); }); });
-  dash.draw('kpi-prox-juego', function (el) { lv.text(el, 'foco_calendario', function (d) { return d[0] ? d[0].juego : 'Sin juegos pendientes'; }); });
-  dash.draw('kpi-prox-fecha', function (el) { lv.text(el, 'foco_calendario', function (d) { return d[0] && d[0].fecha; }); });
-  dash.draw('kpi-prox-prob', function (el) { lv.text(el, 'foco_calendario', function (d) { return d[0] && lv.pct(d[0].prob_ganar); }); });
-  // logos de los dos equipos de un enfrentamiento ("Visitante @ Home club")
-  var pairLogos = function (id, field) {
-    return function (el) {
-      var d = dash.data(id);
-      el.replaceChildren();
-      if (d.status !== 'ok' || !d.data[0]) return;
-      lv.teams(d.data[0][field]).forEach(function (n) { var im = lv.logoImg(n, 30); if (im) el.appendChild(im); });
-    };
-  };
-  dash.draw('kpi-com-logos', pairLogos('comodin', 'serie'));
-  dash.draw('kpi-prox-logos', pairLogos('foco_calendario', 'juego'));
   var focusField = function (field, fmt) {
     return function (el) { lv.text(el, 'equipos', function (d) { var r = lv.row(d, lv.FOCUS); return r ? (fmt ? fmt(r[field]) : r[field]) : null; }); };
   };
-  dash.draw('kpi-tib', focusField('rr_total', lv.pct));
   dash.draw('tib-rr', focusField('rr_total', lv.pct));
   dash.draw('tib-g', focusField('g'));
   dash.draw('tib-p', focusField('p'));
@@ -1009,13 +984,12 @@
 (function () {
   var lv = window.lv, C = lv.C;
   var team = function (r) { return r.equipo; };
-  var isFocus = function (r) { return r.equipo === lv.FOCUS; };
 
   dash.draw('camino', function (el) {
     var d = dash.data('equipos');
     if (!lv.ready(el, d)) return;
     lv.hbars(el, {
-      rows: d.data, label: team, bold: isFocus, icon: team,
+      rows: d.data, label: team, icon: team,
       segs: [
         { key: 'rr_directo', name: 'Round Robin directo', fill: C.c1, ink: C.ink1 },
         { key: 'quinto', name: 'Comodín como 5.º', fill: C.c2, ink: C.fg },
@@ -1030,7 +1004,7 @@
     var d = dash.data('equipos');
     if (!lv.ready(el, d)) return;
     lv.hbars(el, {
-      rows: d.data, label: team, bold: isFocus, icon: team,
+      rows: d.data, label: team, icon: team,
       segs: [
         { key: 'rr_directo', name: 'Directo', fill: C.c1, ink: C.ink1 },
         { key: 'via_comodin', name: 'Ganando el Comodín', fill: C.c2, ink: C.fg }
@@ -1044,10 +1018,12 @@
   dash.draw('extra', function (el) {
     var d = dash.data('juego_extra');
     if (!lv.ready(el, d)) return;
-    if (!d.data.length) { el.textContent = 'Ningún juego extra apareció en las simulaciones.'; return; }
+    el.replaceChildren();
+    // sin juego extra posible, la página esconde esta sección
+    if (!d.data.length) { var no = document.createElement('span'); no.className = 'lv-none'; el.appendChild(no); return; }
     var lab = function (r) { return r.enfrentamiento; };
     lv.ranked(el, d.data, lab, function (r) { return r.prob; }, 'Barras: probabilidad de cada enfrentamiento de juego extra',
-      { icons: function (r) { return lv.teams(lab(r)); }, focus: function (r) { return lv.hasFocus(lab(r)); } });
+      { icons: function (r) { return lv.teams(lab(r)); } });
   });
 
   dash.draw('comodin', function (el) {
@@ -1055,7 +1031,36 @@
     if (!lv.ready(el, d)) return;
     var lab = function (r) { return r.serie; };
     lv.ranked(el, d.data, lab, function (r) { return r.prob; }, 'Barras: probabilidad de cada emparejamiento de la Serie del Comodín',
-      { icons: function (r) { return lv.teams(lab(r)); }, focus: function (r) { return lv.hasFocus(lab(r)); } });
+      { icons: function (r) { return lv.teams(lab(r)); } });
+  });
+
+  dash.draw('comodin-via', function (el) {
+    var d = dash.data('equipos');
+    if (!lv.ready(el, d)) return;
+    var rows = d.data.filter(function (r) { return r.via_comodin >= 0.05; }).sort(function (a, b) { return b.via_comodin - a.via_comodin; });
+    if (!rows.length) { el.textContent = 'Todavía no hay datos de la serie.'; return; }
+    lv.ranked(el, rows, team, function (r) { return r.via_comodin; }, 'Barras: probabilidad de cada equipo de llegar al Round Robin ganando la Serie del Comodín',
+      { icons: function (r) { return [r.equipo]; } });
+  });
+
+  dash.draw('comodin-puesto', function (el) {
+    var d = dash.data('equipos');
+    if (d.status !== 'ok') return;
+    el.replaceChildren();
+    d.data.filter(function (r) { return r.comodin >= 1; }).sort(function (a, b) { return b.comodin - a.comodin; }).forEach(function (r) {
+      var tr = document.createElement('tr'), t = document.createElement('td');
+      lv.teamCell(t, r.equipo, [r.equipo], 22); tr.appendChild(t);
+      [r.serie_si_5, r.serie_si_6].forEach(function (v) {
+        var td = document.createElement('td'), n = document.createElement('span');
+        n.className = 'lv-n'; n.textContent = lv.pct(v); td.appendChild(n);
+        if (v != null) {
+          var m = document.createElement('span'), i = document.createElement('i');
+          m.className = 'lv-meter'; m.setAttribute('aria-hidden', 'true'); i.style.width = v + '%'; m.appendChild(i); td.appendChild(m);
+        }
+        tr.appendChild(td);
+      });
+      el.appendChild(tr);
+    });
   });
 
   /* Evolución día a día de toda la liga: un recuadro por equipo (orden de la última actualización),
@@ -1085,10 +1090,9 @@
     names.forEach(function (name, i) {
       var c = i % cols, ri = Math.floor(i / cols);
       var px = c * (pw + gapX), py = ri * (ph + gapY);
-      var focus = name === lv.FOCUS, bg = focus ? C.hl : C.panel;
+      var bg = C.panel;
       var x = dates.length > 1 ? d3.scalePoint().domain(dates).range([px + 5, px + pw - 5]) : function () { return px + pw / 2; };
       var y = d3.scaleLinear().domain([0, 100]).range([py + headH + plotH - 4, py + headH + 4]);
-      if (focus) svg.append('rect').attr('x', px - 7).attr('y', py - 6).attr('width', pw + 14).attr('height', ph + 12).attr('rx', 12).style('fill', C.hl);
       // cabecera: logo, nombre, cambio desde la actualización anterior y valor actual
       var lx = lv.svgLogo(svg, name, px, py + 1, 18) ? 24 : 0;
       var cur = at(name, lastDate), prev = prevDate ? at(name, prevDate) : null;
@@ -1096,7 +1100,7 @@
       var vw = lv.measure(el, val, 13, 700, true);
       svg.append('text').attr('class', 'lv-n').attr('x', px + pw).attr('y', py + 14).attr('text-anchor', 'end')
         .style('fill', C.fg).style('font-size', '13px').style('font-weight', 700).text(val);
-      var nameW = lv.measure(el, name, 13, focus ? 700 : 600);
+      var nameW = lv.measure(el, name, 13, 600);
       var room = pw - lx - vw - 8;
       if (cur && prev) {
         var ch = Math.round((cur.rr_total - prev.rr_total) * 10) / 10;
@@ -1108,7 +1112,7 @@
         }
       }
       svg.append('text').attr('x', px + lx).attr('y', py + 14).style('fill', C.fg)
-        .style('font-size', (nameW <= room ? 13 : 11.5) + 'px').style('font-weight', focus ? 700 : 600).text(name);
+        .style('font-size', (nameW <= room ? 13 : 11.5) + 'px').style('font-weight', 600).text(name);
       // escala: 0% y 100% llenos, 50% punteado
       [0, 50, 100].forEach(function (v) {
         svg.append('line').attr('x1', px).attr('x2', px + pw).attr('y1', y(v)).attr('y2', y(v))
@@ -1177,7 +1181,7 @@
     rows.forEach(function (r, i) {
       var y = zoneH + headH + i * cellH;
       var lx = lv.svgLogo(svg, r.equipo, 0, y + (cellH - isz) / 2, isz) ? isz + 8 : 0;
-      if (!narrow) svg.append('text').attr('x', lx).attr('y', y + cellH / 2 + 4.5).style('fill', C.fg).style('font-size', '13px').style('font-weight', isFocus(r) ? 700 : 500).text(r.equipo);
+      if (!narrow) svg.append('text').attr('x', lx).attr('y', y + cellH / 2 + 4.5).style('fill', C.fg).style('font-size', '13px').style('font-weight', 500).text(r.equipo);
       for (var k = 1; k <= 8; k++) {
         var v = r['pos_' + k] || 0;
         var mix = Math.round(Math.min(100, v));
@@ -1190,8 +1194,6 @@
         var hit = svg.append('rect').attr('class', 'lv-hit').attr('x', labW + (k - 1) * cw).attr('y', y).attr('width', cw).attr('height', cellH).datum({ r: r, k: k, v: v });
         tip.bind(hit, function (o) { return o.r.equipo + ' · ' + o.k + '.º puesto'; }, function (o) { return [['de las simulaciones', lv.pct(o.v), C.c1]]; });
       }
-      if (isFocus(r)) svg.append('rect').attr('x', labW - 1).attr('y', y - 1).attr('width', cw * 8 + 2).attr('height', cellH + 2).attr('rx', 9)
-        .style('fill', 'none').style('stroke', C.fg).attr('stroke-width', 1.5).style('pointer-events', 'none');
     });
   });
 
@@ -1209,7 +1211,6 @@
     el.replaceChildren();
     rows.forEach(function (r) {
       var tr = document.createElement('tr');
-      if (isFocus(r)) tr.className = 'lv-strong';
       [['equipo', r.equipo], ['quedan', r.quedan], ['rr_magico', r.rr_magico], ['comodin_magico', r.comodin_magico], ['elim_rr', r.elim_rr], ['elim_todo', r.elim_todo]].forEach(function (c) {
         var td = document.createElement('td');
         if (c[0] === 'equipo') lv.teamCell(td, r.equipo, [r.equipo], 22);
@@ -1238,7 +1239,6 @@
     el.replaceChildren();
     d.data.forEach(function (r) {
       var tr = document.createElement('tr');
-      if (isFocus(r)) tr.className = 'lv-strong';
       var cells = [r.equipo, r.g, r.p, lv.f1(r.rec_g), lv.pct(r.rr_directo), lv.pct(r.quinto), lv.pct(r.sexto), lv.pct(r.eliminado), lv.pct(r.juego_extra), lv.pct(r.via_comodin), lv.pct(r.rr_total)];
       cells.forEach(function (v, i) {
         var td = document.createElement('td');
@@ -1587,7 +1587,10 @@
     var d = dash.data('abiertos');
     if (!lv.ready(el, d)) return;
     el.replaceChildren();
-    if (!d.data.length) { el.appendChild(h('p', 'lv-desc', 'El 1.º puesto y los cupos directos que quedan se pueden decidir ese mismo día, según los resultados.')); return; }
+    var tit = document.getElementById('sin-decidir');
+    if (tit) tit.style.display = d.data.length ? '' : 'none';
+    if (!d.data.length) { var es = dash.data('especial'), e0 = (es.status === 'ok' && es.data[0]) || {};
+      el.appendChild(h('p', 'lv-desc', 'El 1.º puesto ' + (e0.cupos ? 'y ' + e0.cupos_titulo + ' se pueden' : 'se puede') + ' decidir ese mismo día, según los resultados.')); return; }
     d3.groups(d.data, function (r) { return r.tema; }).forEach(function (g) {
       var row = h('div', 'lv-open');
       var t = h('span', 'lv-fact');

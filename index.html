@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>La LVBP en datos · Temporada 2026/27</title>
-<meta name="description" content="Quién llega al Round Robin y qué estadios llevan más público: resultados, tabla, probabilidades, asistencia y noticias de la LVBP, tras cada jornada. Análisis independiente de GR Creative.">
+<meta name="description" content="Quién llega al Round Robin de la LVBP: tabla y probabilidades, resultados y juegos del día, especial de Tiburones y noticias, tras cada jornada. Análisis independiente de GR Creative.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
 <meta property="og:title" content="La LVBP en datos · Temporada 2026/27">
-<meta property="og:description" content="Quién llega al Round Robin y qué estadios llevan más público: resultados, tabla, probabilidades, asistencia y noticias de la LVBP, tras cada jornada. Análisis independiente de GR Creative.">
+<meta property="og:description" content="Quién llega al Round Robin de la LVBP: tabla y probabilidades, resultados y juegos del día, especial de Tiburones y noticias, tras cada jornada. Análisis independiente de GR Creative.">
 <meta property="og:url" content="https://gr-creative.github.io/">
 <meta property="og:image" content="https://gr-creative.github.io/portada.png">
 <meta property="og:image:width" content="1200">
@@ -212,16 +212,17 @@
   .lv-details p, .lv-details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; }
 
   /* Categorías */
-  .lv-cats { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 16px; border: 1px solid var(--color-border-line); background: var(--color-panel); box-shadow: var(--lv-shadow); }
-  .lv-cat-b { display: grid; gap: 1px; justify-items: start; text-align: left; padding: 10px 16px; border: 0; border-radius: 11px; background: transparent; color: var(--color-fg); font: inherit; cursor: pointer; }
-  .lv-cat-b b { font-family: var(--lv-cond); font-stretch: condensed; font-size: 21px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.15; }
+  .lv-cats { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 16px; border: 1px solid var(--color-border-line); background: var(--color-panel); box-shadow: var(--lv-shadow); }
+  .lv-cat-b { flex: 1 1 auto; display: grid; gap: 1px; justify-items: start; align-content: center; text-align: left; padding: 10px 14px; border: 0; border-radius: 11px; background: transparent; color: var(--color-fg); font: inherit; cursor: pointer; }
+  .lv-cat-b b { font-family: var(--lv-cond); font-stretch: condensed; font-size: 19px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; line-height: 1.15; white-space: nowrap; }
+  .lv-cat-l { font-style: normal; }
   .lv-cat-b span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.35; }
   .lv-cat-b:hover { background: var(--lv-hl); }
   .lv-cat-b:focus-visible { outline: 2px solid var(--lv-c1); outline-offset: 2px; }
   .lv-cat-b[aria-pressed="true"] { background: var(--lv-hero-bg); color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .lv-cat-b[aria-pressed="true"] span { color: var(--lv-on-dark-2); }
   .lv-cat { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-lg); min-width: 0; scroll-margin-top: 1000px; }
-  .lv-cat [id] { scroll-margin-top: 84px; }
+  .lv-cat [id] { scroll-margin-top: calc(var(--lv-nav, 72px) + 12px); }
   .lv-catbox { position: relative; min-width: 0; }
   .lv-cat-off { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; }
 
@@ -240,6 +241,12 @@
   .lv-read b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
   .lv-first { margin-top: 0; }
   .lv-table .lv-num .lv-fact { justify-items: end; }
+
+  /* Peloteros destacados */
+  .lv-jugs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--cds-gap-md); margin: 4px 0 8px; min-height: 120px; }
+  .lv-jugs .lv-jug dl { grid-template-columns: repeat(4, auto); }
+  .lv-jugs .lv-jug dd { font-size: 22px; }
+  .lv-jug-top td:first-child b::after { content: "★"; margin-left: 5px; color: var(--lv-c1); font-size: 11px; }
 
   /* Noticias */
   .lv-nota { padding: 0; gap: 0; overflow: hidden; }
@@ -299,18 +306,18 @@
   .lv-foot-logo { color: #fff; height: 26px; }
 
   @container (max-width: 560px) {
-    .lv-cats { grid-template-columns: auto auto auto; gap: 4px; padding: 5px; }
-    .lv-cat-b { padding: 9px 6px; justify-items: center; }
+    .lv-cats { gap: 4px; padding: 5px; }
+    .lv-cat-b { padding: 7px 8px; justify-items: center; }
+    .lv-cat-l { display: none; }
     .lv-nota-head { padding: 22px 18px; }
     .lv-nota-s { font-size: 16px; }
     .lv-nota-body { padding: 22px 18px 4px; }
     .lv-nota > .lv-credit { padding: 0 18px 18px; }
     .lv-tight th, .lv-tight td { padding: 8px 5px; }
-    .lv-tight .lv-wide { display: none; }
+    .lv-tight .lv-wide, .lv-tabla-d .lv-wide { display: none; }
     .lv-tight .lv-meter { width: 52px; margin-left: auto; }
-    .lv-cat-b b { font-size: 16.5px; letter-spacing: .01em; }
+    .lv-cat-b b { font-size: 16px; letter-spacing: .01em; }
     .lv-cat-b span { display: none; }
-    .lv-cat [id] { scroll-margin-top: 62px; }
     .lv-lead-n { font-size: 22px; }
     .lv-lead-v b { font-size: 25px; }
     .lv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -339,29 +346,22 @@
         <span class="lv-logo lv-logo-lockup lv-brand-head" role="img" aria-label="GR Creative"></span>
       </div>
       <h1 class="lv-title">La LVBP en datos</h1>
-      <p class="lv-sub">Clasificación, probabilidades, asistencia a los estadios y noticias. Con resultados hasta el <b data-draw="fecha" class="dash-skeleton">—</b> y <b data-draw="restantes" class="dash-skeleton">—</b> juegos por disputar.</p>
+      <p class="lv-sub">Clasificación y probabilidades, resultados y juegos del día, especial de Tiburones y noticias. Con resultados hasta el <b data-draw="fecha" class="dash-skeleton">—</b> y <b data-draw="restantes" class="dash-skeleton">—</b> juegos por disputar.</p>
     </div>
     <div class="lv-seam" data-draw="costura" data-fill="bg" aria-hidden="true"></div>
   </header>
 
   <nav class="lv-cats" id="categorias" data-draw="categorias" aria-label="Categorías">
-    <button type="button" class="lv-cat-b" data-cat="clasificacion" aria-pressed="true"><b>Clasificación</b><span>Resultados, tabla y probabilidades</span></button>
-    <button type="button" class="lv-cat-b" data-cat="asistencia" aria-pressed="false"><b>Asistencia</b><span>El público en los estadios</span></button>
-    <button type="button" class="lv-cat-b" data-cat="noticias" aria-pressed="false"><b>Noticias</b><span>Las historias detrás de los números</span></button>
+    <button type="button" class="lv-cat-b" data-cat="clasificacion" aria-pressed="true"><b>Clasificación</b><span>Tabla y probabilidades</span></button>
+    <button type="button" class="lv-cat-b" data-cat="resultados-y-juegos" aria-pressed="false"><b>Resultados y juegos<i class="lv-cat-l"> del día</i></b><span>Marcadores, próxima jornada y qué se define</span></button>
+    <button type="button" class="lv-cat-b" data-cat="especial-tiburones" aria-pressed="false"><b>Especial Tiburones</b><span>Probabilidades, bateo y pitcheo</span></button>
+    <button type="button" class="lv-cat-b" data-cat="noticias" aria-pressed="false"><b>Noticias</b><span>Análisis de la liga</span></button>
+    <button type="button" class="lv-cat-b" data-cat="asistencia" aria-pressed="false"><b>Asistencia</b><span>El público</span></button>
   </nav>
 
-  <!-- Categoría: la lucha por la clasificación -->
   <div class="lv-catbox">
+  <!-- Categoría: clasificación -->
   <div class="lv-cat" id="clasificacion">
-  <!-- Resultados de la última jornada -->
-  <section class="lv-card" id="resultados">
-    <h2 class="lv-h2"><span>Resultados del <span data-draw="res-dia">—</span></span></h2>
-    <p class="lv-desc">Marcadores de la última jornada y cómo cambió la probabilidad de cada equipo: antes, con los resultados hasta el <span data-draw="res-ref">—</span>, y ahora. R: carreras, H: hits, E: errores. G, P y S: lanzador ganador, perdedor y salvado.</p>
-    <div class="lv-games dash-skeleton" data-draw="resultados"></div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-  </section>
-
-  <!-- Tabla de posiciones -->
   <section class="lv-card" id="tabla-posiciones">
     <h2 class="lv-h2">Tabla de posiciones</h2>
     <div class="lv-tablewrap">
@@ -394,25 +394,69 @@
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
-  <!-- Próxima jornada: juegos y lo que se define -->
-  <section class="lv-card" id="proxima-jornada">
-    <h2 class="lv-h2"><span>Próxima jornada: <span data-draw="jornada-dia">—</span></span></h2>
-    <p class="lv-desc">Visitante @ home club, hora de Venezuela.</p>
+  <section class="lv-card" id="posiciones">
+    <h2 class="lv-h2">Todas las posibilidades de la tabla</h2>
+    <p class="lv-desc">Probabilidad de que cada equipo termine en cada puesto, del 1.º al 8.º. Cuanto más intenso el color, más probable.</p>
+    <div class="lv-chart dash-skeleton" data-draw="heatmap"></div>
+    <h3 class="lv-sub-h" id="tabla-completa">Las probabilidades de cada equipo</h3>
+    <p class="lv-desc">El 5.º y el 6.º juegan la Serie del Comodín; quien la gana completa el Round Robin. “RR total” suma las dos vías.</p>
     <div class="lv-tablewrap">
       <table class="lv-table">
-        <thead><tr><th>Hora</th><th>Juego</th><th>Estadio</th><th>Dónde verlo</th></tr></thead>
-        <tbody data-draw="jornada"></tbody>
+        <thead>
+          <tr>
+            <th>Equipo</th>
+            <th class="lv-num">G</th>
+            <th class="lv-num">P</th>
+            <th class="lv-num">Victorias proyectadas</th>
+            <th class="lv-num">RR directo</th>
+            <th class="lv-num">5.º</th>
+            <th class="lv-num">6.º</th>
+            <th class="lv-num">Eliminado</th>
+            <th class="lv-num">Juega juego extra</th>
+            <th class="lv-num">Gana el Comodín</th>
+            <th class="lv-num">RR total</th>
+          </tr>
+        </thead>
+        <tbody data-draw="tabla"></tbody>
       </table>
     </div>
-    <h3 class="lv-sub-h" id="por-definir">Qué se puede definir ese día</h3>
-    <p class="lv-desc">Lo que queda matemáticamente decidido según quién gane. No es una probabilidad: se revisan todos los finales posibles, con los desempates del reglamento.</p>
-    <div class="lv-ifs dash-skeleton" data-draw="definir"></div>
-    <h3 class="lv-sub-h" id="sin-decidir">Lo que esa jornada no puede decidir</h3>
-    <div data-draw="abiertos"></div>
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
-  <!-- Carrusel general -->
+  <section class="lv-card" id="cupos-directos">
+    <h2 class="lv-h2"><span>La pelea por <span data-draw="cupos-titulo">—</span></span></h2>
+    <p class="lv-desc">Probabilidad de quedar entre los cuatro primeros de los equipos que todavía la pelean, según cuántos de sus juegos restantes ganen. En cada casilla, el récord con el que terminaría; debajo, la probabilidad de que gane exactamente esa cantidad. Cuanto más intenso el color, más probable.</p>
+    <div class="lv-tablewrap"><div class="dash-skeleton" data-draw="cupos-matriz"></div></div>
+
+    <h3 class="lv-sub-h" id="cupos-clave">Los juegos que más mueven la pelea</h3>
+    <p class="lv-desc">Probabilidad de clasificación directa del equipo indicado, según quién gane ese juego.</p>
+    <div class="lv-tablewrap">
+      <table class="lv-table lv-oneline">
+        <thead><tr><th>Fecha</th><th>Juego</th><th>Para</th><th class="lv-num">Si gana el visitante</th><th class="lv-num">Si gana el home club</th><th class="lv-num">Diferencia</th></tr></thead>
+        <tbody data-draw="cupos-juegos"></tbody>
+      </table>
+    </div>
+
+    <div class="lv-grid2">
+      <div id="cupos-series-box">
+        <h3 class="lv-sub-h" id="cupos-series">¿Y si terminan empatados?</h3>
+        <p class="lv-desc">Pasa quien alcanzó esa cifra de victorias en menos juegos. Si coinciden, decide la serie particular y, después, las carreras entre ellos.</p>
+        <div class="lv-tablewrap">
+          <table class="lv-table">
+            <thead><tr><th>Entre</th><th class="lv-num">Serie</th><th class="lv-num">Carreras</th><th>Cómo está</th></tr></thead>
+            <tbody data-draw="cupos-series"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="cupos-decide-box">
+        <h3 class="lv-sub-h" id="cupos-decide">Cómo se decide el 4.º puesto</h3>
+        <p class="lv-desc">En el <span data-draw="cupos-empate">—</span> de los finales, el 4.º y el 5.º llegan con las mismas victorias y hace falta un desempate.</p>
+        <div class="lv-chart dash-skeleton" data-draw="cupos-decide"></div>
+      </div>
+    </div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
   <section class="lv-card" id="camino">
     <h2 class="lv-h2">Camino al Round Robin</h2>
     <p class="lv-desc">Dónde termina cada equipo la ronda eliminatoria. Los cuatro primeros van directo al Round Robin; el 5.º y el 6.º juegan la Serie del Comodín por el último cupo.</p>
@@ -469,13 +513,6 @@
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
-  <section class="lv-card" id="posiciones">
-    <h2 class="lv-h2">Distribución de la posición final</h2>
-    <p class="lv-desc">Porcentaje de simulaciones en que cada equipo termina en cada puesto. Cuanto más intenso el color, más probable.</p>
-    <div class="lv-chart dash-skeleton" data-draw="heatmap"></div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-  </section>
-
   <section class="lv-card" id="numeros-magicos">
     <h2 class="lv-h2">Números mágicos</h2>
     <p class="lv-desc">Cuántos de sus juegos restantes tiene que ganar (o perder) cada equipo para asegurar (o perder) su lugar, pase lo que pase con los demás y contando como perdido cualquier desempate. Calculado con el calendario exacto.</p>
@@ -502,29 +539,12 @@
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
-  <details class="lv-card lv-details" id="tabla-completa">
-    <summary>Ver todas las probabilidades en tabla</summary>
-    <div class="lv-tablewrap">
-      <table class="lv-table">
-        <thead>
-          <tr>
-            <th>Equipo</th>
-            <th class="lv-num">G</th>
-            <th class="lv-num">P</th>
-            <th class="lv-num">Victorias proyectadas</th>
-            <th class="lv-num">RR directo</th>
-            <th class="lv-num">5.º</th>
-            <th class="lv-num">6.º</th>
-            <th class="lv-num">Eliminado</th>
-            <th class="lv-num">Juega juego extra</th>
-            <th class="lv-num">Gana el Comodín</th>
-            <th class="lv-num">RR total</th>
-          </tr>
-        </thead>
-        <tbody data-draw="tabla"></tbody>
-      </table>
-    </div>
-  </details>
+  <section class="lv-card" id="evolucion-general">
+    <h2 class="lv-h2">Evolución día a día</h2>
+    <p class="lv-desc">Probabilidad de cada equipo de llegar al Round Robin en cada actualización. En cada recuadro, su línea en azul y el resto de la liga en gris, con la misma escala de 0% a 100% (punteado, el 50%). Junto al valor actual, el cambio en puntos desde la actualización anterior.</p>
+    <div class="lv-chart dash-skeleton" data-draw="evolucion-liga"></div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
 
   <details class="lv-card lv-details" id="metodo">
     <summary>Cómo se calcula</summary>
@@ -535,55 +555,40 @@
       <li>Desempates según el reglamento: del 1.º al 4.º por criterios (primero, quién llegó antes a su total de victorias); los empates por el 6.º puesto, y por el 5.º cuando dejan a alguien fuera, se juegan en el terreno.</li>
       <li>La serie particular entre equipos parte de los resultados reales y se va sumando con cada juego simulado. Si después de ella sigue el empate, deciden las carreras, como dice el reglamento: primero las de los juegos entre los empatados y luego las de toda la temporada. Cuentan los marcadores reales de los juegos ya jugados; a los que faltan se les da uno de los marcadores de esta temporada. Este desempate entró con los datos del 21/12/2026; antes esos empates se sorteaban, así que una pequeña parte del cambio de ese día viene de la regla.</li>
       <li>Lo que se puede definir en cada jornada tampoco es una simulación: se recorren todos los finales posibles, con los desempates, y solo aparece lo que se cumple en todos ellos.</li>
-      <li>La efectividad por inning sale de las estadísticas públicas de MLB sobre la LVBP; no interviene en las probabilidades.</li>
       <li>Los números mágicos no son simulaciones: se calculan revisando todas las combinaciones posibles de resultados. Un 100% en las gráficas significa que no hubo ningún caso contrario en las simulaciones, no que esté matemáticamente asegurado.</li>
     </ul>
   </details>
+  </div>
 
-  <!-- Duelo por los cupos directos -->
-  <section class="lv-card" id="cupos-directos">
-    <h2 class="lv-h2"><span>La pelea por <span data-draw="cupos-titulo">—</span></span></h2>
-    <p class="lv-desc">Probabilidad de quedar entre los cuatro primeros de los equipos que todavía la pelean, según cuántos de sus juegos restantes ganen. En cada casilla, el récord con el que terminaría; debajo, la probabilidad de que gane exactamente esa cantidad. Cuanto más intenso el color, más probable.</p>
-    <div class="lv-tablewrap"><div class="dash-skeleton" data-draw="cupos-matriz"></div></div>
+  <!-- Categoría: resultados de la última jornada y juegos de la próxima -->
+  <div class="lv-cat lv-cat-off" id="resultados-y-juegos">
+  <section class="lv-card" id="resultados">
+    <h2 class="lv-h2"><span>Resultados del <span data-draw="res-dia">—</span></span></h2>
+    <p class="lv-desc">Marcadores de la última jornada y cómo cambió la probabilidad de cada equipo: antes, con los resultados hasta el <span data-draw="res-ref">—</span>, y ahora. R: carreras, H: hits, E: errores. G, P y S: lanzador ganador, perdedor y salvado.</p>
+    <div class="lv-games dash-skeleton" data-draw="resultados"></div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
 
-    <h3 class="lv-sub-h" id="cupos-clave">Los juegos que más mueven la pelea</h3>
-    <p class="lv-desc">Probabilidad de clasificación directa del equipo indicado, según quién gane ese juego.</p>
+  <section class="lv-card" id="proxima-jornada">
+    <h2 class="lv-h2"><span>Próxima jornada: <span data-draw="jornada-dia">—</span></span></h2>
+    <p class="lv-desc">Visitante @ home club, hora de Venezuela.</p>
     <div class="lv-tablewrap">
-      <table class="lv-table lv-oneline">
-        <thead><tr><th>Fecha</th><th>Juego</th><th>Para</th><th class="lv-num">Si gana el visitante</th><th class="lv-num">Si gana el home club</th><th class="lv-num">Diferencia</th></tr></thead>
-        <tbody data-draw="cupos-juegos"></tbody>
+      <table class="lv-table">
+        <thead><tr><th>Hora</th><th>Juego</th><th>Estadio</th><th>Dónde verlo</th></tr></thead>
+        <tbody data-draw="jornada"></tbody>
       </table>
     </div>
-
-    <div class="lv-grid2">
-      <div id="cupos-series-box">
-        <h3 class="lv-sub-h" id="cupos-series">¿Y si terminan empatados?</h3>
-        <p class="lv-desc">Pasa quien alcanzó esa cifra de victorias en menos juegos. Si coinciden, decide la serie particular y, después, las carreras entre ellos.</p>
-        <div class="lv-tablewrap">
-          <table class="lv-table">
-            <thead><tr><th>Entre</th><th class="lv-num">Serie</th><th class="lv-num">Carreras</th><th>Cómo está</th></tr></thead>
-            <tbody data-draw="cupos-series"></tbody>
-          </table>
-        </div>
-      </div>
-      <div id="cupos-decide-box">
-        <h3 class="lv-sub-h" id="cupos-decide">Cómo se decide el 4.º puesto</h3>
-        <p class="lv-desc">En el <span data-draw="cupos-empate">—</span> de los finales, el 4.º y el 5.º llegan con las mismas victorias y hace falta un desempate.</p>
-        <div class="lv-chart dash-skeleton" data-draw="cupos-decide"></div>
-      </div>
-    </div>
+    <h3 class="lv-sub-h" id="por-definir">Qué se puede definir ese día</h3>
+    <p class="lv-desc">Lo que queda matemáticamente decidido según quién gane. No es una probabilidad: se revisan todos los finales posibles, con los desempates del reglamento.</p>
+    <div class="lv-ifs dash-skeleton" data-draw="definir"></div>
+    <h3 class="lv-sub-h" id="sin-decidir">Lo que esa jornada no puede decidir</h3>
+    <div data-draw="abiertos"></div>
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
+  </div>
 
-  <!-- Evolución de las probabilidades -->
-  <section class="lv-card" id="evolucion-general">
-    <h2 class="lv-h2">Evolución día a día</h2>
-    <p class="lv-desc">Probabilidad de cada equipo de llegar al Round Robin en cada actualización. En cada recuadro, su línea en azul y el resto de la liga en gris, con la misma escala de 0% a 100% (punteado, el 50%). Junto al valor actual, el cambio en puntos desde la actualización anterior.</p>
-    <div class="lv-chart dash-skeleton" data-draw="evolucion-liga"></div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-  </section>
-
-  <!-- Especial Tiburones -->
+  <!-- Categoría: especial Tiburones -->
+  <div class="lv-cat lv-cat-off" id="especial-tiburones">
   <section class="lv-card lv-focus" id="tiburones">
     <div class="lv-band">
       <div class="lv-ball" data-draw="pelota" aria-hidden="true"></div>
@@ -664,19 +669,129 @@
         </div>
       </div>
 
-      <div id="tib-innings-box">
-        <h3 class="lv-sub-h" id="tib-innings">Efectividad por inning</h3>
-        <p class="lv-desc">Carreras limpias que permite por cada nueve innings lanzados, en cada inning, hasta el <span data-draw="inn-hasta">—</span>. Más bajo es mejor. En toda la temporada: <b data-draw="inn-total">—</b>; el promedio de la liga es <b data-draw="inn-liga">—</b>.</p>
-        <ul class="lv-legend">
-          <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Tiburones</li>
-          <li><span class="lv-line"></span>Promedio de la liga</li>
-        </ul>
-        <div class="lv-chart dash-skeleton" data-draw="tib-innings"></div>
+      <div class="lv-grid2">
+        <div id="tib-average-box">
+          <h3 class="lv-sub-h" id="tib-average">Average por inning</h3>
+          <p class="lv-desc">Cómo batea en cada inning, hasta el <span data-draw="inn-hasta">—</span>. Más alto es mejor. En la temporada: <b data-draw="ave-total">—</b>; el promedio de la liga es <b data-draw="ave-liga">—</b>.</p>
+          <ul class="lv-legend">
+            <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Tiburones</li>
+            <li><span class="lv-line"></span>Promedio de la liga</li>
+          </ul>
+          <div class="lv-chart dash-skeleton" data-draw="tib-average"></div>
+        </div>
+        <div id="tib-innings-box">
+          <h3 class="lv-sub-h" id="tib-innings">Efectividad por inning</h3>
+          <p class="lv-desc">Carreras limpias que permite por cada nueve innings, en cada inning. Más bajo es mejor. En la temporada: <b data-draw="inn-total">—</b>; el promedio de la liga es <b data-draw="inn-liga">—</b>.</p>
+          <ul class="lv-legend">
+            <li><span class="lv-sw" style="background: var(--lv-c1)"></span>Tiburones</li>
+            <li><span class="lv-line"></span>Promedio de la liga</li>
+          </ul>
+          <div class="lv-chart dash-skeleton" data-draw="tib-innings"></div>
+        </div>
       </div>
+
+      <div id="tib-bateo-box">
+        <h3 class="lv-sub-h" id="tib-bateo">Peloteros destacados: bateo</h3>
+        <p class="lv-desc">Los tres de mejor OPS con 100 apariciones al plato o más que jugaron en la última semana.</p>
+        <div class="lv-jugs dash-skeleton" data-draw="tib-bateo-top"></div>
+        <p class="lv-desc lv-tabla-d">Todos los que jugaron en las dos últimas semanas y suman 50 apariciones o más. <span class="lv-wide">J: juegos. AP: apariciones al plato. </span>AVE: average. HR: jonrones. CI: impulsadas. CA: anotadas.<span class="lv-wide"> BR: bases robadas. OBP: porcentaje de embasado.</span></p>
+        <div class="lv-tablewrap">
+          <table class="lv-table lv-tight">
+            <thead><tr><th>Bateador</th><th class="lv-num lv-wide">J</th><th class="lv-num lv-wide">AP</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">CA</th><th class="lv-num lv-wide">BR</th><th class="lv-num lv-wide">OBP</th><th class="lv-num">OPS</th></tr></thead>
+            <tbody data-draw="tib-bateo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tib-pitcheo-box">
+        <h3 class="lv-sub-h" id="tib-pitcheo">Peloteros destacados: pitcheo</h3>
+        <p class="lv-desc">Los dos relevistas y el abridor de mejor efectividad con 15 innings o más que lanzaron en la última semana.</p>
+        <div class="lv-jugs dash-skeleton" data-draw="tib-pitcheo-top"></div>
+        <p class="lv-desc lv-tabla-d">Todos los que lanzaron en las dos últimas semanas y suman 10 innings o más. <span class="lv-wide">J: juegos. G-P: ganados y perdidos. </span>INN: innings. SV: salvados. EFE: efectividad. K: ponches.<span class="lv-wide"> BB: boletos.</span></p>
+        <div class="lv-tablewrap">
+          <table class="lv-table lv-tight">
+            <thead><tr><th>Lanzador</th><th class="lv-num lv-wide">J</th><th class="lv-num">INN</th><th class="lv-num lv-wide">G-P</th><th class="lv-num">SV</th><th class="lv-num">EFE</th><th class="lv-num">WHIP</th><th class="lv-num">K</th><th class="lv-num lv-wide">BB</th></tr></thead>
+            <tbody data-draw="tib-pitcheo"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="lv-desc">Las estadísticas de bateo y pitcheo salen de los datos públicos de MLB sobre la LVBP; no intervienen en las probabilidades.</p>
       <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
     </div>
   </section>
+  </div>
 
+  <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
+  <div class="lv-cat lv-cat-off" id="noticias">
+  <article class="lv-card lv-nota" id="noticia-guerra-olivares" lang="es-VE">
+    <header class="lv-nota-head">
+      <p class="lv-kicker">Análisis · Draft del Round Robin</p>
+      <h2 class="lv-nota-t">Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</h2>
+      <p class="lv-nota-s">El lanzador con más innings de la LVBP se va a Santurce, club de los mismos dueños, y uno de los mejores bates del torneo refuerza al Licey. Ninguna cláusula lo prohíbe de forma expresa, pero los cinco equipos del Round Robin pierden dos opciones antes de escoger.</p>
+      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-23">23/12/2026</time></p>
+    </header>
+    <div class="lv-nota-body">
+      <div class="lv-nota-x">
+        <p>Junior Guerra abrió por Bravos de Margarita el domingo 20 de diciembre, ante Tigres. El martes 22 ya estaba inscrito en el roster de los Cangrejeros de Santurce, en la liga de Puerto Rico. Edward Olivares jugó con los insulares el lunes 21, y su próximo uniforme será el de los Tigres del Licey, en Dominicana.</p>
+        <p>Los dos salen de un equipo eliminado, pero lo hacen con la ronda eliminatoria en marcha y antes del draft de adiciones y sustituciones, el proceso con el que se refuerzan los cinco clasificados al Round Robin. La pregunta cae por su propio peso: ¿podían irse?</p>
+        <p>Con lo que se sabe hoy, la respuesta corta es sí. <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a> informó que ambos cuentan con el permiso de Bravos, de la LVBP y de la Confederación de Béisbol Profesional del Caribe (CBPC), y que por eso no estarán en la lista que entregue Margarita. La propia liga <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">dio la noticia de Guerra</a> sin señalar ninguna irregularidad.</p>
+        <p>La respuesta larga está en las <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato</a>, y es menos cómoda.</p>
+      </div>
+
+      <aside class="lv-nota-a" aria-label="Datos del caso">
+        <div class="lv-jug">
+          <p class="lv-jug-n">Junior Guerra</p>
+          <p class="lv-jug-r">Bravos <span aria-hidden="true">→</span><span class="lv-sr"> a </span> Santurce</p>
+          <dl><div><dt>Innings</dt><dd>61.2</dd></div><div><dt>Récord</dt><dd>1-6</dd></div><div><dt>Efectividad</dt><dd>5.84</dd></div></dl>
+          <p class="lv-jug-p">Líder de la LVBP en innings y aperturas (12)</p>
+        </div>
+        <div class="lv-jug">
+          <p class="lv-jug-n">Edward Olivares</p>
+          <p class="lv-jug-r">Bravos <span aria-hidden="true">→</span><span class="lv-sr"> a </span> Licey</p>
+          <dl><div><dt>Average</dt><dd>.338</dd></div><div><dt>Jonrones</dt><dd>7</dd></div><div><dt>OPS</dt><dd>1.018</dd></div></dl>
+          <p class="lv-jug-p">Quinto OPS entre los 45 bateadores calificados</p>
+        </div>
+        <div class="lv-orden">
+          <p class="lv-orden-t">Se fueron antes de las listas</p>
+          <ol>
+            <li class="lv-ya"><b>14 dic</b><span>Para ser elegible en el draft hay que seguir en el roster semanal hasta este día.</span></li>
+            <li class="lv-aqui"><b>22 y 23 dic</b><span>Santurce inscribe a Guerra. Se anuncia a Olivares con el Licey.</span></li>
+            <li><b>27 dic</b><span>Termina la ronda eliminatoria. Después se juega la Serie del Comodín.</span></li>
+            <li><b>Listas y draft</b><span>Los tres eliminados entregan sus jugadores disponibles y los cinco clasificados escogen.</span></li>
+            <li><b>48 horas después</b><span>Los nativos en lista que nadie escogió pueden irse a otra liga.</span></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="lv-nota-x">
+        <h3 class="lv-sub-h">Lo que dice la regla y lo que calla</h3>
+        <p>La cláusula que importa es la 6.04.3. Un pelotero nativo que nadie escogió en el draft puede firmar como importado en otra liga cuando pasen 48 horas. La condición es que su club lo haya puesto en la lista.</p>
+        <p>Esa norma ordena lo que ocurre después del draft. De lo que ocurre antes no habla: en las condiciones no aparece una fecha límite para que un club autorice a un criollo a jugar en otra liga del Caribe. Sí la hay para ceder contratos, el 15 de diciembre, pero lo que esa cláusula impide es que el cedido juegue con su nuevo equipo en este campeonato, no que salga a otro circuito.</p>
+        <p>Caben entonces dos lecturas. La estricta dice que, si un nativo debe estar en la lista y esperar 48 horas, irse antes es saltarse el orden que la regla quiso poner. La flexible responde que lo que no está prohibido se puede autorizar. Y tiene un argumento a favor en la cláusula 6.04.1, que habla del compromiso que asumen los jugadores “al aceptar su inclusión en las listas”. Si hay que aceptar, nadie entra al draft obligado.</p>
+        <p>El nudo está justo ahí. El reglamento empuja al pelotero hacia el draft, porque después solo puede irse a otra liga quien estuvo en la lista. Con un permiso previo, ese empujón desaparece.</p>
+
+        <h3 class="lv-sub-h">Lo que pierde el Round Robin</h3>
+        <p>El 1-6 y la efectividad de 5.84 no le hacen justicia a la carga que llevó Guerra. A sus 41 años, el derecho de San Félix lanzó 61.2 innings en 12 aperturas, más que nadie en la liga hasta el 22 de diciembre. En enero, un brazo que cubra entradas siempre encuentra quien lo busque.</p>
+        <p>Olivares duele más. Dejó promedio de .338, siete jonrones, 31 impulsadas y OPS de 1.018. Este mismo miércoles, <a href="https://www.elnacional.com/2026/12/caribes-y-bravos-se-despiden-los-peloteros-mas-atractivos-disponibles-para-el-draft-de-la-lvbp/" target="_blank" rel="noopener">El Nacional</a> todavía lo contaba entre los peloteros más atractivos para el draft.</p>
+        <p>Cada clasificado tiene derecho a una adición y tres sustituciones, en el orden en que terminó la tabla. Son hasta 20 escogencias, y el jardinero caraqueño apuntaba a ser una de ellas.</p>
+
+        <h3 class="lv-sub-h">El asunto de los dueños</h3>
+        <p>La LVBP lo contó sin rodeos: los nexos entre Margarita y Santurce, que pertenecen a los mismos propietarios, facilitaron la salida de Guerra. No es algo nuevo. <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a> explicó en 2022 que la empresa que opera a los Cangrejeros es filial del Grupo Multinacional, propietario de Bravos. El campeón boricua cerró el martes en el quinto puesto, con 13-22, a seis juegos del cuarto lugar, el último que clasifica.</p>
+        <p>Las condiciones no regulan ese vínculo, y tampoco explica el caso entero: con el Licey no se ha informado de una relación parecida. Aun así, cuando el club que da el permiso y el que recibe al pelotero son de la misma casa, lo sano es que las explicaciones lleguen antes que las sospechas.</p>
+
+        <h3 class="lv-sub-h">No son los primeros</h3>
+        <p>Otros criollos salieron con permiso esta temporada: Tomás Telis, de Tiburones a Mexicali; Juan Yépez, de Cardenales a Guasave; Diego Castillo, de Cardenales a Caguas; y Mikell Manzano, de Leones a Mayagüez.</p>
+        <p>La diferencia es el momento. Ninguno de esos clubes estaba eliminado, así que nadie faltaba en una lista del draft. A Yépez, incluso, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">Lara le dio permiso hasta el 30 de diciembre</a> y cuenta con él para el Round Robin.</p>
+
+        <h3 class="lv-sub-h">Lo que falta por aclarar</h3>
+        <p>No hemos encontrado una explicación pública de Bravos ni de la liga sobre cuándo se dieron los permisos y en qué términos. Tampoco está a la vista el instructivo de la CBPC al que remite la cláusula 6.04.3, que podría zanjar la discusión.</p>
+        <p>Con lo publicado hasta hoy, hablar de ilegalidad no se sostiene. Hablar de un vacío, sí. Si la LVBP quiere que el draft reparta el mejor talento disponible, le basta una línea en las próximas condiciones: una fecha a partir de la cual ningún criollo de un equipo eliminado salga a otra liga sin pasar primero por la lista.</p>
+
+        <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 6.01 a 6.04 y 7.04), <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">LVBP</a>, <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a>, <a href="https://meridiano.net/beisbol/beisbol-del-caribe/lidom-edward-olivares-se-marcha-a-dominicana-como-nuevo-refuerzo-del-licey-20261223111500" target="_blank" rel="noopener">Meridiano</a>, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">El Nacional</a> y <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a>. Las estadísticas son de las fichas oficiales, hasta el 22/12/2026.</p>
+      </div>
+    </div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </article>
   </div>
 
   <!-- Categoría: asistencia a los estadios -->
@@ -790,79 +905,6 @@
     </ul>
   </details>
   </div>
-
-  <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
-  <div class="lv-cat lv-cat-off" id="noticias">
-  <article class="lv-card lv-nota" id="noticia-guerra-olivares" lang="es-VE">
-    <header class="lv-nota-head">
-      <p class="lv-kicker">Análisis · Draft del Round Robin</p>
-      <h2 class="lv-nota-t">Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</h2>
-      <p class="lv-nota-s">El lanzador con más innings de la LVBP se va a Santurce, club de los mismos dueños, y uno de los mejores bates del torneo refuerza al Licey. Ninguna cláusula lo prohíbe de forma expresa, pero los cinco equipos del Round Robin pierden dos opciones antes de escoger.</p>
-      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-23">23/12/2026</time></p>
-    </header>
-    <div class="lv-nota-body">
-      <div class="lv-nota-x">
-        <p>Junior Guerra abrió por Bravos de Margarita el domingo 20 de diciembre, ante Tigres. El martes 22 ya estaba inscrito en el roster de los Cangrejeros de Santurce, en la liga de Puerto Rico. Edward Olivares jugó con los insulares el lunes 21, y su próximo uniforme será el de los Tigres del Licey, en Dominicana.</p>
-        <p>Los dos salen de un equipo eliminado, pero lo hacen con la ronda eliminatoria en marcha y antes del draft de adiciones y sustituciones, el proceso con el que se refuerzan los cinco clasificados al Round Robin. La pregunta cae por su propio peso: ¿podían irse?</p>
-        <p>Con lo que se sabe hoy, la respuesta corta es sí. <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a> informó que ambos cuentan con el permiso de Bravos, de la LVBP y de la Confederación de Béisbol Profesional del Caribe (CBPC), y que por eso no estarán en la lista que entregue Margarita. La propia liga <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">dio la noticia de Guerra</a> sin señalar ninguna irregularidad.</p>
-        <p>La respuesta larga está en las <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato</a>, y es menos cómoda.</p>
-      </div>
-
-      <aside class="lv-nota-a" aria-label="Datos del caso">
-        <div class="lv-jug">
-          <p class="lv-jug-n">Junior Guerra</p>
-          <p class="lv-jug-r">Bravos <span aria-hidden="true">→</span><span class="lv-sr"> a </span> Santurce</p>
-          <dl><div><dt>Innings</dt><dd>61.2</dd></div><div><dt>Récord</dt><dd>1-6</dd></div><div><dt>Efectividad</dt><dd>5.84</dd></div></dl>
-          <p class="lv-jug-p">Líder de la LVBP en innings y aperturas (12)</p>
-        </div>
-        <div class="lv-jug">
-          <p class="lv-jug-n">Edward Olivares</p>
-          <p class="lv-jug-r">Bravos <span aria-hidden="true">→</span><span class="lv-sr"> a </span> Licey</p>
-          <dl><div><dt>Average</dt><dd>.338</dd></div><div><dt>Jonrones</dt><dd>7</dd></div><div><dt>OPS</dt><dd>1.018</dd></div></dl>
-          <p class="lv-jug-p">Quinto OPS entre los 45 bateadores calificados</p>
-        </div>
-        <div class="lv-orden">
-          <p class="lv-orden-t">Se fueron antes de las listas</p>
-          <ol>
-            <li class="lv-ya"><b>14 dic</b><span>Para ser elegible en el draft hay que seguir en el roster semanal hasta este día.</span></li>
-            <li class="lv-aqui"><b>22 y 23 dic</b><span>Santurce inscribe a Guerra. Se anuncia a Olivares con el Licey.</span></li>
-            <li><b>27 dic</b><span>Termina la ronda eliminatoria. Después se juega la Serie del Comodín.</span></li>
-            <li><b>Listas y draft</b><span>Los tres eliminados entregan sus jugadores disponibles y los cinco clasificados escogen.</span></li>
-            <li><b>48 horas después</b><span>Los nativos en lista que nadie escogió pueden irse a otra liga.</span></li>
-          </ol>
-        </div>
-      </aside>
-
-      <div class="lv-nota-x">
-        <h3 class="lv-sub-h">Lo que dice la regla y lo que calla</h3>
-        <p>La cláusula que importa es la 6.04.3. Un pelotero nativo que nadie escogió en el draft puede firmar como importado en otra liga cuando pasen 48 horas. La condición es que su club lo haya puesto en la lista.</p>
-        <p>Esa norma ordena lo que ocurre después del draft. De lo que ocurre antes no habla: en las condiciones no aparece una fecha límite para que un club autorice a un criollo a jugar en otra liga del Caribe. Sí la hay para ceder contratos, el 15 de diciembre, pero lo que esa cláusula impide es que el cedido juegue con su nuevo equipo en este campeonato, no que salga a otro circuito.</p>
-        <p>Caben entonces dos lecturas. La estricta dice que, si un nativo debe estar en la lista y esperar 48 horas, irse antes es saltarse el orden que la regla quiso poner. La flexible responde que lo que no está prohibido se puede autorizar. Y tiene un argumento a favor en la cláusula 6.04.1, que habla del compromiso que asumen los jugadores “al aceptar su inclusión en las listas”. Si hay que aceptar, nadie entra al draft obligado.</p>
-        <p>El nudo está justo ahí. El reglamento empuja al pelotero hacia el draft, porque después solo puede irse a otra liga quien estuvo en la lista. Con un permiso previo, ese empujón desaparece.</p>
-
-        <h3 class="lv-sub-h">Lo que pierde el Round Robin</h3>
-        <p>El 1-6 y la efectividad de 5.84 no le hacen justicia a la carga que llevó Guerra. A sus 41 años, el derecho de San Félix lanzó 61.2 innings en 12 aperturas, más que nadie en la liga hasta el 22 de diciembre. En enero, un brazo que cubra entradas siempre encuentra quien lo busque.</p>
-        <p>Olivares duele más. Dejó promedio de .338, siete jonrones, 31 impulsadas y OPS de 1.018. Este mismo miércoles, <a href="https://www.elnacional.com/2026/12/caribes-y-bravos-se-despiden-los-peloteros-mas-atractivos-disponibles-para-el-draft-de-la-lvbp/" target="_blank" rel="noopener">El Nacional</a> todavía lo contaba entre los peloteros más atractivos para el draft.</p>
-        <p>Cada clasificado tiene derecho a una adición y tres sustituciones, en el orden en que terminó la tabla. Son hasta 20 escogencias, y el jardinero caraqueño apuntaba a ser una de ellas.</p>
-
-        <h3 class="lv-sub-h">El asunto de los dueños</h3>
-        <p>La LVBP lo contó sin rodeos: los nexos entre Margarita y Santurce, que pertenecen a los mismos propietarios, facilitaron la salida de Guerra. No es algo nuevo. <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a> explicó en 2022 que la empresa que opera a los Cangrejeros es filial del Grupo Multinacional, propietario de Bravos. El campeón boricua cerró el martes en el quinto puesto, con 13-22, a seis juegos del cuarto lugar, el último que clasifica.</p>
-        <p>Las condiciones no regulan ese vínculo, y tampoco explica el caso entero: con el Licey no se ha informado de una relación parecida. Aun así, cuando el club que da el permiso y el que recibe al pelotero son de la misma casa, lo sano es que las explicaciones lleguen antes que las sospechas.</p>
-
-        <h3 class="lv-sub-h">No son los primeros</h3>
-        <p>Otros criollos salieron con permiso esta temporada: Tomás Telis, de Tiburones a Mexicali; Juan Yépez, de Cardenales a Guasave; Diego Castillo, de Cardenales a Caguas; y Mikell Manzano, de Leones a Mayagüez.</p>
-        <p>La diferencia es el momento. Ninguno de esos clubes estaba eliminado, así que nadie faltaba en una lista del draft. A Yépez, incluso, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">Lara le dio permiso hasta el 30 de diciembre</a> y cuenta con él para el Round Robin.</p>
-
-        <h3 class="lv-sub-h">Lo que falta por aclarar</h3>
-        <p>No hemos encontrado una explicación pública de Bravos ni de la liga sobre cuándo se dieron los permisos y en qué términos. Tampoco está a la vista el instructivo de la CBPC al que remite la cláusula 6.04.3, que podría zanjar la discusión.</p>
-        <p>Con lo publicado hasta hoy, hablar de ilegalidad no se sostiene. Hablar de un vacío, sí. Si la LVBP quiere que el draft reparta el mejor talento disponible, le basta una línea en las próximas condiciones: una fecha a partir de la cual ningún criollo de un equipo eliminado salga a otra liga sin pasar primero por la lista.</p>
-
-        <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 6.01 a 6.04 y 7.04), <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">LVBP</a>, <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a>, <a href="https://meridiano.net/beisbol/beisbol-del-caribe/lidom-edward-olivares-se-marcha-a-dominicana-como-nuevo-refuerzo-del-licey-20261223111500" target="_blank" rel="noopener">Meridiano</a>, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">El Nacional</a> y <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a>. Las estadísticas son de las fichas oficiales, hasta el 22/12/2026.</p>
-      </div>
-    </div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
-  </article>
-  </div>
   </div>
 
   <footer class="lv-foot" id="pie">
@@ -876,7 +918,7 @@
 <script>
   // Lo mínimo que usan los dibujos del panel: los datos van dentro de esta página.
   window.dash = (function () {
-    var DATOS = {"resumen":[{"datos_hasta":"22/12/2026","juegos_restantes":9,"simulaciones":200000,"juego_extra":0.0,"empate_4":36.0,"desempate_serie_particular":8.3,"local_pct":55.0}],"equipos":[{"equipo":"Cardenales","nombre":"Cardenales de Lara","g":32,"p":22,"quedan":2,"pos_actual":1,"rec_g":33.2,"rec_p":22.8,"rr_directo":100.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":100.0,"no_llega":0.0,"serie_si_5":null,"serie_si_6":null,"pos_1":92.8,"pos_2":7.2,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Asegurado","comodin_magico":"Asegurado","elim_rr":"Imposible","elim_todo":"Imposible","nota_magico":"","rr_magico_n":0,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Leones","nombre":"Leones del Caracas","g":31,"p":23,"quedan":2,"pos_actual":2,"rec_g":31.8,"rec_p":24.2,"rr_directo":100.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":100.0,"no_llega":0.0,"serie_si_5":null,"serie_si_6":null,"pos_1":7.2,"pos_2":92.8,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Asegurado","comodin_magico":"Asegurado","elim_rr":"Imposible","elim_todo":"Imposible","nota_magico":"","rr_magico_n":0,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Tigres","nombre":"Tigres de Aragua","g":29,"p":25,"quedan":2,"pos_actual":3,"rec_g":30.0,"rec_p":26.0,"rr_directo":100.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":100.0,"no_llega":0.0,"serie_si_5":null,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":96.0,"pos_4":4.0,"pos_5":0.0,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Asegurado","comodin_magico":"Asegurado","elim_rr":"Imposible","elim_todo":"Imposible","nota_magico":"","rr_magico_n":0,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Tiburones","nombre":"Tiburones de La Guaira","g":28,"p":26,"quedan":2,"pos_actual":4,"rec_g":28.8,"rec_p":27.2,"rr_directo":79.8,"quinto":20.2,"sexto":0.0,"comodin":20.2,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":16.5,"comodin_pierde":3.7,"rr_total":96.3,"no_llega":3.7,"serie_si_5":81.8,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":4.0,"pos_4":75.8,"pos_5":20.2,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"2 de 2","comodin_magico":"Asegurado","elim_rr":"Depende de rivales","elim_todo":"Imposible","nota_magico":"Con 1 asegura al menos empatar el 4.º puesto","rr_magico_n":2,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Águilas","nombre":"Águilas del Zulia","g":27,"p":27,"quedan":2,"pos_actual":5,"rec_g":28.2,"rec_p":27.8,"rr_directo":20.2,"quinto":75.7,"sexto":4.1,"comodin":79.8,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":66.6,"comodin_pierde":13.2,"rr_total":86.8,"no_llega":13.2,"serie_si_5":86.4,"serie_si_6":27.6,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":20.2,"pos_5":75.7,"pos_6":4.1,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Necesita ayuda","comodin_magico":"Asegurado","elim_rr":"1 de 2","elim_todo":"Imposible","nota_magico":"","rr_magico_n":null,"comodin_magico_n":0,"elim_rr_n":1,"elim_todo_n":null},{"equipo":"Magallanes","nombre":"Navegantes del Magallanes","g":26,"p":28,"quedan":2,"pos_actual":6,"rec_g":27.0,"rec_p":29.0,"rr_directo":0.0,"quinto":4.1,"sexto":95.9,"comodin":100.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":16.9,"comodin_pierde":83.1,"rr_total":16.9,"no_llega":83.1,"serie_si_5":72.4,"serie_si_6":14.6,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":0.0,"pos_5":4.1,"pos_6":95.9,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Fuera del top 4","comodin_magico":"Asegurado","elim_rr":"Fuera del top 4","elim_todo":"Imposible","nota_magico":"","rr_magico_n":null,"comodin_magico_n":0,"elim_rr_n":0,"elim_todo_n":null},{"equipo":"Caribes","nombre":"Caribes de Anzoátegui","g":22,"p":31,"quedan":3,"pos_actual":7,"rec_g":23.7,"rec_p":32.3,"rr_directo":0.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":100.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":0.0,"no_llega":100.0,"serie_si_5":null,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":91.0,"pos_8":9.0,"rr_magico":"Fuera del top 4","comodin_magico":"Fuera del top 6","elim_rr":"Fuera del top 4","elim_todo":"Ya eliminado","nota_magico":"","rr_magico_n":null,"comodin_magico_n":null,"elim_rr_n":0,"elim_todo_n":0},{"equipo":"Bravos","nombre":"Bravos de Margarita","g":20,"p":33,"quedan":3,"pos_actual":8,"rec_g":21.3,"rec_p":34.7,"rr_directo":0.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":100.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":0.0,"no_llega":100.0,"serie_si_5":null,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":9.0,"pos_8":91.0,"rr_magico":"Fuera del top 4","comodin_magico":"Fuera del top 6","elim_rr":"Fuera del top 4","elim_todo":"Ya eliminado","nota_magico":"","rr_magico_n":null,"comodin_magico_n":null,"elim_rr_n":0,"elim_todo_n":0}],"comodin":[{"serie":"Magallanes @ Águilas","prob":75.7},{"serie":"Magallanes @ Tiburones","prob":20.2},{"serie":"Águilas @ Magallanes","prob":4.1}],"juego_extra":[],"historial":[{"fecha":"2026-12-14","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-14","equipo":"Cardenales","rr_directo":96.6,"rr_total":99.1,"comodin":3.4,"eliminado":0.0},{"fecha":"2026-12-14","equipo":"Tigres","rr_directo":96.6,"rr_total":99.0,"comodin":3.4,"eliminado":0.0},{"fecha":"2026-12-14","equipo":"Tiburones","rr_directo":67.7,"rr_total":88.5,"comodin":31.8,"eliminado":0.6},{"fecha":"2026-12-14","equipo":"Magallanes","rr_directo":20.0,"rr_total":58.7,"comodin":70.9,"eliminado":9.1},{"fecha":"2026-12-14","equipo":"Caribes","rr_directo":18.8,"rr_total":48.8,"comodin":72.5,"eliminado":8.8},{"fecha":"2026-12-14","equipo":"Águilas","rr_directo":0.4,"rr_total":5.8,"comodin":18.0,"eliminado":81.6},{"fecha":"2026-12-14","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-15","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-15","equipo":"Cardenales","rr_directo":98.6,"rr_total":99.7,"comodin":1.4,"eliminado":0.0},{"fecha":"2026-12-15","equipo":"Tigres","rr_directo":92.9,"rr_total":98.2,"comodin":7.0,"eliminado":0.1},{"fecha":"2026-12-15","equipo":"Tiburones","rr_directo":64.2,"rr_total":87.6,"comodin":34.8,"eliminado":1.0},{"fecha":"2026-12-15","equipo":"Magallanes","rr_directo":33.5,"rr_total":73.1,"comodin":60.8,"eliminado":5.7},{"fecha":"2026-12-15","equipo":"Caribes","rr_directo":10.0,"rr_total":33.2,"comodin":70.6,"eliminado":19.5},{"fecha":"2026-12-15","equipo":"Águilas","rr_directo":0.8,"rr_total":8.2,"comodin":25.4,"eliminado":73.8},{"fecha":"2026-12-15","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-16","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-16","equipo":"Cardenales","rr_directo":99.7,"rr_total":100.0,"comodin":0.3,"eliminado":0.0},{"fecha":"2026-12-16","equipo":"Tigres","rr_directo":89.4,"rr_total":97.5,"comodin":10.4,"eliminado":0.1},{"fecha":"2026-12-16","equipo":"Tiburones","rr_directo":67.4,"rr_total":89.5,"comodin":31.2,"eliminado":1.4},{"fecha":"2026-12-16","equipo":"Magallanes","rr_directo":36.3,"rr_total":75.7,"comodin":57.7,"eliminado":6.0},{"fecha":"2026-12-16","equipo":"Caribes","rr_directo":5.4,"rr_total":23.1,"comodin":59.5,"eliminado":35.2},{"fecha":"2026-12-16","equipo":"Águilas","rr_directo":1.8,"rr_total":14.2,"comodin":40.9,"eliminado":57.3},{"fecha":"2026-12-16","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-17","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-17","equipo":"Cardenales","rr_directo":99.7,"rr_total":100.0,"comodin":0.3,"eliminado":0.0},{"fecha":"2026-12-17","equipo":"Tigres","rr_directo":84.9,"rr_total":96.4,"comodin":15.0,"eliminado":0.2},{"fecha":"2026-12-17","equipo":"Tiburones","rr_directo":63.7,"rr_total":90.2,"comodin":35.0,"eliminado":1.3},{"fecha":"2026-12-17","equipo":"Magallanes","rr_directo":47.0,"rr_total":82.7,"comodin":50.2,"eliminado":2.8},{"fecha":"2026-12-17","equipo":"Caribes","rr_directo":3.0,"rr_total":14.5,"comodin":50.0,"eliminado":47.0},{"fecha":"2026-12-17","equipo":"Águilas","rr_directo":1.8,"rr_total":16.3,"comodin":49.5,"eliminado":48.7},{"fecha":"2026-12-17","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-18","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-18","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-18","equipo":"Tigres","rr_directo":78.9,"rr_total":94.2,"comodin":20.7,"eliminado":0.4},{"fecha":"2026-12-18","equipo":"Tiburones","rr_directo":82.3,"rr_total":95.7,"comodin":17.3,"eliminado":0.3},{"fecha":"2026-12-18","equipo":"Magallanes","rr_directo":34.4,"rr_total":75.6,"comodin":61.7,"eliminado":3.9},{"fecha":"2026-12-18","equipo":"Caribes","rr_directo":1.4,"rr_total":8.8,"comodin":33.5,"eliminado":65.1},{"fecha":"2026-12-18","equipo":"Águilas","rr_directo":3.0,"rr_total":25.7,"comodin":66.7,"eliminado":30.2},{"fecha":"2026-12-18","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-19","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-19","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-19","equipo":"Tigres","rr_directo":93.7,"rr_total":98.4,"comodin":6.3,"eliminado":0.0},{"fecha":"2026-12-19","equipo":"Tiburones","rr_directo":72.0,"rr_total":91.6,"comodin":27.4,"eliminado":0.6},{"fecha":"2026-12-19","equipo":"Magallanes","rr_directo":26.7,"rr_total":68.9,"comodin":69.3,"eliminado":3.9},{"fecha":"2026-12-19","equipo":"Caribes","rr_directo":0.5,"rr_total":4.5,"comodin":18.0,"eliminado":81.4},{"fecha":"2026-12-19","equipo":"Águilas","rr_directo":7.1,"rr_total":36.5,"comodin":78.9,"eliminado":14.0},{"fecha":"2026-12-19","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-20","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-20","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-20","equipo":"Tigres","rr_directo":88.8,"rr_total":96.3,"comodin":11.2,"eliminado":0.0},{"fecha":"2026-12-20","equipo":"Tiburones","rr_directo":47.7,"rr_total":80.7,"comodin":51.4,"eliminado":1.0},{"fecha":"2026-12-20","equipo":"Magallanes","rr_directo":48.6,"rr_total":75.5,"comodin":50.9,"eliminado":0.5},{"fecha":"2026-12-20","equipo":"Caribes","rr_directo":0.0,"rr_total":0.9,"comodin":4.9,"eliminado":95.1},{"fecha":"2026-12-20","equipo":"Águilas","rr_directo":15.0,"rr_total":46.5,"comodin":81.6,"eliminado":3.4},{"fecha":"2026-12-20","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-21","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Tigres","rr_directo":96.8,"rr_total":99.3,"comodin":3.2,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Tiburones","rr_directo":65.9,"rr_total":90.0,"comodin":34.1,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Magallanes","rr_directo":15.0,"rr_total":50.0,"comodin":84.7,"eliminado":0.3},{"fecha":"2026-12-21","equipo":"Caribes","rr_directo":0.0,"rr_total":0.1,"comodin":0.5,"eliminado":99.5},{"fecha":"2026-12-21","equipo":"Águilas","rr_directo":22.2,"rr_total":60.7,"comodin":77.6,"eliminado":0.2},{"fecha":"2026-12-21","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-22","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Tigres","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Tiburones","rr_directo":79.8,"rr_total":96.3,"comodin":20.2,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Magallanes","rr_directo":0.0,"rr_total":16.9,"comodin":100.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Caribes","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-22","equipo":"Águilas","rr_directo":20.2,"rr_total":86.8,"comodin":79.8,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0}],"foco_calendario":[{"n":1,"fecha":"26 dic","juego":"Tiburones @ Cardenales","rival":"Cardenales","condicion":"Visitante","prob_ganar":41.2,"impacto":34.4},{"n":2,"fecha":"27 dic","juego":"Tiburones @ Cardenales","rival":"Cardenales","condicion":"Visitante","prob_ganar":41.2,"impacto":0.1}],"foco_claves":[{"fecha":"26 dic","juego":"Leones @ Águilas","conviene":"Leones","impacto":34.7},{"fecha":"27 dic","juego":"Leones @ Águilas","conviene":"Leones","impacto":34.5}],"foco_victorias":[{"victorias":0,"etiqueta":"0 de 2","record":"28-28","prob":34.5,"rr_directo":65.5,"via_comodin":28.2,"rr_total":93.6,"eliminado":0.0},{"victorias":1,"etiqueta":"1 de 2","record":"29-27","prob":48.5,"rr_directo":82.8,"via_comodin":14.1,"rr_total":96.9,"eliminado":0.0},{"victorias":2,"etiqueta":"2 de 2","record":"30-26","prob":17.0,"rr_directo":100.0,"via_comodin":0.0,"rr_total":100.0,"eliminado":0.0}],"especial":[{"resultados_dia":"martes 22/12","referencia":"21/12","jornada_dia":"sábado 26 de diciembre","cupos":1,"cupos_titulo":"el último cupo directo","empate_4_5":36.1,"innings_hasta":"22/12"}],"resultados":[{"orden":1,"juego":"Leones @ Tiburones","equipo":"Leones","condicion":"Visitante","carreras":4,"hits":9,"errores":0,"gano":false,"record":"31-23","puesto":2,"mide":"Terminar en el 1.º puesto","antes":43.0,"ahora":7.2,"cambio":-35.8,"estado":"","ganador":"Ramón Santos","perdedor":"Adbert Alzolay","salvado":""},{"orden":1,"juego":"Leones @ Tiburones","equipo":"Tiburones","condicion":"Home club","carreras":5,"hits":11,"errores":0,"gano":true,"record":"28-26","puesto":4,"mide":"Llegar al Round Robin","antes":90.0,"ahora":96.3,"cambio":6.3,"estado":"","ganador":"Ramón Santos","perdedor":"Adbert Alzolay","salvado":""},{"orden":2,"juego":"Caribes @ Tigres","equipo":"Caribes","condicion":"Visitante","carreras":2,"hits":6,"errores":3,"gano":false,"record":"22-31","puesto":7,"mide":"Quedó eliminado","antes":null,"ahora":null,"cambio":null,"estado":"eliminado","ganador":"Beau Philip","perdedor":"Eduardo Salazar","salvado":"Luis Pacheco"},{"orden":2,"juego":"Caribes @ Tigres","equipo":"Tigres","condicion":"Home club","carreras":3,"hits":10,"errores":0,"gano":true,"record":"29-25","puesto":3,"mide":"Aseguró el Round Robin","antes":null,"ahora":null,"cambio":null,"estado":"clasificado","ganador":"Beau Philip","perdedor":"Eduardo Salazar","salvado":"Luis Pacheco"},{"orden":3,"juego":"Bravos @ Cardenales","equipo":"Bravos","condicion":"Visitante","carreras":6,"hits":12,"errores":1,"gano":false,"record":"20-33","puesto":8,"mide":"Eliminado","antes":null,"ahora":null,"cambio":null,"estado":"eliminado","ganador":"Scott Engler","perdedor":"Cristian Alvarado","salvado":""},{"orden":3,"juego":"Bravos @ Cardenales","equipo":"Cardenales","condicion":"Home club","carreras":8,"hits":12,"errores":0,"gano":true,"record":"32-22","puesto":1,"mide":"Terminar en el 1.º puesto","antes":57.0,"ahora":92.8,"cambio":35.8,"estado":"","ganador":"Scott Engler","perdedor":"Cristian Alvarado","salvado":""},{"orden":4,"juego":"Águilas @ Magallanes","equipo":"Águilas","condicion":"Visitante","carreras":12,"hits":19,"errores":1,"gano":true,"record":"27-27","puesto":5,"mide":"Llegar al Round Robin","antes":60.7,"ahora":86.8,"cambio":26.1,"estado":"","ganador":"Nick Fanti","perdedor":"Wilmer Flores","salvado":""},{"orden":4,"juego":"Águilas @ Magallanes","equipo":"Magallanes","condicion":"Home club","carreras":4,"hits":7,"errores":0,"gano":false,"record":"26-28","puesto":6,"mide":"Llegar al Round Robin","antes":50.0,"ahora":16.9,"cambio":-33.1,"estado":"","ganador":"Nick Fanti","perdedor":"Wilmer Flores","salvado":""}],"tabla":[{"pos":1,"equipo":"Cardenales","nombre":"Cardenales de Lara","g":32,"p":22,"ave":0.593,"dif":0.0,"casa":"19-7","visita":"13-15","ult10":"8-2","racha":"G1","quedan":2,"ca":347,"cp":321,"marca":"Clasificado"},{"pos":2,"equipo":"Leones","nombre":"Leones del Caracas","g":31,"p":23,"ave":0.574,"dif":1.0,"casa":"18-10","visita":"13-13","ult10":"4-6","racha":"P4","quedan":2,"ca":372,"cp":307,"marca":"Clasificado"},{"pos":3,"equipo":"Tigres","nombre":"Tigres de Aragua","g":29,"p":25,"ave":0.537,"dif":3.0,"casa":"16-11","visita":"13-14","ult10":"3-7","racha":"G2","quedan":2,"ca":330,"cp":304,"marca":"Clasificado"},{"pos":4,"equipo":"Tiburones","nombre":"Tiburones de La Guaira","g":28,"p":26,"ave":0.519,"dif":4.0,"casa":"18-10","visita":"10-16","ult10":"5-5","racha":"G2","quedan":2,"ca":340,"cp":345,"marca":""},{"pos":5,"equipo":"Águilas","nombre":"Águilas del Zulia","g":27,"p":27,"ave":0.5,"dif":5.0,"casa":"15-11","visita":"12-16","ult10":"9-1","racha":"G7","quedan":2,"ca":334,"cp":312,"marca":""},{"pos":6,"equipo":"Magallanes","nombre":"Navegantes del Magallanes","g":26,"p":28,"ave":0.481,"dif":6.0,"casa":"14-13","visita":"12-15","ult10":"4-6","racha":"P2","quedan":2,"ca":323,"cp":344,"marca":""},{"pos":7,"equipo":"Caribes","nombre":"Caribes de Anzoátegui","g":22,"p":31,"ave":0.415,"dif":9.5,"casa":"13-12","visita":"9-19","ult10":"2-8","racha":"P7","quedan":3,"ca":331,"cp":376,"marca":"Eliminado"},{"pos":8,"equipo":"Bravos","nombre":"Bravos de Margarita","g":20,"p":33,"ave":0.377,"dif":11.5,"casa":"11-17","visita":"9-16","ult10":"4-6","racha":"P1","quedan":3,"ca":293,"cp":361,"marca":"Eliminado"}],"jornada":[{"dia":"sábado 26 de diciembre","juego":"Magallanes @ Tigres","hora":"4:00 p. m.","estadio":"Estadio José Pérez Colmenares","ciudad":"Maracay","canales":"ByM Sport, Beisbol Play"},{"dia":"sábado 26 de diciembre","juego":"Tiburones @ Cardenales","hora":"6:00 p. m.","estadio":"Estadio Antonio Herrera Gutiérrez","ciudad":"Barquisimeto","canales":"Televen, Beisbol Play"},{"dia":"sábado 26 de diciembre","juego":"Bravos @ Caribes","hora":"6:00 p. m.","estadio":"Estadio Alfonso “Chico” Carrasquel","ciudad":"Puerto La Cruz","canales":"1Baseball, Meridiano, Beisbol Play"},{"dia":"sábado 26 de diciembre","juego":"Leones @ Águilas","hora":"8:00 p. m.","estadio":"Estadio Luis Aparicio","ciudad":"Maracaibo","canales":"IVC, Beisbol Play"}],"definir":[{"juego":"Tiburones @ Cardenales","si_gana":"Tiburones","orden":1,"equipos":"Tiburones","tipo":"clasifica","texto":"Tiburones asegura el Round Robin","detalle":"Clasificación directa, entre los 4 primeros"},{"juego":"Tiburones @ Cardenales","si_gana":"Tiburones","orden":2,"equipos":"Águilas","tipo":"fuera_top4","texto":"Águilas queda fuera del top 4","detalle":"Solo podría entrar por el Comodín"},{"juego":"Tiburones @ Cardenales","si_gana":"Cardenales","orden":1,"equipos":"Cardenales","tipo":"clasifica","texto":"Cardenales asegura el 1.º puesto","detalle":""},{"juego":"Leones @ Águilas","si_gana":"Leones","orden":1,"equipos":"Tiburones","tipo":"clasifica","texto":"Tiburones asegura el Round Robin","detalle":"Clasificación directa, entre los 4 primeros"},{"juego":"Leones @ Águilas","si_gana":"Leones","orden":2,"equipos":"Águilas","tipo":"fuera_top4","texto":"Águilas queda fuera del top 4","detalle":"Solo podría entrar por el Comodín"},{"juego":"Leones @ Águilas","si_gana":"Águilas","orden":1,"equipos":"Cardenales","tipo":"clasifica","texto":"Cardenales asegura el 1.º puesto","detalle":""}],"abiertos":[],"cupos":[{"equipo":"Tiburones","record":"28-26","hoy":79.8,"victorias":2,"termina":"30-26","ocurre":17.0,"directo":100.0,"estado":"Seguro"},{"equipo":"Tiburones","record":"28-26","hoy":79.8,"victorias":1,"termina":"29-27","ocurre":48.5,"directo":82.85,"estado":""},{"equipo":"Tiburones","record":"28-26","hoy":79.8,"victorias":0,"termina":"28-28","ocurre":34.5,"directo":65.47,"estado":""},{"equipo":"Águilas","record":"27-27","hoy":20.2,"victorias":2,"termina":"29-27","ocurre":34.2,"directo":59.14,"estado":""},{"equipo":"Águilas","record":"27-27","hoy":20.2,"victorias":1,"termina":"28-28","ocurre":48.5,"directo":0.0,"estado":"Imposible"},{"equipo":"Águilas","record":"27-27","hoy":20.2,"victorias":0,"termina":"27-29","ocurre":17.2,"directo":0.0,"estado":"Imposible"}],"cupos_juegos":[{"partido":"26 dic · Leones @ Águilas","fecha":"26 dic","juego":"Leones @ Águilas","equipo":"Tiburones","si_gana_visitante":100.0,"si_gana_home":65.3,"cambio":34.7},{"partido":"26 dic · Leones @ Águilas","fecha":"26 dic","juego":"Leones @ Águilas","equipo":"Águilas","si_gana_visitante":0.0,"si_gana_home":34.7,"cambio":34.7},{"partido":"27 dic · Leones @ Águilas","fecha":"27 dic","juego":"Leones @ Águilas","equipo":"Tiburones","si_gana_visitante":100.0,"si_gana_home":65.5,"cambio":34.5},{"partido":"27 dic · Leones @ Águilas","fecha":"27 dic","juego":"Leones @ Águilas","equipo":"Águilas","si_gana_visitante":0.0,"si_gana_home":34.5,"cambio":34.5},{"partido":"26 dic · Tiburones @ Cardenales","fecha":"26 dic","juego":"Tiburones @ Cardenales","equipo":"Tiburones","si_gana_visitante":100.0,"si_gana_home":65.6,"cambio":34.4},{"partido":"26 dic · Tiburones @ Cardenales","fecha":"26 dic","juego":"Tiburones @ Cardenales","equipo":"Águilas","si_gana_visitante":0.0,"si_gana_home":34.4,"cambio":34.4}],"cupos_series":[{"par":"Águilas - Tiburones","serie":"4-4","carreras":"49-48","quedan":0,"situacion":"Águilas, por carreras (49-48)"}],"cupos_decide":[{"criterio":"Por victorias","prob":63.9},{"criterio":"Por menos juegos","prob":27.8},{"criterio":"Por serie particular","prob":0.0},{"criterio":"Por carreras","prob":8.3}],"innings":[{"inning":1,"etiqueta":"1.º","efectividad":6.83,"carreras_limpias":41,"innings_lanzados":54.0,"liga":5.99},{"inning":2,"etiqueta":"2.º","efectividad":4.83,"carreras_limpias":29,"innings_lanzados":54.0,"liga":4.94},{"inning":3,"etiqueta":"3.º","efectividad":5.0,"carreras_limpias":30,"innings_lanzados":54.0,"liga":5.82},{"inning":4,"etiqueta":"4.º","efectividad":4.83,"carreras_limpias":29,"innings_lanzados":54.0,"liga":4.96},{"inning":5,"etiqueta":"5.º","efectividad":7.67,"carreras_limpias":46,"innings_lanzados":54.0,"liga":6.61},{"inning":6,"etiqueta":"6.º","efectividad":5.17,"carreras_limpias":31,"innings_lanzados":54.0,"liga":5.76},{"inning":7,"etiqueta":"7.º","efectividad":6.33,"carreras_limpias":38,"innings_lanzados":54.0,"liga":5.99},{"inning":8,"etiqueta":"8.º","efectividad":7.5,"carreras_limpias":45,"innings_lanzados":54.0,"liga":5.58},{"inning":9,"etiqueta":"9.º","efectividad":5.77,"carreras_limpias":25,"innings_lanzados":39.0,"liga":5.16},{"inning":0,"etiqueta":"Temporada","efectividad":5.97,"carreras_limpias":315,"innings_lanzados":475.0,"liga":5.66}],"asis_resumen":[{"hasta":"22/12","total":1227745,"media":6897,"juegos":178,"sin_dato":8,"maracay":27,"mediana":5760,"record":39969,"record_juego":"Magallanes @ Leones","record_fecha":"2/12","antes":5416,"antes_juegos":191,"cambio":27.3,"clasico_total":213301,"clasico_media":26663,"clasico_juegos":8,"clasico_parte":17.4,"leones_sin_clasico":8726,"sin_clasico":5967,"leones_parte":45.1,"mas_10000":28,"recuperados":3,"faltan":"Caribes: 7 · Cardenales: 1"}],"asis_local":[{"equipo":"Leones","estadio":"Monumental Simón Bolívar","ciudad":"Caracas","juegos":27,"total":350293,"media":12974,"mayor":39969,"mayor_rival":"Magallanes","mayor_fecha":"2/12","antes":9942,"cambio":30.5,"sin_dato":0},{"equipo":"Tiburones","estadio":"Universitario","ciudad":"Caracas","juegos":28,"total":233079,"media":8324,"mayor":17758,"mayor_rival":"Leones","mayor_fecha":"20/10","antes":6772,"cambio":22.9,"sin_dato":0},{"equipo":"Cardenales","estadio":"Antonio Herrera Gutiérrez","ciudad":"Barquisimeto","juegos":24,"total":197364,"media":8224,"mayor":12994,"mayor_rival":"Bravos","mayor_fecha":"14/10","antes":5807,"cambio":41.6,"sin_dato":1},{"equipo":"Magallanes","estadio":"José Bernardo Pérez","ciudad":"Valencia","juegos":27,"total":199663,"media":7395,"mayor":15974,"mayor_rival":"Leones","mayor_fecha":"17/12","antes":5865,"cambio":26.1,"sin_dato":0},{"equipo":"Caribes","estadio":"Alfonso “Chico” Carrasquel","ciudad":"Puerto La Cruz","juegos":18,"total":76722,"media":4262,"mayor":11103,"mayor_rival":"Magallanes","mayor_fecha":"30/10","antes":3132,"cambio":36.1,"sin_dato":7},{"equipo":"Águilas","estadio":"Luis Aparicio","ciudad":"Maracaibo","juegos":26,"total":102034,"media":3924,"mayor":8945,"mayor_rival":"Magallanes","mayor_fecha":"18/12","antes":2963,"cambio":32.5,"sin_dato":0},{"equipo":"Bravos","estadio":"Nueva Esparta","ciudad":"Guatamare","juegos":28,"total":68590,"media":2450,"mayor":7126,"mayor_rival":"Caribes","mayor_fecha":"20/10","antes":3488,"cambio":-29.8,"sin_dato":0}],"asis_visita":[{"equipo":"Magallanes","juegos":24,"total":312863,"media":13036,"arrastre":136.4,"mayor":39969,"mayor_local":"Leones","mayor_fecha":"2/12","records":3},{"equipo":"Leones","juegos":20,"total":202809,"media":10140,"arrastre":87.5,"mayor":17758,"mayor_local":"Tiburones","mayor_fecha":"20/10","records":2},{"equipo":"Tiburones","juegos":20,"total":135090,"media":6754,"arrastre":3.0,"mayor":19478,"mayor_local":"Leones","mayor_fecha":"12/12","records":0},{"equipo":"Caribes","juegos":23,"total":132406,"media":5757,"arrastre":-22.3,"mayor":14832,"mayor_local":"Magallanes","mayor_fecha":"20/11","records":1},{"equipo":"Bravos","juegos":20,"total":102290,"media":5114,"arrastre":-37.1,"mayor":12994,"mayor_local":"Cardenales","mayor_fecha":"14/10","records":1},{"equipo":"Tigres","juegos":26,"total":129185,"media":4969,"arrastre":-30.9,"mayor":8888,"mayor_local":"Cardenales","mayor_fecha":"25/10","records":0},{"equipo":"Águilas","juegos":22,"total":107352,"media":4880,"arrastre":-37.4,"mayor":8819,"mayor_local":"Cardenales","mayor_fecha":"22/10","records":0},{"equipo":"Cardenales","juegos":23,"total":105750,"media":4598,"arrastre":-34.5,"mayor":8038,"mayor_local":"Leones","mayor_fecha":"13/11","records":0}],"asis_duelos":[{"duelo":"Leones - Magallanes","juegos":8,"total":213301,"media":26663},{"duelo":"Leones - Tiburones","juegos":8,"total":130518,"media":16315},{"duelo":"Magallanes - Tiburones","juegos":8,"total":77051,"media":9631},{"duelo":"Cardenales - Leones","juegos":8,"total":70050,"media":8756},{"duelo":"Caribes - Magallanes","juegos":8,"total":61652,"media":7706},{"duelo":"Cardenales - Magallanes","juegos":8,"total":61276,"media":7660}],"asis_top":[{"puesto":1,"fecha":"2/12","dia":"Miércoles","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":39969},{"puesto":2,"fecha":"17/11","dia":"Martes","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":39031},{"puesto":3,"fecha":"15/12","dia":"Martes","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":35641},{"puesto":4,"fecha":"24/10","dia":"Sábado","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":34950},{"puesto":5,"fecha":"12/12","dia":"Sábado","juego":"Tiburones @ Leones","estadio":"Monumental Simón Bolívar","publico":19478},{"puesto":6,"fecha":"29/11","dia":"Domingo","juego":"Tiburones @ Leones","estadio":"Monumental Simón Bolívar","publico":18917},{"puesto":7,"fecha":"20/10","dia":"Martes","juego":"Leones @ Tiburones","estadio":"Universitario","publico":17758},{"puesto":8,"fecha":"28/10","dia":"Miércoles","juego":"Tiburones @ Leones","estadio":"Monumental Simón Bolívar","publico":17379},{"puesto":9,"fecha":"4/11","dia":"Miércoles","juego":"Leones @ Tiburones","estadio":"Universitario","publico":16346},{"puesto":10,"fecha":"17/12","dia":"Jueves","juego":"Leones @ Magallanes","estadio":"José Bernardo Pérez","publico":15974}],"asis_semanas":[{"semana":1,"desde":"12/10","hasta":"18/10","juegos":18,"total":107190,"media":5955,"clasicos":0,"clasico":0,"resto":107190},{"semana":2,"desde":"19/10","hasta":"25/10","juegos":20,"total":148781,"media":7439,"clasicos":2,"clasico":50821,"resto":97960},{"semana":3,"desde":"26/10","hasta":"1/11","juegos":21,"total":119478,"media":5689,"clasicos":0,"clasico":0,"resto":119478},{"semana":4,"desde":"3/11","hasta":"8/11","juegos":17,"total":101796,"media":5988,"clasicos":0,"clasico":0,"resto":101796},{"semana":5,"desde":"9/11","hasta":"15/11","juegos":17,"total":80430,"media":4731,"clasicos":0,"clasico":0,"resto":80430},{"semana":6,"desde":"16/11","hasta":"22/11","juegos":16,"total":146659,"media":9166,"clasicos":2,"clasico":54942,"resto":91717},{"semana":7,"desde":"23/11","hasta":"29/11","juegos":17,"total":123392,"media":7258,"clasicos":1,"clasico":15954,"resto":107438},{"semana":8,"desde":"2/12","hasta":"6/12","juegos":14,"total":124374,"media":8884,"clasicos":1,"clasico":39969,"resto":84405},{"semana":9,"desde":"7/12","hasta":"13/12","juegos":16,"total":88110,"media":5507,"clasicos":0,"clasico":0,"resto":88110},{"semana":10,"desde":"14/12","hasta":"20/12","juegos":16,"total":143434,"media":8965,"clasicos":2,"clasico":51615,"resto":91819},{"semana":11,"desde":"21/12","hasta":"22/12","juegos":6,"total":44101,"media":7350,"clasicos":0,"clasico":0,"resto":44101}]};
+    var DATOS = {"resumen":[{"datos_hasta":"22/12/2026","juegos_restantes":9,"simulaciones":200000,"juego_extra":0.0,"empate_4":36.0,"desempate_serie_particular":8.3,"local_pct":55.0}],"equipos":[{"equipo":"Cardenales","nombre":"Cardenales de Lara","g":32,"p":22,"quedan":2,"pos_actual":1,"rec_g":33.2,"rec_p":22.8,"rr_directo":100.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":100.0,"no_llega":0.0,"serie_si_5":null,"serie_si_6":null,"pos_1":92.8,"pos_2":7.2,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Asegurado","comodin_magico":"Asegurado","elim_rr":"Imposible","elim_todo":"Imposible","nota_magico":"","rr_magico_n":0,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Leones","nombre":"Leones del Caracas","g":31,"p":23,"quedan":2,"pos_actual":2,"rec_g":31.8,"rec_p":24.2,"rr_directo":100.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":100.0,"no_llega":0.0,"serie_si_5":null,"serie_si_6":null,"pos_1":7.2,"pos_2":92.8,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Asegurado","comodin_magico":"Asegurado","elim_rr":"Imposible","elim_todo":"Imposible","nota_magico":"","rr_magico_n":0,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Tigres","nombre":"Tigres de Aragua","g":29,"p":25,"quedan":2,"pos_actual":3,"rec_g":30.0,"rec_p":26.0,"rr_directo":100.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":100.0,"no_llega":0.0,"serie_si_5":null,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":96.0,"pos_4":4.0,"pos_5":0.0,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Asegurado","comodin_magico":"Asegurado","elim_rr":"Imposible","elim_todo":"Imposible","nota_magico":"","rr_magico_n":0,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Tiburones","nombre":"Tiburones de La Guaira","g":28,"p":26,"quedan":2,"pos_actual":4,"rec_g":28.8,"rec_p":27.2,"rr_directo":79.8,"quinto":20.2,"sexto":0.0,"comodin":20.2,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":16.5,"comodin_pierde":3.7,"rr_total":96.3,"no_llega":3.7,"serie_si_5":81.8,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":4.0,"pos_4":75.8,"pos_5":20.2,"pos_6":0.0,"pos_7":0.0,"pos_8":0.0,"rr_magico":"2 de 2","comodin_magico":"Asegurado","elim_rr":"Depende de rivales","elim_todo":"Imposible","nota_magico":"Con 1 asegura al menos empatar el 4.º puesto","rr_magico_n":2,"comodin_magico_n":0,"elim_rr_n":null,"elim_todo_n":null},{"equipo":"Águilas","nombre":"Águilas del Zulia","g":27,"p":27,"quedan":2,"pos_actual":5,"rec_g":28.2,"rec_p":27.8,"rr_directo":20.2,"quinto":75.7,"sexto":4.1,"comodin":79.8,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":66.6,"comodin_pierde":13.2,"rr_total":86.8,"no_llega":13.2,"serie_si_5":86.4,"serie_si_6":27.6,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":20.2,"pos_5":75.7,"pos_6":4.1,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Necesita ayuda","comodin_magico":"Asegurado","elim_rr":"1 de 2","elim_todo":"Imposible","nota_magico":"","rr_magico_n":null,"comodin_magico_n":0,"elim_rr_n":1,"elim_todo_n":null},{"equipo":"Magallanes","nombre":"Navegantes del Magallanes","g":26,"p":28,"quedan":2,"pos_actual":6,"rec_g":27.0,"rec_p":29.0,"rr_directo":0.0,"quinto":4.1,"sexto":95.9,"comodin":100.0,"eliminado":0.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":16.9,"comodin_pierde":83.1,"rr_total":16.9,"no_llega":83.1,"serie_si_5":72.4,"serie_si_6":14.6,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":0.0,"pos_5":4.1,"pos_6":95.9,"pos_7":0.0,"pos_8":0.0,"rr_magico":"Fuera del top 4","comodin_magico":"Asegurado","elim_rr":"Fuera del top 4","elim_todo":"Imposible","nota_magico":"","rr_magico_n":null,"comodin_magico_n":0,"elim_rr_n":0,"elim_todo_n":null},{"equipo":"Caribes","nombre":"Caribes de Anzoátegui","g":22,"p":31,"quedan":3,"pos_actual":7,"rec_g":23.7,"rec_p":32.3,"rr_directo":0.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":100.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":0.0,"no_llega":100.0,"serie_si_5":null,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":91.0,"pos_8":9.0,"rr_magico":"Fuera del top 4","comodin_magico":"Fuera del top 6","elim_rr":"Fuera del top 4","elim_todo":"Ya eliminado","nota_magico":"","rr_magico_n":null,"comodin_magico_n":null,"elim_rr_n":0,"elim_todo_n":0},{"equipo":"Bravos","nombre":"Bravos de Margarita","g":20,"p":33,"quedan":3,"pos_actual":8,"rec_g":21.3,"rec_p":34.7,"rr_directo":0.0,"quinto":0.0,"sexto":0.0,"comodin":0.0,"eliminado":100.0,"juego_extra":0.0,"gana_juego_extra":0.0,"via_comodin":0.0,"comodin_pierde":0.0,"rr_total":0.0,"no_llega":100.0,"serie_si_5":null,"serie_si_6":null,"pos_1":0.0,"pos_2":0.0,"pos_3":0.0,"pos_4":0.0,"pos_5":0.0,"pos_6":0.0,"pos_7":9.0,"pos_8":91.0,"rr_magico":"Fuera del top 4","comodin_magico":"Fuera del top 6","elim_rr":"Fuera del top 4","elim_todo":"Ya eliminado","nota_magico":"","rr_magico_n":null,"comodin_magico_n":null,"elim_rr_n":0,"elim_todo_n":0}],"comodin":[{"serie":"Magallanes @ Águilas","prob":75.7},{"serie":"Magallanes @ Tiburones","prob":20.2},{"serie":"Águilas @ Magallanes","prob":4.1}],"juego_extra":[],"historial":[{"fecha":"2026-12-14","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-14","equipo":"Cardenales","rr_directo":96.6,"rr_total":99.1,"comodin":3.4,"eliminado":0.0},{"fecha":"2026-12-14","equipo":"Tigres","rr_directo":96.6,"rr_total":99.0,"comodin":3.4,"eliminado":0.0},{"fecha":"2026-12-14","equipo":"Tiburones","rr_directo":67.7,"rr_total":88.5,"comodin":31.8,"eliminado":0.6},{"fecha":"2026-12-14","equipo":"Magallanes","rr_directo":20.0,"rr_total":58.7,"comodin":70.9,"eliminado":9.1},{"fecha":"2026-12-14","equipo":"Caribes","rr_directo":18.8,"rr_total":48.8,"comodin":72.5,"eliminado":8.8},{"fecha":"2026-12-14","equipo":"Águilas","rr_directo":0.4,"rr_total":5.8,"comodin":18.0,"eliminado":81.6},{"fecha":"2026-12-14","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-15","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-15","equipo":"Cardenales","rr_directo":98.6,"rr_total":99.7,"comodin":1.4,"eliminado":0.0},{"fecha":"2026-12-15","equipo":"Tigres","rr_directo":92.9,"rr_total":98.2,"comodin":7.0,"eliminado":0.1},{"fecha":"2026-12-15","equipo":"Tiburones","rr_directo":64.2,"rr_total":87.6,"comodin":34.8,"eliminado":1.0},{"fecha":"2026-12-15","equipo":"Magallanes","rr_directo":33.5,"rr_total":73.1,"comodin":60.8,"eliminado":5.7},{"fecha":"2026-12-15","equipo":"Caribes","rr_directo":10.0,"rr_total":33.2,"comodin":70.6,"eliminado":19.5},{"fecha":"2026-12-15","equipo":"Águilas","rr_directo":0.8,"rr_total":8.2,"comodin":25.4,"eliminado":73.8},{"fecha":"2026-12-15","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-16","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-16","equipo":"Cardenales","rr_directo":99.7,"rr_total":100.0,"comodin":0.3,"eliminado":0.0},{"fecha":"2026-12-16","equipo":"Tigres","rr_directo":89.4,"rr_total":97.5,"comodin":10.4,"eliminado":0.1},{"fecha":"2026-12-16","equipo":"Tiburones","rr_directo":67.4,"rr_total":89.5,"comodin":31.2,"eliminado":1.4},{"fecha":"2026-12-16","equipo":"Magallanes","rr_directo":36.3,"rr_total":75.7,"comodin":57.7,"eliminado":6.0},{"fecha":"2026-12-16","equipo":"Caribes","rr_directo":5.4,"rr_total":23.1,"comodin":59.5,"eliminado":35.2},{"fecha":"2026-12-16","equipo":"Águilas","rr_directo":1.8,"rr_total":14.2,"comodin":40.9,"eliminado":57.3},{"fecha":"2026-12-16","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-17","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-17","equipo":"Cardenales","rr_directo":99.7,"rr_total":100.0,"comodin":0.3,"eliminado":0.0},{"fecha":"2026-12-17","equipo":"Tigres","rr_directo":84.9,"rr_total":96.4,"comodin":15.0,"eliminado":0.2},{"fecha":"2026-12-17","equipo":"Tiburones","rr_directo":63.7,"rr_total":90.2,"comodin":35.0,"eliminado":1.3},{"fecha":"2026-12-17","equipo":"Magallanes","rr_directo":47.0,"rr_total":82.7,"comodin":50.2,"eliminado":2.8},{"fecha":"2026-12-17","equipo":"Caribes","rr_directo":3.0,"rr_total":14.5,"comodin":50.0,"eliminado":47.0},{"fecha":"2026-12-17","equipo":"Águilas","rr_directo":1.8,"rr_total":16.3,"comodin":49.5,"eliminado":48.7},{"fecha":"2026-12-17","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.1,"eliminado":99.9},{"fecha":"2026-12-18","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-18","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-18","equipo":"Tigres","rr_directo":78.9,"rr_total":94.2,"comodin":20.7,"eliminado":0.4},{"fecha":"2026-12-18","equipo":"Tiburones","rr_directo":82.3,"rr_total":95.7,"comodin":17.3,"eliminado":0.3},{"fecha":"2026-12-18","equipo":"Magallanes","rr_directo":34.4,"rr_total":75.6,"comodin":61.7,"eliminado":3.9},{"fecha":"2026-12-18","equipo":"Caribes","rr_directo":1.4,"rr_total":8.8,"comodin":33.5,"eliminado":65.1},{"fecha":"2026-12-18","equipo":"Águilas","rr_directo":3.0,"rr_total":25.7,"comodin":66.7,"eliminado":30.2},{"fecha":"2026-12-18","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-19","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-19","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-19","equipo":"Tigres","rr_directo":93.7,"rr_total":98.4,"comodin":6.3,"eliminado":0.0},{"fecha":"2026-12-19","equipo":"Tiburones","rr_directo":72.0,"rr_total":91.6,"comodin":27.4,"eliminado":0.6},{"fecha":"2026-12-19","equipo":"Magallanes","rr_directo":26.7,"rr_total":68.9,"comodin":69.3,"eliminado":3.9},{"fecha":"2026-12-19","equipo":"Caribes","rr_directo":0.5,"rr_total":4.5,"comodin":18.0,"eliminado":81.4},{"fecha":"2026-12-19","equipo":"Águilas","rr_directo":7.1,"rr_total":36.5,"comodin":78.9,"eliminado":14.0},{"fecha":"2026-12-19","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-20","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-20","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-20","equipo":"Tigres","rr_directo":88.8,"rr_total":96.3,"comodin":11.2,"eliminado":0.0},{"fecha":"2026-12-20","equipo":"Tiburones","rr_directo":47.7,"rr_total":80.7,"comodin":51.4,"eliminado":1.0},{"fecha":"2026-12-20","equipo":"Magallanes","rr_directo":48.6,"rr_total":75.5,"comodin":50.9,"eliminado":0.5},{"fecha":"2026-12-20","equipo":"Caribes","rr_directo":0.0,"rr_total":0.9,"comodin":4.9,"eliminado":95.1},{"fecha":"2026-12-20","equipo":"Águilas","rr_directo":15.0,"rr_total":46.5,"comodin":81.6,"eliminado":3.4},{"fecha":"2026-12-20","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-21","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Tigres","rr_directo":96.8,"rr_total":99.3,"comodin":3.2,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Tiburones","rr_directo":65.9,"rr_total":90.0,"comodin":34.1,"eliminado":0.0},{"fecha":"2026-12-21","equipo":"Magallanes","rr_directo":15.0,"rr_total":50.0,"comodin":84.7,"eliminado":0.3},{"fecha":"2026-12-21","equipo":"Caribes","rr_directo":0.0,"rr_total":0.1,"comodin":0.5,"eliminado":99.5},{"fecha":"2026-12-21","equipo":"Águilas","rr_directo":22.2,"rr_total":60.7,"comodin":77.6,"eliminado":0.2},{"fecha":"2026-12-21","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-22","equipo":"Leones","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Cardenales","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Tigres","rr_directo":100.0,"rr_total":100.0,"comodin":0.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Tiburones","rr_directo":79.8,"rr_total":96.3,"comodin":20.2,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Magallanes","rr_directo":0.0,"rr_total":16.9,"comodin":100.0,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Caribes","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0},{"fecha":"2026-12-22","equipo":"Águilas","rr_directo":20.2,"rr_total":86.8,"comodin":79.8,"eliminado":0.0},{"fecha":"2026-12-22","equipo":"Bravos","rr_directo":0.0,"rr_total":0.0,"comodin":0.0,"eliminado":100.0}],"foco_calendario":[{"n":1,"fecha":"26 dic","juego":"Tiburones @ Cardenales","rival":"Cardenales","condicion":"Visitante","prob_ganar":41.2,"impacto":34.4},{"n":2,"fecha":"27 dic","juego":"Tiburones @ Cardenales","rival":"Cardenales","condicion":"Visitante","prob_ganar":41.2,"impacto":0.1}],"foco_claves":[{"fecha":"26 dic","juego":"Leones @ Águilas","conviene":"Leones","impacto":34.7},{"fecha":"27 dic","juego":"Leones @ Águilas","conviene":"Leones","impacto":34.5}],"foco_victorias":[{"victorias":0,"etiqueta":"0 de 2","record":"28-28","prob":34.5,"rr_directo":65.5,"via_comodin":28.2,"rr_total":93.6,"eliminado":0.0},{"victorias":1,"etiqueta":"1 de 2","record":"29-27","prob":48.5,"rr_directo":82.8,"via_comodin":14.1,"rr_total":96.9,"eliminado":0.0},{"victorias":2,"etiqueta":"2 de 2","record":"30-26","prob":17.0,"rr_directo":100.0,"via_comodin":0.0,"rr_total":100.0,"eliminado":0.0}],"especial":[{"resultados_dia":"martes 22/12","referencia":"21/12","jornada_dia":"sábado 26 de diciembre","cupos":1,"cupos_titulo":"el último cupo directo","empate_4_5":36.1,"innings_hasta":"22/12"}],"resultados":[{"orden":1,"juego":"Leones @ Tiburones","equipo":"Leones","condicion":"Visitante","carreras":4,"hits":9,"errores":0,"gano":false,"record":"31-23","puesto":2,"mide":"Terminar en el 1.º puesto","antes":43.0,"ahora":7.2,"cambio":-35.8,"estado":"","ganador":"Ramón Santos","perdedor":"Adbert Alzolay","salvado":""},{"orden":1,"juego":"Leones @ Tiburones","equipo":"Tiburones","condicion":"Home club","carreras":5,"hits":11,"errores":0,"gano":true,"record":"28-26","puesto":4,"mide":"Llegar al Round Robin","antes":90.0,"ahora":96.3,"cambio":6.3,"estado":"","ganador":"Ramón Santos","perdedor":"Adbert Alzolay","salvado":""},{"orden":2,"juego":"Caribes @ Tigres","equipo":"Caribes","condicion":"Visitante","carreras":2,"hits":6,"errores":3,"gano":false,"record":"22-31","puesto":7,"mide":"Quedó eliminado","antes":null,"ahora":null,"cambio":null,"estado":"eliminado","ganador":"Beau Philip","perdedor":"Eduardo Salazar","salvado":"Luis Pacheco"},{"orden":2,"juego":"Caribes @ Tigres","equipo":"Tigres","condicion":"Home club","carreras":3,"hits":10,"errores":0,"gano":true,"record":"29-25","puesto":3,"mide":"Aseguró el Round Robin","antes":null,"ahora":null,"cambio":null,"estado":"clasificado","ganador":"Beau Philip","perdedor":"Eduardo Salazar","salvado":"Luis Pacheco"},{"orden":3,"juego":"Bravos @ Cardenales","equipo":"Bravos","condicion":"Visitante","carreras":6,"hits":12,"errores":1,"gano":false,"record":"20-33","puesto":8,"mide":"Eliminado","antes":null,"ahora":null,"cambio":null,"estado":"eliminado","ganador":"Scott Engler","perdedor":"Cristian Alvarado","salvado":""},{"orden":3,"juego":"Bravos @ Cardenales","equipo":"Cardenales","condicion":"Home club","carreras":8,"hits":12,"errores":0,"gano":true,"record":"32-22","puesto":1,"mide":"Terminar en el 1.º puesto","antes":57.0,"ahora":92.8,"cambio":35.8,"estado":"","ganador":"Scott Engler","perdedor":"Cristian Alvarado","salvado":""},{"orden":4,"juego":"Águilas @ Magallanes","equipo":"Águilas","condicion":"Visitante","carreras":12,"hits":19,"errores":1,"gano":true,"record":"27-27","puesto":5,"mide":"Llegar al Round Robin","antes":60.7,"ahora":86.8,"cambio":26.1,"estado":"","ganador":"Nick Fanti","perdedor":"Wilmer Flores","salvado":""},{"orden":4,"juego":"Águilas @ Magallanes","equipo":"Magallanes","condicion":"Home club","carreras":4,"hits":7,"errores":0,"gano":false,"record":"26-28","puesto":6,"mide":"Llegar al Round Robin","antes":50.0,"ahora":16.9,"cambio":-33.1,"estado":"","ganador":"Nick Fanti","perdedor":"Wilmer Flores","salvado":""}],"tabla":[{"pos":1,"equipo":"Cardenales","nombre":"Cardenales de Lara","g":32,"p":22,"ave":0.593,"dif":0.0,"casa":"19-7","visita":"13-15","ult10":"8-2","racha":"G1","quedan":2,"ca":347,"cp":321,"marca":"Clasificado"},{"pos":2,"equipo":"Leones","nombre":"Leones del Caracas","g":31,"p":23,"ave":0.574,"dif":1.0,"casa":"18-10","visita":"13-13","ult10":"4-6","racha":"P4","quedan":2,"ca":372,"cp":307,"marca":"Clasificado"},{"pos":3,"equipo":"Tigres","nombre":"Tigres de Aragua","g":29,"p":25,"ave":0.537,"dif":3.0,"casa":"16-11","visita":"13-14","ult10":"3-7","racha":"G2","quedan":2,"ca":330,"cp":304,"marca":"Clasificado"},{"pos":4,"equipo":"Tiburones","nombre":"Tiburones de La Guaira","g":28,"p":26,"ave":0.519,"dif":4.0,"casa":"18-10","visita":"10-16","ult10":"5-5","racha":"G2","quedan":2,"ca":340,"cp":345,"marca":""},{"pos":5,"equipo":"Águilas","nombre":"Águilas del Zulia","g":27,"p":27,"ave":0.5,"dif":5.0,"casa":"15-11","visita":"12-16","ult10":"9-1","racha":"G7","quedan":2,"ca":334,"cp":312,"marca":""},{"pos":6,"equipo":"Magallanes","nombre":"Navegantes del Magallanes","g":26,"p":28,"ave":0.481,"dif":6.0,"casa":"14-13","visita":"12-15","ult10":"4-6","racha":"P2","quedan":2,"ca":323,"cp":344,"marca":""},{"pos":7,"equipo":"Caribes","nombre":"Caribes de Anzoátegui","g":22,"p":31,"ave":0.415,"dif":9.5,"casa":"13-12","visita":"9-19","ult10":"2-8","racha":"P7","quedan":3,"ca":331,"cp":376,"marca":"Eliminado"},{"pos":8,"equipo":"Bravos","nombre":"Bravos de Margarita","g":20,"p":33,"ave":0.377,"dif":11.5,"casa":"11-17","visita":"9-16","ult10":"4-6","racha":"P1","quedan":3,"ca":293,"cp":361,"marca":"Eliminado"}],"jornada":[{"dia":"sábado 26 de diciembre","juego":"Magallanes @ Tigres","hora":"4:00 p. m.","estadio":"Estadio José Pérez Colmenares","ciudad":"Maracay","canales":"ByM Sport, Beisbol Play"},{"dia":"sábado 26 de diciembre","juego":"Tiburones @ Cardenales","hora":"6:00 p. m.","estadio":"Estadio Antonio Herrera Gutiérrez","ciudad":"Barquisimeto","canales":"Televen, Beisbol Play"},{"dia":"sábado 26 de diciembre","juego":"Bravos @ Caribes","hora":"6:00 p. m.","estadio":"Estadio Alfonso “Chico” Carrasquel","ciudad":"Puerto La Cruz","canales":"1Baseball, Meridiano, Beisbol Play"},{"dia":"sábado 26 de diciembre","juego":"Leones @ Águilas","hora":"8:00 p. m.","estadio":"Estadio Luis Aparicio","ciudad":"Maracaibo","canales":"IVC, Beisbol Play"}],"definir":[{"juego":"Tiburones @ Cardenales","si_gana":"Tiburones","orden":1,"equipos":"Tiburones","tipo":"clasifica","texto":"Tiburones asegura el Round Robin","detalle":"Clasificación directa, entre los 4 primeros"},{"juego":"Tiburones @ Cardenales","si_gana":"Tiburones","orden":2,"equipos":"Águilas","tipo":"fuera_top4","texto":"Águilas queda fuera del top 4","detalle":"Solo podría entrar por el Comodín"},{"juego":"Tiburones @ Cardenales","si_gana":"Cardenales","orden":1,"equipos":"Cardenales","tipo":"clasifica","texto":"Cardenales asegura el 1.º puesto","detalle":""},{"juego":"Leones @ Águilas","si_gana":"Leones","orden":1,"equipos":"Tiburones","tipo":"clasifica","texto":"Tiburones asegura el Round Robin","detalle":"Clasificación directa, entre los 4 primeros"},{"juego":"Leones @ Águilas","si_gana":"Leones","orden":2,"equipos":"Águilas","tipo":"fuera_top4","texto":"Águilas queda fuera del top 4","detalle":"Solo podría entrar por el Comodín"},{"juego":"Leones @ Águilas","si_gana":"Águilas","orden":1,"equipos":"Cardenales","tipo":"clasifica","texto":"Cardenales asegura el 1.º puesto","detalle":""}],"abiertos":[],"cupos":[{"equipo":"Tiburones","record":"28-26","hoy":79.8,"victorias":2,"termina":"30-26","ocurre":17.0,"directo":100.0,"estado":"Seguro"},{"equipo":"Tiburones","record":"28-26","hoy":79.8,"victorias":1,"termina":"29-27","ocurre":48.5,"directo":82.85,"estado":""},{"equipo":"Tiburones","record":"28-26","hoy":79.8,"victorias":0,"termina":"28-28","ocurre":34.5,"directo":65.47,"estado":""},{"equipo":"Águilas","record":"27-27","hoy":20.2,"victorias":2,"termina":"29-27","ocurre":34.2,"directo":59.14,"estado":""},{"equipo":"Águilas","record":"27-27","hoy":20.2,"victorias":1,"termina":"28-28","ocurre":48.5,"directo":0.0,"estado":"Imposible"},{"equipo":"Águilas","record":"27-27","hoy":20.2,"victorias":0,"termina":"27-29","ocurre":17.2,"directo":0.0,"estado":"Imposible"}],"cupos_juegos":[{"partido":"26 dic · Leones @ Águilas","fecha":"26 dic","juego":"Leones @ Águilas","equipo":"Tiburones","si_gana_visitante":100.0,"si_gana_home":65.3,"cambio":34.7},{"partido":"26 dic · Leones @ Águilas","fecha":"26 dic","juego":"Leones @ Águilas","equipo":"Águilas","si_gana_visitante":0.0,"si_gana_home":34.7,"cambio":34.7},{"partido":"27 dic · Leones @ Águilas","fecha":"27 dic","juego":"Leones @ Águilas","equipo":"Tiburones","si_gana_visitante":100.0,"si_gana_home":65.5,"cambio":34.5},{"partido":"27 dic · Leones @ Águilas","fecha":"27 dic","juego":"Leones @ Águilas","equipo":"Águilas","si_gana_visitante":0.0,"si_gana_home":34.5,"cambio":34.5},{"partido":"26 dic · Tiburones @ Cardenales","fecha":"26 dic","juego":"Tiburones @ Cardenales","equipo":"Tiburones","si_gana_visitante":100.0,"si_gana_home":65.6,"cambio":34.4},{"partido":"26 dic · Tiburones @ Cardenales","fecha":"26 dic","juego":"Tiburones @ Cardenales","equipo":"Águilas","si_gana_visitante":0.0,"si_gana_home":34.4,"cambio":34.4}],"cupos_series":[{"par":"Águilas - Tiburones","serie":"4-4","carreras":"49-48","quedan":0,"situacion":"Águilas, por carreras (49-48)"}],"cupos_decide":[{"criterio":"Por victorias","prob":63.9},{"criterio":"Por menos juegos","prob":27.8},{"criterio":"Por serie particular","prob":0.0},{"criterio":"Por carreras","prob":8.3}],"innings":[{"inning":1,"etiqueta":"1.º","efectividad":6.83,"carreras_limpias":41,"innings_lanzados":54.0,"liga":5.99,"average":0.328,"hits":77,"turnos":235,"liga_average":0.309},{"inning":2,"etiqueta":"2.º","efectividad":4.83,"carreras_limpias":29,"innings_lanzados":54.0,"liga":4.94,"average":0.274,"hits":57,"turnos":208,"liga_average":0.274},{"inning":3,"etiqueta":"3.º","efectividad":5.0,"carreras_limpias":30,"innings_lanzados":54.0,"liga":5.82,"average":0.339,"hits":75,"turnos":221,"liga_average":0.304},{"inning":4,"etiqueta":"4.º","efectividad":4.83,"carreras_limpias":29,"innings_lanzados":54.0,"liga":4.96,"average":0.282,"hits":60,"turnos":213,"liga_average":0.279},{"inning":5,"etiqueta":"5.º","efectividad":7.67,"carreras_limpias":46,"innings_lanzados":54.0,"liga":6.61,"average":0.323,"hits":74,"turnos":229,"liga_average":0.303},{"inning":6,"etiqueta":"6.º","efectividad":5.17,"carreras_limpias":31,"innings_lanzados":54.0,"liga":5.76,"average":0.265,"hits":57,"turnos":215,"liga_average":0.284},{"inning":7,"etiqueta":"7.º","efectividad":6.33,"carreras_limpias":38,"innings_lanzados":54.0,"liga":5.99,"average":0.286,"hits":59,"turnos":206,"liga_average":0.284},{"inning":8,"etiqueta":"8.º","efectividad":7.5,"carreras_limpias":45,"innings_lanzados":54.0,"liga":5.58,"average":0.235,"hits":48,"turnos":204,"liga_average":0.275},{"inning":9,"etiqueta":"9.º","efectividad":5.77,"carreras_limpias":25,"innings_lanzados":39.0,"liga":5.16,"average":0.29,"hits":45,"turnos":155,"liga_average":0.279},{"inning":0,"etiqueta":"Temporada","efectividad":5.97,"carreras_limpias":315,"innings_lanzados":475.0,"liga":5.66,"average":0.293,"hits":556,"turnos":1897,"liga_average":0.289}],"tib_bateo":[{"jugador":"Brayan Rocchio","ultimo":"22/12","hasta":"22/12","posicion":"Infielder","juegos":14,"apariciones":59,"hits":19,"dobles":3,"jonrones":1,"impulsadas":13,"anotadas":11,"robadas":3,"average":0.413,"obp":0.508,"ops":1.138,"nota":"","orden":1,"destacado":0},{"jugador":"Gabriel Arias","ultimo":"22/12","hasta":"22/12","posicion":"Infielder","juegos":30,"apariciones":135,"hits":40,"dobles":8,"jonrones":9,"impulsadas":37,"anotadas":31,"robadas":2,"average":0.342,"obp":0.422,"ops":1.08,"nota":"Líder del equipo en jonrones (9)","orden":2,"destacado":1},{"jugador":"Luis Lara","ultimo":"14/12","hasta":"22/12","posicion":"Jardinero","juegos":22,"apariciones":106,"hits":27,"dobles":11,"jonrones":3,"impulsadas":9,"anotadas":26,"robadas":2,"average":0.318,"obp":0.448,"ops":1.001,"nota":"","orden":3,"destacado":0},{"jugador":"Simón Muzziotti","ultimo":"22/12","hasta":"22/12","posicion":"Jardinero","juegos":54,"apariciones":252,"hits":86,"dobles":17,"jonrones":7,"impulsadas":48,"anotadas":52,"robadas":4,"average":0.371,"obp":0.417,"ops":0.96,"nota":"Líder de la liga en hits (86) y anotadas (52); 2.º en impulsadas (48) y dobles (17)","orden":4,"destacado":2},{"jugador":"Jorge Barrosa","ultimo":"22/12","hasta":"22/12","posicion":"Jardinero","juegos":52,"apariciones":252,"hits":68,"dobles":10,"jonrones":4,"impulsadas":21,"anotadas":45,"robadas":7,"average":0.313,"obp":0.389,"ops":0.841,"nota":"2.º de la liga en triples (4); 4.º en anotadas (45)","orden":5,"destacado":3},{"jugador":"Daniel Montaño","ultimo":"22/12","hasta":"22/12","posicion":"Jardinero","juegos":34,"apariciones":140,"hits":31,"dobles":7,"jonrones":2,"impulsadas":18,"anotadas":22,"robadas":1,"average":0.272,"obp":0.407,"ops":0.828,"nota":"","orden":6,"destacado":0},{"jugador":"Jadher Areinamo","ultimo":"22/12","hasta":"22/12","posicion":"Infielder","juegos":24,"apariciones":102,"hits":28,"dobles":4,"jonrones":4,"impulsadas":16,"anotadas":16,"robadas":3,"average":0.301,"obp":0.333,"ops":0.806,"nota":"","orden":7,"destacado":0},{"jugador":"Jurickson Profar","ultimo":"12/12","hasta":"22/12","posicion":"Jardinero","juegos":32,"apariciones":138,"hits":32,"dobles":6,"jonrones":3,"impulsadas":22,"anotadas":22,"robadas":1,"average":0.283,"obp":0.378,"ops":0.794,"nota":"","orden":8,"destacado":0},{"jugador":"Juniel Querecuto","ultimo":"22/12","hasta":"22/12","posicion":"Infielder","juegos":49,"apariciones":194,"hits":53,"dobles":9,"jonrones":3,"impulsadas":32,"anotadas":19,"robadas":1,"average":0.299,"obp":0.337,"ops":0.749,"nota":"","orden":9,"destacado":0},{"jugador":"Rafael Marchán","ultimo":"22/12","hasta":"22/12","posicion":"Receptor","juegos":23,"apariciones":77,"hits":17,"dobles":3,"jonrones":1,"impulsadas":7,"anotadas":13,"robadas":0,"average":0.254,"obp":0.351,"ops":0.724,"nota":"","orden":10,"destacado":0},{"jugador":"Máximo Acosta","ultimo":"21/12","hasta":"22/12","posicion":"Infielder","juegos":22,"apariciones":84,"hits":13,"dobles":4,"jonrones":1,"impulsadas":9,"anotadas":10,"robadas":3,"average":0.194,"obp":0.357,"ops":0.685,"nota":"","orden":11,"destacado":0},{"jugador":"Sebastián Rivero","ultimo":"21/12","hasta":"22/12","posicion":"Receptor","juegos":39,"apariciones":140,"hits":31,"dobles":5,"jonrones":4,"impulsadas":20,"anotadas":14,"robadas":0,"average":0.242,"obp":0.292,"ops":0.667,"nota":"","orden":12,"destacado":0},{"jugador":"Alcides Escobar","ultimo":"19/12","hasta":"22/12","posicion":"Infielder","juegos":31,"apariciones":113,"hits":25,"dobles":1,"jonrones":3,"impulsadas":15,"anotadas":17,"robadas":1,"average":0.25,"obp":0.291,"ops":0.661,"nota":"","orden":13,"destacado":0}],"tib_pitcheo":[{"jugador":"Jorge Alcalá","ultimo":"21/12","hasta":"22/12","rol":"Relevista","juegos":10,"aperturas":0,"innings":"11.0","ganados":3,"perdidos":1,"salvados":1,"holds":1,"efectividad":0.0,"whip":1.18,"ponches":5,"boletos":4,"nota":"","orden":1,"destacado":0},{"jugador":"Ramón Santos","ultimo":"22/12","hasta":"22/12","rol":"Relevista","juegos":30,"aperturas":0,"innings":"26.0","ganados":2,"perdidos":1,"salvados":6,"holds":6,"efectividad":2.42,"whip":1.15,"ponches":27,"boletos":15,"nota":"4.º de la liga en salvados (6); 5.º en holds (6)","orden":2,"destacado":1},{"jugador":"Luis Arejula","ultimo":"20/12","hasta":"22/12","rol":"Relevista","juegos":16,"aperturas":0,"innings":"28.1","ganados":4,"perdidos":0,"salvados":0,"holds":1,"efectividad":2.54,"whip":1.38,"ponches":19,"boletos":7,"nota":"3.º de la liga en ganados (4)","orden":3,"destacado":2},{"jugador":"Alex Martínez","ultimo":"22/12","hasta":"22/12","rol":"Relevista","juegos":13,"aperturas":0,"innings":"12.1","ganados":1,"perdidos":0,"salvados":0,"holds":3,"efectividad":2.92,"whip":1.38,"ponches":8,"boletos":8,"nota":"","orden":4,"destacado":0},{"jugador":"Emerson Martínez","ultimo":"20/12","hasta":"22/12","rol":"Relevista","juegos":19,"aperturas":0,"innings":"16.2","ganados":1,"perdidos":1,"salvados":0,"holds":5,"efectividad":3.78,"whip":1.44,"ponches":8,"boletos":7,"nota":"","orden":5,"destacado":0},{"jugador":"Henry Centeno","ultimo":"22/12","hasta":"22/12","rol":"Abridor","juegos":8,"aperturas":6,"innings":"23.0","ganados":0,"perdidos":2,"salvados":0,"holds":0,"efectividad":4.3,"whip":1.52,"ponches":16,"boletos":9,"nota":"Abrió 6 de sus 8 juegos","orden":6,"destacado":3},{"jugador":"Rafael Cova","ultimo":"21/12","hasta":"22/12","rol":"Relevista","juegos":24,"aperturas":0,"innings":"18.1","ganados":2,"perdidos":0,"salvados":0,"holds":2,"efectividad":4.42,"whip":1.8,"ponches":13,"boletos":15,"nota":"","orden":7,"destacado":0},{"jugador":"Chris Devenski","ultimo":"18/12","hasta":"22/12","rol":"Abridor","juegos":5,"aperturas":4,"innings":"21.2","ganados":1,"perdidos":0,"salvados":0,"holds":0,"efectividad":4.98,"whip":1.02,"ponches":24,"boletos":8,"nota":"Abrió 4 de sus 5 juegos","orden":8,"destacado":0},{"jugador":"Stiven Cruz","ultimo":"20/12","hasta":"22/12","rol":"Abridor","juegos":12,"aperturas":11,"innings":"39.0","ganados":2,"perdidos":0,"salvados":0,"holds":1,"efectividad":5.31,"whip":1.18,"ponches":30,"boletos":9,"nota":"Abrió 11 de sus 12 juegos","orden":9,"destacado":0},{"jugador":"Douglas Orellana","ultimo":"22/12","hasta":"22/12","rol":"Relevista","juegos":16,"aperturas":0,"innings":"13.0","ganados":1,"perdidos":1,"salvados":0,"holds":2,"efectividad":5.54,"whip":1.54,"ponches":14,"boletos":7,"nota":"","orden":10,"destacado":0},{"jugador":"Jorgan Cavanerio","ultimo":"20/12","hasta":"22/12","rol":"Relevista","juegos":18,"aperturas":0,"innings":"14.1","ganados":0,"perdidos":0,"salvados":0,"holds":2,"efectividad":6.28,"whip":1.81,"ponches":12,"boletos":8,"nota":"","orden":11,"destacado":0},{"jugador":"Eduardo Paredes","ultimo":"22/12","hasta":"22/12","rol":"Relevista","juegos":24,"aperturas":0,"innings":"19.2","ganados":0,"perdidos":1,"salvados":5,"holds":1,"efectividad":7.32,"whip":1.73,"ponches":19,"boletos":10,"nota":"","orden":12,"destacado":0},{"jugador":"Yapson Gómez","ultimo":"22/12","hasta":"22/12","rol":"Relevista","juegos":21,"aperturas":0,"innings":"15.0","ganados":1,"perdidos":0,"salvados":0,"holds":4,"efectividad":7.8,"whip":1.87,"ponches":13,"boletos":5,"nota":"","orden":13,"destacado":0},{"jugador":"Ricardo Pinto","ultimo":"20/12","hasta":"22/12","rol":"Abridor","juegos":10,"aperturas":5,"innings":"22.1","ganados":0,"perdidos":2,"salvados":0,"holds":2,"efectividad":8.87,"whip":1.7,"ponches":24,"boletos":9,"nota":"Abrió 5 de sus 10 juegos","orden":14,"destacado":0}],"asis_resumen":[{"hasta":"22/12","total":1227745,"media":6897,"juegos":178,"sin_dato":8,"maracay":27,"mediana":5760,"record":39969,"record_juego":"Magallanes @ Leones","record_fecha":"2/12","antes":5416,"antes_juegos":191,"cambio":27.3,"clasico_total":213301,"clasico_media":26663,"clasico_juegos":8,"clasico_parte":17.4,"leones_sin_clasico":8726,"sin_clasico":5967,"leones_parte":45.1,"mas_10000":28,"recuperados":3,"faltan":"Caribes: 7 · Cardenales: 1"}],"asis_local":[{"equipo":"Leones","estadio":"Monumental Simón Bolívar","ciudad":"Caracas","juegos":27,"total":350293,"media":12974,"mayor":39969,"mayor_rival":"Magallanes","mayor_fecha":"2/12","antes":9942,"cambio":30.5,"sin_dato":0},{"equipo":"Tiburones","estadio":"Universitario","ciudad":"Caracas","juegos":28,"total":233079,"media":8324,"mayor":17758,"mayor_rival":"Leones","mayor_fecha":"20/10","antes":6772,"cambio":22.9,"sin_dato":0},{"equipo":"Cardenales","estadio":"Antonio Herrera Gutiérrez","ciudad":"Barquisimeto","juegos":24,"total":197364,"media":8224,"mayor":12994,"mayor_rival":"Bravos","mayor_fecha":"14/10","antes":5807,"cambio":41.6,"sin_dato":1},{"equipo":"Magallanes","estadio":"José Bernardo Pérez","ciudad":"Valencia","juegos":27,"total":199663,"media":7395,"mayor":15974,"mayor_rival":"Leones","mayor_fecha":"17/12","antes":5865,"cambio":26.1,"sin_dato":0},{"equipo":"Caribes","estadio":"Alfonso “Chico” Carrasquel","ciudad":"Puerto La Cruz","juegos":18,"total":76722,"media":4262,"mayor":11103,"mayor_rival":"Magallanes","mayor_fecha":"30/10","antes":3132,"cambio":36.1,"sin_dato":7},{"equipo":"Águilas","estadio":"Luis Aparicio","ciudad":"Maracaibo","juegos":26,"total":102034,"media":3924,"mayor":8945,"mayor_rival":"Magallanes","mayor_fecha":"18/12","antes":2963,"cambio":32.5,"sin_dato":0},{"equipo":"Bravos","estadio":"Nueva Esparta","ciudad":"Guatamare","juegos":28,"total":68590,"media":2450,"mayor":7126,"mayor_rival":"Caribes","mayor_fecha":"20/10","antes":3488,"cambio":-29.8,"sin_dato":0}],"asis_visita":[{"equipo":"Magallanes","juegos":24,"total":312863,"media":13036,"arrastre":136.4,"mayor":39969,"mayor_local":"Leones","mayor_fecha":"2/12","records":3},{"equipo":"Leones","juegos":20,"total":202809,"media":10140,"arrastre":87.5,"mayor":17758,"mayor_local":"Tiburones","mayor_fecha":"20/10","records":2},{"equipo":"Tiburones","juegos":20,"total":135090,"media":6754,"arrastre":3.0,"mayor":19478,"mayor_local":"Leones","mayor_fecha":"12/12","records":0},{"equipo":"Caribes","juegos":23,"total":132406,"media":5757,"arrastre":-22.3,"mayor":14832,"mayor_local":"Magallanes","mayor_fecha":"20/11","records":1},{"equipo":"Bravos","juegos":20,"total":102290,"media":5114,"arrastre":-37.1,"mayor":12994,"mayor_local":"Cardenales","mayor_fecha":"14/10","records":1},{"equipo":"Tigres","juegos":26,"total":129185,"media":4969,"arrastre":-30.9,"mayor":8888,"mayor_local":"Cardenales","mayor_fecha":"25/10","records":0},{"equipo":"Águilas","juegos":22,"total":107352,"media":4880,"arrastre":-37.4,"mayor":8819,"mayor_local":"Cardenales","mayor_fecha":"22/10","records":0},{"equipo":"Cardenales","juegos":23,"total":105750,"media":4598,"arrastre":-34.5,"mayor":8038,"mayor_local":"Leones","mayor_fecha":"13/11","records":0}],"asis_duelos":[{"duelo":"Leones - Magallanes","juegos":8,"total":213301,"media":26663},{"duelo":"Leones - Tiburones","juegos":8,"total":130518,"media":16315},{"duelo":"Magallanes - Tiburones","juegos":8,"total":77051,"media":9631},{"duelo":"Cardenales - Leones","juegos":8,"total":70050,"media":8756},{"duelo":"Caribes - Magallanes","juegos":8,"total":61652,"media":7706},{"duelo":"Cardenales - Magallanes","juegos":8,"total":61276,"media":7660}],"asis_top":[{"puesto":1,"fecha":"2/12","dia":"Miércoles","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":39969},{"puesto":2,"fecha":"17/11","dia":"Martes","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":39031},{"puesto":3,"fecha":"15/12","dia":"Martes","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":35641},{"puesto":4,"fecha":"24/10","dia":"Sábado","juego":"Magallanes @ Leones","estadio":"Monumental Simón Bolívar","publico":34950},{"puesto":5,"fecha":"12/12","dia":"Sábado","juego":"Tiburones @ Leones","estadio":"Monumental Simón Bolívar","publico":19478},{"puesto":6,"fecha":"29/11","dia":"Domingo","juego":"Tiburones @ Leones","estadio":"Monumental Simón Bolívar","publico":18917},{"puesto":7,"fecha":"20/10","dia":"Martes","juego":"Leones @ Tiburones","estadio":"Universitario","publico":17758},{"puesto":8,"fecha":"28/10","dia":"Miércoles","juego":"Tiburones @ Leones","estadio":"Monumental Simón Bolívar","publico":17379},{"puesto":9,"fecha":"4/11","dia":"Miércoles","juego":"Leones @ Tiburones","estadio":"Universitario","publico":16346},{"puesto":10,"fecha":"17/12","dia":"Jueves","juego":"Leones @ Magallanes","estadio":"José Bernardo Pérez","publico":15974}],"asis_semanas":[{"semana":1,"desde":"12/10","hasta":"18/10","juegos":18,"total":107190,"media":5955,"clasicos":0,"clasico":0,"resto":107190},{"semana":2,"desde":"19/10","hasta":"25/10","juegos":20,"total":148781,"media":7439,"clasicos":2,"clasico":50821,"resto":97960},{"semana":3,"desde":"26/10","hasta":"1/11","juegos":21,"total":119478,"media":5689,"clasicos":0,"clasico":0,"resto":119478},{"semana":4,"desde":"3/11","hasta":"8/11","juegos":17,"total":101796,"media":5988,"clasicos":0,"clasico":0,"resto":101796},{"semana":5,"desde":"9/11","hasta":"15/11","juegos":17,"total":80430,"media":4731,"clasicos":0,"clasico":0,"resto":80430},{"semana":6,"desde":"16/11","hasta":"22/11","juegos":16,"total":146659,"media":9166,"clasicos":2,"clasico":54942,"resto":91717},{"semana":7,"desde":"23/11","hasta":"29/11","juegos":17,"total":123392,"media":7258,"clasicos":1,"clasico":15954,"resto":107438},{"semana":8,"desde":"2/12","hasta":"6/12","juegos":14,"total":124374,"media":8884,"clasicos":1,"clasico":39969,"resto":84405},{"semana":9,"desde":"7/12","hasta":"13/12","juegos":16,"total":88110,"media":5507,"clasicos":0,"clasico":0,"resto":88110},{"semana":10,"desde":"14/12","hasta":"20/12","juegos":16,"total":143434,"media":8965,"clasicos":2,"clasico":51615,"resto":91819},{"semana":11,"desde":"21/12","hasta":"22/12","juegos":6,"total":44101,"media":7350,"clasicos":0,"clasico":0,"resto":44101}]};
     var dibujos = [];
     return {
       data: function (id) { return DATOS[id] ? { status: 'ok', data: DATOS[id] } : { status: 'missing', data: [] }; },
@@ -1237,6 +1279,44 @@
       g.append('path').attr('d', d3.line()(pts)).style('fill', 'none').style('stroke', 'rgba(255,255,255,.16)').attr('stroke-width', 1.5);
       lv.stitches(g, pts, { size: 9, gap: 15, width: 2, opacity: 0.6 });
     });
+  });
+
+  // ---- Categorías: la que no se ve conserva su ancho (alto 0), así sus gráficas se dibujan bien desde el principio
+  dash.draw('categorias', function (el) {
+    document.documentElement.style.setProperty('--lv-nav', el.offsetHeight + 'px');
+    if (el.getAttribute('data-listo')) return;
+    el.setAttribute('data-listo', '1');
+    var botones = Array.from(el.querySelectorAll('[data-cat]'));
+    var ver = function (cat) {
+      botones.forEach(function (b) {
+        var si = b.getAttribute('data-cat') === cat, caja = document.getElementById(b.getAttribute('data-cat'));
+        b.setAttribute('aria-pressed', si ? 'true' : 'false');
+        if (caja) caja.classList.toggle('lv-cat-off', !si);
+      });
+    };
+    botones.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cat = b.getAttribute('data-cat');
+        ver(cat);
+        try { history.replaceState(null, '', '#' + cat); } catch (e) { /* sin dirección propia dentro de otro visor */ }
+        // si se cambia desde abajo, la categoría nueva empieza por su principio
+        if (el.getBoundingClientRect().top <= 1) {
+          var caja = document.getElementById(cat);
+          window.scrollTo(0, window.scrollY + caja.getBoundingClientRect().top - el.offsetHeight - 12);
+        }
+      });
+    });
+    // enlace directo: …/#asistencia, o el de cualquier sección
+    var ir = function () {
+      var id = '';
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+      var destino = id && document.getElementById(id), caja = destino && destino.closest('.lv-cat');
+      if (!caja) return;
+      ver(caja.id);
+      if (destino !== caja) destino.scrollIntoView();
+    };
+    window.addEventListener('hashchange', ir);
+    ir();
   });
 })();
 </script>
@@ -2002,42 +2082,100 @@
     lv.ranked(el, d.data, function (r) { return r.criterio; }, function (r) { return r.prob; }, 'Barras: qué criterio separa al 4.º del 5.º, en porcentaje de los finales posibles');
   });
 
-  // ---- Tiburones: efectividad por inning, con el promedio de la liga
-  var era = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] }).format('.2f');
-  var season = function (f) { return function (el) { lv.text(el, 'innings', function (d) { var r = d.find(function (q) { return q.inning === 0; }); return r && era(r[f]); }); }; };
-  dash.draw('inn-total', season('efectividad'));
-  dash.draw('inn-liga', season('liga'));
-  dash.draw('tib-innings', function (el) {
-    var d = dash.data('innings');
-    if (!lv.ready(el, d)) return;
-    var rows = d.data.filter(function (r) { return r.inning > 0; });
-    var W = el.clientWidth || 600, H = 200, top = 24, bottom = 24;
-    var x = d3.scaleBand().domain(rows.map(function (r) { return r.inning; })).range([0, W]).paddingInner(0.25).paddingOuter(0.05);
-    var y = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return Math.max(r.efectividad, r.liga); }) || 1]).range([H - bottom, top]);
-    var svg = lv.svg(el, W, H, 'Columnas: efectividad de Tiburones en cada inning, con el promedio de la liga');
-    svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', H - bottom).attr('y2', H - bottom).style('stroke', C.axis);
-    var bw = Math.min(44, x.bandwidth()), tip = lv.tip(el);
-    rows.forEach(function (r) {
-      var cx = x(r.inning) + x.bandwidth() / 2, yt = y(r.efectividad), yl = y(r.liga);
-      svg.append('path').attr('d', lv.colPath(cx - bw / 2, yt, bw, H - bottom - yt)).style('fill', C.c1);
-      // promedio de la liga: raya con borde del color del fondo, para que se vea sobre la columna y fuera de ella
-      svg.append('line').attr('x1', cx - bw / 2 - 4).attr('x2', cx + bw / 2 + 4).attr('y1', yl).attr('y2', yl).style('stroke', C.panel).attr('stroke-width', 6);
-      svg.append('line').attr('x1', cx - bw / 2 - 4).attr('x2', cx + bw / 2 + 4).attr('y1', yl).attr('y2', yl).style('stroke', C.fg).attr('stroke-width', 2.2);
-      svg.append('text').attr('class', 'lv-n').attr('x', cx).attr('y', Math.min(yt, yl - 2) - 6).attr('text-anchor', 'middle')
-        .style('fill', C.fg).style('font-size', W < 380 ? '11px' : '13px').style('font-weight', 700).text(era(r.efectividad));
-      svg.append('text').attr('x', cx).attr('y', H - 7).attr('text-anchor', 'middle').style('fill', C.fgm).style('font-size', '11px').text(r.etiqueta);
-      var hit = svg.append('rect').attr('class', 'lv-hit').attr('x', x(r.inning)).attr('y', 0).attr('width', x.bandwidth()).attr('height', H).datum(r);
-      tip.bind(hit, function (q) { return q.etiqueta + ' inning'; }, function (q) {
-        return [['efectividad de Tiburones', era(q.efectividad), C.c1], ['promedio de la liga', era(q.liga), C.fg],
-          ['carreras limpias en ' + lv.f1(q.innings_lanzados) + ' innings', String(q.carreras_limpias)]];
+  // ---- Tiburones: average y efectividad por inning, con el promedio de la liga
+  // las estadísticas de béisbol van con punto: .293 y 2.42
+  var era = d3.format('.2f'), ave = function (v) { return d3.format('.3f')(v).replace(/^0/, ''); };
+  var season = function (f, fmt) { return function (el) { lv.text(el, 'innings', function (d) { var r = d.find(function (q) { return q.inning === 0; }); return r && fmt(r[f]); }); }; };
+  dash.draw('inn-total', season('efectividad', era));
+  dash.draw('inn-liga', season('liga', era));
+  dash.draw('ave-total', season('average', ave));
+  dash.draw('ave-liga', season('liga_average', ave));
+  var porInning = function (o) {
+    return function (el) {
+      var d = dash.data('innings');
+      if (!lv.ready(el, d)) return;
+      var rows = d.data.filter(function (r) { return r.inning > 0; });
+      var W = el.clientWidth || 600, H = 200, top = 24, bottom = 24;
+      var x = d3.scaleBand().domain(rows.map(function (r) { return r.inning; })).range([0, W]).paddingInner(0.25).paddingOuter(0.05);
+      var y = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return Math.max(r[o.valor], r[o.liga]); }) || 1]).range([H - bottom, top]);
+      var svg = lv.svg(el, W, H, o.aria);
+      svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', H - bottom).attr('y2', H - bottom).style('stroke', C.axis);
+      var bw = Math.min(44, x.bandwidth()), tip = lv.tip(el);
+      rows.forEach(function (r) {
+        var cx = x(r.inning) + x.bandwidth() / 2, yt = y(r[o.valor]), yl = y(r[o.liga]);
+        svg.append('path').attr('d', lv.colPath(cx - bw / 2, yt, bw, H - bottom - yt)).style('fill', C.c1);
+        // promedio de la liga: raya con borde del color del fondo, para que se vea sobre la columna y fuera de ella
+        svg.append('line').attr('x1', cx - bw / 2 - 4).attr('x2', cx + bw / 2 + 4).attr('y1', yl).attr('y2', yl).style('stroke', C.panel).attr('stroke-width', 6);
+        svg.append('line').attr('x1', cx - bw / 2 - 4).attr('x2', cx + bw / 2 + 4).attr('y1', yl).attr('y2', yl).style('stroke', C.fg).attr('stroke-width', 2.2);
+        svg.append('text').attr('class', 'lv-n').attr('x', cx).attr('y', Math.min(yt, yl - 2) - 6).attr('text-anchor', 'middle')
+          .style('fill', C.fg).style('font-size', W < 380 ? '11px' : '13px').style('font-weight', 700).text(o.fmt(r[o.valor]));
+        svg.append('text').attr('x', cx).attr('y', H - 7).attr('text-anchor', 'middle').style('fill', C.fgm).style('font-size', '11px').text(r.etiqueta);
+        var hit = svg.append('rect').attr('class', 'lv-hit').attr('x', x(r.inning)).attr('y', 0).attr('width', x.bandwidth()).attr('height', H).datum(r);
+        tip.bind(hit, function (q) { return q.etiqueta + ' inning'; }, function (q) {
+          return [[o.nombre, o.fmt(q[o.valor]), C.c1], ['promedio de la liga', o.fmt(q[o.liga]), C.fg], o.extra(q)];
+        });
       });
-    });
-  });
+    };
+  };
+  dash.draw('tib-average', porInning({ valor: 'average', liga: 'liga_average', fmt: ave, nombre: 'average de Tiburones',
+    aria: 'Columnas: average de bateo de Tiburones en cada inning, con el promedio de la liga',
+    extra: function (q) { return ['hits en ' + lv.num(q.turnos) + ' turnos', lv.num(q.hits)]; } }));
+  dash.draw('tib-innings', porInning({ valor: 'efectividad', liga: 'liga', fmt: era, nombre: 'efectividad de Tiburones',
+    aria: 'Columnas: efectividad de Tiburones en cada inning, con el promedio de la liga',
+    extra: function (q) { return ['carreras limpias en ' + lv.f1(q.innings_lanzados) + ' innings', String(q.carreras_limpias)]; } }));
+
+  // ---- Tiburones: peloteros destacados
+  var tarjetas = function (id, sub, cifras) {
+    return function (el) {
+      var d = dash.data(id);
+      if (!lv.ready(el, d)) return;
+      el.replaceChildren();
+      d.data.filter(function (r) { return r.destacado; }).sort(function (a, b) { return a.destacado - b.destacado; }).forEach(function (r) {
+        var c = h('div', 'lv-jug');
+        c.appendChild(h('p', 'lv-jug-n', r.jugador));
+        c.appendChild(h('p', 'lv-jug-r', sub(r)));
+        var dl = h('dl');
+        cifras(r).forEach(function (q) { var w = h('div'); w.appendChild(h('dt', null, q[0])); w.appendChild(h('dd', null, q[1])); dl.appendChild(w); });
+        c.appendChild(dl);
+        if (r.nota) c.appendChild(h('p', 'lv-jug-p', r.nota));
+        el.appendChild(c);
+      });
+    };
+  };
+  dash.draw('tib-bateo-top', tarjetas('tib_bateo', function (r) { return r.posicion + ' · ' + r.juegos + ' juegos'; },
+    function (r) { return [['Average', ave(r.average)], ['Jonrones', r.jonrones], ['Impulsadas', r.impulsadas], ['OPS', ave(r.ops)]]; }));
+  dash.draw('tib-pitcheo-top', tarjetas('tib_pitcheo', function (r) { return r.rol + ' · ' + r.innings + ' innings en ' + r.juegos + ' juegos'; },
+    function (r) { return [['Efectividad', era(r.efectividad)], ['Récord', r.ganados + '-' + r.perdidos], ['WHIP', era(r.whip)], ['Ponches', r.ponches]]; }));
+
+  // cada columna: [valor, clase]
+  var filas = function (id, sub, columnas) {
+    return function (el) {
+      var d = dash.data(id);
+      if (d.status !== 'ok') return;
+      el.replaceChildren();
+      d.data.slice().sort(function (a, b) { return a.orden - b.orden; }).forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-key', encodeURIComponent(r.jugador));
+        if (r.destacado) tr.className = 'lv-jug-top';
+        var td = h('td'), f = h('span', 'lv-fact');
+        f.appendChild(h('b', null, r.jugador)); f.appendChild(h('span', null, sub(r)));
+        td.appendChild(f); tr.appendChild(td);
+        columnas(r).forEach(function (c) { tr.appendChild(h('td', 'lv-num' + (c[1] ? ' ' + c[1] : ''), c[0])); });
+        el.appendChild(tr);
+      });
+    };
+  };
+  dash.draw('tib-bateo', filas('tib_bateo', function (r) { return r.posicion; }, function (r) {
+    return [[r.juegos, 'lv-wide'], [r.apariciones, 'lv-wide'], [ave(r.average)], [r.jonrones], [r.impulsadas], [r.anotadas], [r.robadas, 'lv-wide'], [ave(r.obp), 'lv-wide'], [ave(r.ops)]];
+  }));
+  dash.draw('tib-pitcheo', filas('tib_pitcheo', function (r) { return r.rol; }, function (r) {
+    return [[r.juegos, 'lv-wide'], [r.innings], [r.ganados + '-' + r.perdidos, 'lv-wide'], [r.salvados], [era(r.efectividad)], [era(r.whip)], [r.ponches], [r.boletos, 'lv-wide']];
+  }));
 })();
 </script>
 <script>
 (function () {
-  // Categoría Asistencia: público en los estadios. También el cambio entre categorías.
+  // Categoría Asistencia: público en los estadios.
   var lv = window.lv, C = lv.C;
 
   function h(tag, cls, text) {
@@ -2048,43 +2186,6 @@
   }
   var signo = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + lv.f1(Math.abs(v)) + '%'; };
   var signo0 = function (v) { var r = Math.round(v); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + '%'; };
-
-  // ---- Categorías: la que no se ve conserva su ancho (alto 0), así sus gráficas se dibujan bien desde el principio
-  dash.draw('categorias', function (el) {
-    if (el.getAttribute('data-listo')) return;
-    el.setAttribute('data-listo', '1');
-    var botones = Array.from(el.querySelectorAll('[data-cat]'));
-    var ver = function (cat) {
-      botones.forEach(function (b) {
-        var si = b.getAttribute('data-cat') === cat, caja = document.getElementById(b.getAttribute('data-cat'));
-        b.setAttribute('aria-pressed', si ? 'true' : 'false');
-        if (caja) caja.classList.toggle('lv-cat-off', !si);
-      });
-    };
-    botones.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var cat = b.getAttribute('data-cat');
-        ver(cat);
-        try { history.replaceState(null, '', '#' + cat); } catch (e) { /* sin dirección propia dentro de otro visor */ }
-        // si se cambia desde abajo, la categoría nueva empieza por su principio
-        if (el.getBoundingClientRect().top <= 1) {
-          var caja = document.getElementById(cat);
-          window.scrollTo(0, window.scrollY + caja.getBoundingClientRect().top - el.offsetHeight - 12);
-        }
-      });
-    });
-    // enlace directo: …/#asistencia, o el de cualquier sección
-    var ir = function () {
-      var id = '';
-      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
-      var destino = id && document.getElementById(id), caja = destino && destino.closest('.lv-cat');
-      if (!caja) return;
-      ver(caja.id);
-      if (destino !== caja) destino.scrollIntoView();
-    };
-    window.addEventListener('hashchange', ir);
-    ir();
-  });
 
   // ---- Cifras
   var res = function (fn) { return function (el) { lv.text(el, 'asis_resumen', function (d) { return d[0] && fn(d[0]); }); }; };

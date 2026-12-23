@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>La LVBP en datos · Temporada 2026/27</title>
-<meta name="description" content="Quién llega al Round Robin y qué estadios llevan más público: resultados, tabla, probabilidades y asistencia de la LVBP, tras cada jornada. Análisis independiente de GR Creative.">
+<meta name="description" content="Quién llega al Round Robin y qué estadios llevan más público: resultados, tabla, probabilidades, asistencia y noticias de la LVBP, tras cada jornada. Análisis independiente de GR Creative.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
 <meta property="og:title" content="La LVBP en datos · Temporada 2026/27">
-<meta property="og:description" content="Quién llega al Round Robin y qué estadios llevan más público: resultados, tabla, probabilidades y asistencia de la LVBP, tras cada jornada. Análisis independiente de GR Creative.">
+<meta property="og:description" content="Quién llega al Round Robin y qué estadios llevan más público: resultados, tabla, probabilidades, asistencia y noticias de la LVBP, tras cada jornada. Análisis independiente de GR Creative.">
 <meta property="og:url" content="https://gr-creative.github.io/">
 <meta property="og:image" content="https://gr-creative.github.io/portada.png">
 <meta property="og:image:width" content="1200">
@@ -212,7 +212,7 @@
   .lv-details p, .lv-details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; }
 
   /* Categorías */
-  .lv-cats { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 16px; border: 1px solid var(--color-border-line); background: var(--color-panel); box-shadow: var(--lv-shadow); }
+  .lv-cats { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 16px; border: 1px solid var(--color-border-line); background: var(--color-panel); box-shadow: var(--lv-shadow); }
   .lv-cat-b { display: grid; gap: 1px; justify-items: start; text-align: left; padding: 10px 16px; border: 0; border-radius: 11px; background: transparent; color: var(--color-fg); font: inherit; cursor: pointer; }
   .lv-cat-b b { font-family: var(--lv-cond); font-stretch: condensed; font-size: 21px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.15; }
   .lv-cat-b span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.35; }
@@ -241,6 +241,49 @@
   .lv-first { margin-top: 0; }
   .lv-table .lv-num .lv-fact { justify-items: end; }
 
+  /* Noticias */
+  .lv-nota { padding: 0; gap: 0; overflow: hidden; }
+  .lv-nota-head { display: grid; gap: 12px; padding: 30px 32px 28px; color: #fff; background: var(--lv-hero-bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lv-nota-t { margin: 0; max-width: 900px; font-family: var(--lv-cond); font-stretch: condensed; font-weight: 700; font-size: clamp(29px, 4.7cqi, 48px); line-height: 1.08; text-wrap: balance; }
+  .lv-nota-s { margin: 0; max-width: 760px; font-size: 17px; line-height: 1.55; color: var(--lv-on-dark-2); }
+  .lv-nota-f { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+  .lv-nota-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 28px 32px 8px; }
+  .lv-nota-x { max-width: 700px; min-width: 0; }
+  .lv-nota-x p { margin: 0 0 1.05em; font-size: 17px; line-height: 1.68; text-wrap: pretty; }
+  .lv-nota-x .lv-sub-h { margin: 1.7em 0 .7em; font-size: 20px; }
+  .lv-nota-x > .lv-sub-h:first-child { margin-top: 0; }
+  .lv-nota a { color: var(--lv-c1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .lv-nota a:hover { text-decoration-thickness: 2px; }
+  .lv-nota a:focus-visible { outline: 2px solid var(--lv-c1); outline-offset: 2px; border-radius: 3px; }
+  .lv-nota .lv-nota-src { margin: 2em 0 0; padding-top: 14px; border-top: 1px solid var(--color-border-line); font-size: 13px; line-height: 1.6; color: var(--color-fg-muted); }
+  .lv-nota > .lv-credit { padding: 0 32px 22px; }
+  .lv-nota-a { display: grid; gap: 14px; align-content: start; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .lv-jug, .lv-orden { min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--lv-hl); }
+  .lv-jug p, .lv-orden p { margin: 0; }
+  .lv-jug-n, .lv-orden-t { font-family: var(--lv-cond); font-stretch: condensed; font-weight: 700; font-size: 21px; line-height: 1.15; letter-spacing: .02em; }
+  .lv-jug-r { font-size: 13.5px; color: var(--color-fg-muted); }
+  .lv-jug dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px; margin: 12px 0 10px; }
+  .lv-jug dl div { display: flex; flex-direction: column-reverse; }
+  .lv-jug dt { font-size: 12px; color: var(--color-fg-muted); }
+  .lv-jug dd { margin: 0; font-family: var(--lv-numf); font-weight: 700; font-size: 25px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .lv-jug-p { font-size: 13px; line-height: 1.45; }
+  .lv-orden { grid-column: 1 / -1; }
+  .lv-orden ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: paso; }
+  .lv-orden li { position: relative; display: grid; gap: 2px; padding: 0 0 16px 38px; font-size: 13.5px; line-height: 1.45; counter-increment: paso; }
+  .lv-orden li:last-child { padding-bottom: 2px; }
+  .lv-orden li::before { content: counter(paso); position: absolute; z-index: 1; left: 0; top: -2px; width: 25px; height: 25px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font-family: var(--lv-numf); font-size: 12.5px; font-weight: 700; color: var(--color-fg); background: var(--color-panel); border: 1.5px solid var(--lv-c3); }
+  .lv-orden li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 22px; bottom: 0; width: 1.5px; background: var(--lv-c3); }
+  .lv-orden .lv-ya::before { background: var(--lv-c1); border-color: var(--lv-c1); color: var(--lv-ink-on-c1); }
+  .lv-orden .lv-aqui::before { background: var(--lv-red); border-color: var(--lv-red); color: #fff; }
+  .lv-orden li b { font-size: 14px; }
+  .lv-orden li span { color: var(--color-fg-muted); }
+  .lv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @container (min-width: 960px) {
+    .lv-nota-body { grid-template-columns: minmax(0, 700px) minmax(260px, 1fr); column-gap: 48px; row-gap: 8px; }
+    .lv-nota-x { grid-column: 1; }
+    .lv-nota-a { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: minmax(0, 1fr); }
+  }
+
   /* Marca GR Creative */
   .lv-logo { display: inline-block; flex: none; background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
   .lv-logo-lockup { -webkit-mask-image: var(--gr-0ab7); mask-image: var(--gr-0ab7); aspect-ratio: 572 / 120; height: 30px; }
@@ -256,11 +299,16 @@
   .lv-foot-logo { color: #fff; height: 26px; }
 
   @container (max-width: 560px) {
-    .lv-cat-b { padding: 8px 10px; }
+    .lv-cats { grid-template-columns: auto auto auto; gap: 4px; padding: 5px; }
+    .lv-cat-b { padding: 9px 6px; justify-items: center; }
+    .lv-nota-head { padding: 22px 18px; }
+    .lv-nota-s { font-size: 16px; }
+    .lv-nota-body { padding: 22px 18px 4px; }
+    .lv-nota > .lv-credit { padding: 0 18px 18px; }
     .lv-tight th, .lv-tight td { padding: 8px 5px; }
     .lv-tight .lv-wide { display: none; }
     .lv-tight .lv-meter { width: 52px; margin-left: auto; }
-    .lv-cat-b b { font-size: 18px; }
+    .lv-cat-b b { font-size: 16.5px; letter-spacing: .01em; }
     .lv-cat-b span { display: none; }
     .lv-cat [id] { scroll-margin-top: 62px; }
     .lv-lead-n { font-size: 22px; }
@@ -291,7 +339,7 @@
         <span class="lv-logo lv-logo-lockup lv-brand-head" role="img" aria-label="GR Creative"></span>
       </div>
       <h1 class="lv-title">La LVBP en datos</h1>
-      <p class="lv-sub">Clasificación, probabilidades y asistencia a los estadios. Con resultados hasta el <b data-draw="fecha" class="dash-skeleton">—</b> y <b data-draw="restantes" class="dash-skeleton">—</b> juegos por disputar.</p>
+      <p class="lv-sub">Clasificación, probabilidades, asistencia a los estadios y noticias. Con resultados hasta el <b data-draw="fecha" class="dash-skeleton">—</b> y <b data-draw="restantes" class="dash-skeleton">—</b> juegos por disputar.</p>
     </div>
     <div class="lv-seam" data-draw="costura" data-fill="bg" aria-hidden="true"></div>
   </header>
@@ -299,6 +347,7 @@
   <nav class="lv-cats" id="categorias" data-draw="categorias" aria-label="Categorías">
     <button type="button" class="lv-cat-b" data-cat="clasificacion" aria-pressed="true"><b>Clasificación</b><span>Resultados, tabla y probabilidades</span></button>
     <button type="button" class="lv-cat-b" data-cat="asistencia" aria-pressed="false"><b>Asistencia</b><span>El público en los estadios</span></button>
+    <button type="button" class="lv-cat-b" data-cat="noticias" aria-pressed="false"><b>Noticias</b><span>Las historias detrás de los números</span></button>
   </nav>
 
   <!-- Categoría: la lucha por la clasificación -->
@@ -740,6 +789,79 @@
       <li>Un doble juego con una sola asistencia publicada cuenta una vez. Las exhibiciones de Miami no cuentan.</li>
     </ul>
   </details>
+  </div>
+
+  <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
+  <div class="lv-cat lv-cat-off" id="noticias">
+  <article class="lv-card lv-nota" id="noticia-guerra-olivares" lang="es-VE">
+    <header class="lv-nota-head">
+      <p class="lv-kicker">Análisis · Draft del Round Robin</p>
+      <h2 class="lv-nota-t">Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</h2>
+      <p class="lv-nota-s">El lanzador con más innings de la LVBP se va a Santurce, club de los mismos dueños, y uno de los mejores bates del torneo refuerza al Licey. Ninguna cláusula lo prohíbe de forma expresa, pero los cinco equipos del Round Robin pierden dos opciones antes de escoger.</p>
+      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-23">23/12/2026</time></p>
+    </header>
+    <div class="lv-nota-body">
+      <div class="lv-nota-x">
+        <p>Junior Guerra abrió por Bravos de Margarita el domingo 20 de diciembre, ante Tigres. El martes 22 ya estaba inscrito en el roster de los Cangrejeros de Santurce, en la liga de Puerto Rico. Edward Olivares jugó con los insulares el lunes 21, y su próximo uniforme será el de los Tigres del Licey, en Dominicana.</p>
+        <p>Los dos salen de un equipo eliminado, pero lo hacen con la ronda eliminatoria en marcha y antes del draft de adiciones y sustituciones, el proceso con el que se refuerzan los cinco clasificados al Round Robin. La pregunta cae por su propio peso: ¿podían irse?</p>
+        <p>Con lo que se sabe hoy, la respuesta corta es sí. <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a> informó que ambos cuentan con el permiso de Bravos, de la LVBP y de la Confederación de Béisbol Profesional del Caribe (CBPC), y que por eso no estarán en la lista que entregue Margarita. La propia liga <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">dio la noticia de Guerra</a> sin señalar ninguna irregularidad.</p>
+        <p>La respuesta larga está en las <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato</a>, y es menos cómoda.</p>
+      </div>
+
+      <aside class="lv-nota-a" aria-label="Datos del caso">
+        <div class="lv-jug">
+          <p class="lv-jug-n">Junior Guerra</p>
+          <p class="lv-jug-r">Bravos <span aria-hidden="true">→</span><span class="lv-sr"> a </span> Santurce</p>
+          <dl><div><dt>Innings</dt><dd>61.2</dd></div><div><dt>Récord</dt><dd>1-6</dd></div><div><dt>Efectividad</dt><dd>5.84</dd></div></dl>
+          <p class="lv-jug-p">Líder de la LVBP en innings y aperturas (12)</p>
+        </div>
+        <div class="lv-jug">
+          <p class="lv-jug-n">Edward Olivares</p>
+          <p class="lv-jug-r">Bravos <span aria-hidden="true">→</span><span class="lv-sr"> a </span> Licey</p>
+          <dl><div><dt>Average</dt><dd>.338</dd></div><div><dt>Jonrones</dt><dd>7</dd></div><div><dt>OPS</dt><dd>1.018</dd></div></dl>
+          <p class="lv-jug-p">Quinto OPS entre los 45 bateadores calificados</p>
+        </div>
+        <div class="lv-orden">
+          <p class="lv-orden-t">Se fueron antes de las listas</p>
+          <ol>
+            <li class="lv-ya"><b>14 dic</b><span>Para ser elegible en el draft hay que seguir en el roster semanal hasta este día.</span></li>
+            <li class="lv-aqui"><b>22 y 23 dic</b><span>Santurce inscribe a Guerra. Se anuncia a Olivares con el Licey.</span></li>
+            <li><b>27 dic</b><span>Termina la ronda eliminatoria. Después se juega la Serie del Comodín.</span></li>
+            <li><b>Listas y draft</b><span>Los tres eliminados entregan sus jugadores disponibles y los cinco clasificados escogen.</span></li>
+            <li><b>48 horas después</b><span>Los nativos en lista que nadie escogió pueden irse a otra liga.</span></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="lv-nota-x">
+        <h3 class="lv-sub-h">Lo que dice la regla y lo que calla</h3>
+        <p>La cláusula que importa es la 6.04.3. Un pelotero nativo que nadie escogió en el draft puede firmar como importado en otra liga cuando pasen 48 horas. La condición es que su club lo haya puesto en la lista.</p>
+        <p>Esa norma ordena lo que ocurre después del draft. De lo que ocurre antes no habla: en las condiciones no aparece una fecha límite para que un club autorice a un criollo a jugar en otra liga del Caribe. Sí la hay para ceder contratos, el 15 de diciembre, pero lo que esa cláusula impide es que el cedido juegue con su nuevo equipo en este campeonato, no que salga a otro circuito.</p>
+        <p>Caben entonces dos lecturas. La estricta dice que, si un nativo debe estar en la lista y esperar 48 horas, irse antes es saltarse el orden que la regla quiso poner. La flexible responde que lo que no está prohibido se puede autorizar. Y tiene un argumento a favor en la cláusula 6.04.1, que habla del compromiso que asumen los jugadores “al aceptar su inclusión en las listas”. Si hay que aceptar, nadie entra al draft obligado.</p>
+        <p>El nudo está justo ahí. El reglamento empuja al pelotero hacia el draft, porque después solo puede irse a otra liga quien estuvo en la lista. Con un permiso previo, ese empujón desaparece.</p>
+
+        <h3 class="lv-sub-h">Lo que pierde el Round Robin</h3>
+        <p>El 1-6 y la efectividad de 5.84 no le hacen justicia a la carga que llevó Guerra. A sus 41 años, el derecho de San Félix lanzó 61.2 innings en 12 aperturas, más que nadie en la liga hasta el 22 de diciembre. En enero, un brazo que cubra entradas siempre encuentra quien lo busque.</p>
+        <p>Olivares duele más. Dejó promedio de .338, siete jonrones, 31 impulsadas y OPS de 1.018. Este mismo miércoles, <a href="https://www.elnacional.com/2026/12/caribes-y-bravos-se-despiden-los-peloteros-mas-atractivos-disponibles-para-el-draft-de-la-lvbp/" target="_blank" rel="noopener">El Nacional</a> todavía lo contaba entre los peloteros más atractivos para el draft.</p>
+        <p>Cada clasificado tiene derecho a una adición y tres sustituciones, en el orden en que terminó la tabla. Son hasta 20 escogencias, y el jardinero caraqueño apuntaba a ser una de ellas.</p>
+
+        <h3 class="lv-sub-h">El asunto de los dueños</h3>
+        <p>La LVBP lo contó sin rodeos: los nexos entre Margarita y Santurce, que pertenecen a los mismos propietarios, facilitaron la salida de Guerra. No es algo nuevo. <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a> explicó en 2022 que la empresa que opera a los Cangrejeros es filial del Grupo Multinacional, propietario de Bravos. El campeón boricua cerró el martes en el quinto puesto, con 13-22, a seis juegos del cuarto lugar, el último que clasifica.</p>
+        <p>Las condiciones no regulan ese vínculo, y tampoco explica el caso entero: con el Licey no se ha informado de una relación parecida. Aun así, cuando el club que da el permiso y el que recibe al pelotero son de la misma casa, lo sano es que las explicaciones lleguen antes que las sospechas.</p>
+
+        <h3 class="lv-sub-h">No son los primeros</h3>
+        <p>Otros criollos salieron con permiso esta temporada: Tomás Telis, de Tiburones a Mexicali; Juan Yépez, de Cardenales a Guasave; Diego Castillo, de Cardenales a Caguas; y Mikell Manzano, de Leones a Mayagüez.</p>
+        <p>La diferencia es el momento. Ninguno de esos clubes estaba eliminado, así que nadie faltaba en una lista del draft. A Yépez, incluso, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">Lara le dio permiso hasta el 30 de diciembre</a> y cuenta con él para el Round Robin.</p>
+
+        <h3 class="lv-sub-h">Lo que falta por aclarar</h3>
+        <p>No hemos encontrado una explicación pública de Bravos ni de la liga sobre cuándo se dieron los permisos y en qué términos. Tampoco está a la vista el instructivo de la CBPC al que remite la cláusula 6.04.3, que podría zanjar la discusión.</p>
+        <p>Con lo publicado hasta hoy, hablar de ilegalidad no se sostiene. Hablar de un vacío, sí. Si la LVBP quiere que el draft reparta el mejor talento disponible, le basta una línea en las próximas condiciones: una fecha a partir de la cual ningún criollo de un equipo eliminado salga a otra liga sin pasar primero por la lista.</p>
+
+        <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 6.01 a 6.04 y 7.04), <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">LVBP</a>, <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a>, <a href="https://meridiano.net/beisbol/beisbol-del-caribe/lidom-edward-olivares-se-marcha-a-dominicana-como-nuevo-refuerzo-del-licey-20261223111500" target="_blank" rel="noopener">Meridiano</a>, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">El Nacional</a> y <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a>. Las estadísticas son de las fichas oficiales, hasta el 22/12/2026.</p>
+      </div>
+    </div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </article>
   </div>
   </div>
 

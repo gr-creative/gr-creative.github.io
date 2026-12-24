@@ -291,6 +291,36 @@
     .lv-nota-a { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: minmax(0, 1fr); }
   }
 
+  /* Noticias: índice, criterios, cuadros de escenarios y empates */
+  .lv-indice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--cds-gap-md); }
+  .lv-indice a { display: grid; gap: 3px; align-content: start; padding: 13px 16px; border: 1px solid var(--color-border-line); border-radius: 14px; background: var(--color-panel); color: var(--color-fg); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+  .lv-indice a:hover { border-color: var(--lv-c1); }
+  .lv-indice a:focus-visible { outline: 2px solid var(--lv-c1); outline-offset: 2px; }
+  .lv-indice span { font-size: 12px; font-weight: 400; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .lv-jug-s dd { font-size: 21px; }
+  .lv-crit { display: grid; gap: 7px; margin: 0 0 1.2em; padding: 0; list-style: none; counter-reset: crit; }
+  .lv-crit li { position: relative; padding-left: 30px; font-size: 17px; line-height: 1.5; counter-increment: crit; }
+  .lv-crit li::before { content: counter(crit, lower-alpha) ")"; position: absolute; left: 4px; top: 0; font-weight: 700; color: var(--lv-c1); }
+  .lv-esc { width: 100%; margin: 6px 0 28px; border-collapse: separate; border-spacing: 5px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .lv-esc caption { padding: 0 5px 8px; text-align: left; font-family: var(--lv-cond); font-stretch: condensed; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; }
+  .lv-esc th { padding: 4px; text-align: center; vertical-align: middle; font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .lv-esc th[scope="row"] { text-align: left; }
+  .lv-esc th span, .lv-esc td span { display: block; font-size: 12px; font-weight: 400; color: var(--color-fg-muted); }
+  .lv-esc tbody td { padding: 11px 4px; text-align: center; border-radius: 10px; background: var(--lv-hl); }
+  .lv-esc td b { display: block; font-size: 15px; line-height: 1.3; }
+  .lv-esc tbody .lv-esc-x { color: var(--lv-ink-on-c1); background: var(--lv-c1); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lv-esc .lv-esc-x span { color: inherit; }
+  .lv-cruces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 12px; margin: 0 0 8px; }
+  .lv-cruces .lv-jug { display: grid; grid-row: span 4; grid-template-rows: subgrid; margin-bottom: 12px; }
+  .lv-nota-x .lv-cruces p { margin: 0; line-height: 1.45; }
+  .lv-nota-x .lv-cruces .lv-jug-n { font-size: 18px; line-height: 1.2; letter-spacing: 0; }
+  .lv-nota-x .lv-cruces .lv-jug-r, .lv-nota-x .lv-cruces .lv-jug-p { font-size: 13.5px; }
+  .lv-empates { margin: 0 0 10px; }
+  .lv-empates td { white-space: normal; vertical-align: top; padding: 11px 10px; font-size: 14px; line-height: 1.45; }
+  .lv-empates td:first-child span { display: block; font-size: 13px; color: var(--color-fg-muted); }
+  .lv-empates td:nth-child(2) { font-weight: 600; }
+  .lv-empates td:nth-child(3) { width: 34%; }
+
   /* Marca GR Creative */
   .lv-logo { display: inline-block; flex: none; background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
   .lv-logo-lockup { -webkit-mask-image: var(--gr-0ab7); mask-image: var(--gr-0ab7); aspect-ratio: 572 / 120; height: 30px; }
@@ -313,6 +343,15 @@
     .lv-nota-s { font-size: 16px; }
     .lv-nota-body { padding: 22px 18px 4px; }
     .lv-nota > .lv-credit { padding: 0 18px 18px; }
+    .lv-esc { border-spacing: 4px; }
+    .lv-esc th { padding: 3px 1px; font-size: 12px; }
+    .lv-esc thead td { width: 62px; }
+    .lv-esc tbody td { padding: 10px 1px; }
+    .lv-esc td b { font-size: 13px; }
+    .lv-esc th span, .lv-esc td span { font-size: 11px; }
+    .lv-empates th, .lv-empates td { padding: 10px 5px; }
+    .lv-empates td { font-size: 13px; }
+    .lv-empates td:first-child span { font-size: 12px; }
     .lv-tight th, .lv-tight td { padding: 8px 5px; }
     .lv-tight .lv-wide, .lv-tabla-d .lv-wide { display: none; }
     .lv-tight .lv-meter { width: 52px; margin-left: auto; }
@@ -723,6 +762,161 @@
 
   <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
   <div class="lv-cat lv-cat-off" id="noticias">
+  <nav class="lv-indice" aria-label="Artículos">
+    <a href="#noticia-cupo-directo"><span>24/12/2026</span>Queda un cupo directo al Round Robin y una carrera puede decidirlo</a>
+    <a href="#noticia-guerra-olivares"><span>23/12/2026</span>Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</a>
+  </nav>
+  <article class="lv-card lv-nota" id="noticia-cupo-directo" lang="es-VE">
+    <header class="lv-nota-head">
+      <p class="lv-kicker">Análisis · Cierre de la ronda eliminatoria</p>
+      <h2 class="lv-nota-t">Queda un cupo directo al Round Robin y una carrera puede decidirlo</h2>
+      <p class="lv-nota-s">Tiburones lo asegura si gana el sábado o si Águilas pierde un juego. Zulia tiene una sola combinación, y a Magallanes solo le queda la Serie del Comodín. Estos son todos los finales posibles, con las reglas de desempate de la LVBP.</p>
+      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-24">24/12/2026</time></p>
+    </header>
+    <div class="lv-nota-body">
+      <div class="lv-nota-x">
+        <p>El 20 de diciembre, Águilas del Zulia le ganó 21-8 a Tiburones de La Guaira en el Universitario. En la tabla valió lo mismo que un 2-1. En los desempates, no. La Guaira llevaba 12 carreras de ventaja en la serie particular entre ambos y terminó con una menos que su rival, 49 a 48. Esa carrera puede decidir quién va directo al Round Robin.</p>
+        <p>Faltan dos jornadas, el sábado 26 y el domingo 27. Cardenales, Leones y Tigres ya tienen su boleto. Caribes y Bravos están eliminados. Queda un puesto entre los cuatro primeros y lo pelean Tiburones (28-26) y Águilas (27-27). Magallanes (26-28) ya no puede alcanzarlo, pero tiene segura la Serie del Comodín y todavía aspira a recibirla en Valencia.</p>
+        <p>De los nueve juegos que faltan, seis mueven esa pelea: los dos de La Guaira en Barquisimeto, los dos de Leones en Maracaibo, y el de Magallanes en Maracay con su vuelta en Valencia. Entre todos dan 64 finales posibles. Los revisamos uno por uno.</p>
+      </div>
+
+      <aside class="lv-nota-a" aria-label="La pelea de un vistazo">
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Tiburones</p>
+          <dl><div><dt>Récord</dt><dd>28-26</dd></div><div><dt>Cupo directo</dt><dd>79.8%</dd></div><div><dt>Round Robin</dt><dd>96.3%</dd></div></dl>
+          <p class="lv-jug-p">Va directo si gana el sábado o si Águilas pierde un juego.</p>
+        </div>
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Águilas</p>
+          <dl><div><dt>Récord</dt><dd>27-27</dd></div><div><dt>Cupo directo</dt><dd>20.2%</dd></div><div><dt>Round Robin</dt><dd>86.8%</dd></div></dl>
+          <p class="lv-jug-p">Va directo si gana los dos y Tiburones pierde el sábado.</p>
+        </div>
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Magallanes</p>
+          <dl><div><dt>Récord</dt><dd>26-28</dd></div><div><dt>Cupo directo</dt><dd>0%</dd></div><div><dt>Round Robin</dt><dd>16.9%</dd></div></dl>
+          <p class="lv-jug-p">Va al comodín. Lo recibe solo si gana los dos y Águilas pierde los dos.</p>
+        </div>
+        <div class="lv-orden">
+          <p class="lv-orden-t">Las fechas, en hora de Venezuela</p>
+          <ol>
+            <li><b>Sábado 26, 4:00 p. m.</b><span>Magallanes @ Tigres, en Maracay.</span></li>
+            <li class="lv-aqui"><b>Sábado 26, 6:00 p. m.</b><span>Tiburones @ Cardenales, en Barquisimeto.</span></li>
+            <li><b>Sábado 26, 8:00 p. m.</b><span>Leones @ Águilas, en Maracaibo.</span></li>
+            <li><b>Domingo 27, 5:30 p. m.</b><span>Tiburones @ Cardenales, Leones @ Águilas y Tigres @ Magallanes, los tres a la vez.</span></li>
+            <li><b>29 y 30 de diciembre</b><span>Serie del Comodín, en casa del quinto.</span></li>
+            <li><b>2 de enero</b><span>Comienza el Round Robin.</span></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="lv-nota-x">
+        <h3 class="lv-sub-h">Cómo se rompe un empate</h3>
+        <p>La cláusula 1.04.1 de las <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato</a> fija siete criterios. Se aplican en orden, y el siguiente solo entra si el anterior no separa a los equipos:</p>
+        <ol class="lv-crit">
+          <li><b>Menos juegos.</b> Va delante el que alcanzó esa cantidad de victorias en menos juegos.</li>
+          <li><b>Serie particular.</b> Va delante el que ganó los juegos entre los empatados.</li>
+          <li><b>Diferencia de carreras</b> en esos mismos juegos.</li>
+          <li>Carreras anotadas en esos juegos.</li>
+          <li>Diferencia de carreras en toda la ronda eliminatoria.</li>
+          <li>Carreras anotadas en toda la ronda eliminatoria.</li>
+          <li>El azar.</li>
+        </ol>
+        <p>En los 64 finales, ningún empate de esta pelea pasa del criterio c). Tampoco habrá juego extra: el reglamento lo reserva para los empates que pueden dejar a alguien sin comodín, y los seis equipos que siguen con vida ya están definidos.</p>
+
+        <h3 class="lv-sub-h">El cupo directo se juega el sábado</h3>
+        <p>A Tiburones le basta una de dos cosas: ganar el sábado en Barquisimeto, o que Águilas pierda al menos uno de sus dos juegos con Leones.</p>
+        <p>Tiene que ser el sábado por el criterio a). Si La Guaira gana ese día, llega a 29 victorias en su juego 55. Águilas no puede llegar a 29 antes del 56, que es el último. Aunque los dos terminen 29-27, el puesto es de Tiburones.</p>
+        <p>Si Tiburones gana solo el domingo, alcanza las 29 en el juego 56, a la par de un Zulia que haya barrido a Leones. El criterio a) no los separa. El b) tampoco, porque la serie particular quedó 4-4. Decide el c), y ahí aparece la carrera del 21-8: 49 a 48 para Águilas.</p>
+        <p>Por eso el juego del domingo de Tiburones no cambia nada en esta pelea. Si ganó el sábado, ya está dentro. Si perdió, todo depende de lo que pase en Maracaibo.</p>
+        <p>A Águilas le queda, entonces, un solo camino: ganarle los dos a Leones y que Tiburones caiga el sábado. Se ha dicho que también le alcanzaría con un triunfo si La Guaira pierde los dos. El empate existiría, a 28-28, pero Tiburones tiene sus 28 victorias desde el juego 54 y Águilas llegaría a esa cifra en el 55 o en el 56. El criterio a) se aplica antes que las carreras.</p>
+
+        <table class="lv-esc" id="esc-directo">
+          <caption>Quién se queda con el último cupo directo</caption>
+          <thead><tr><td></td><th scope="col">Águilas gana 2 <span>29-27</span></th><th scope="col">Águilas gana 1 <span>28-28</span></th><th scope="col">Águilas pierde 2 <span>27-29</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tiburones gana 2 <span>30-26</span></th><td><b>Tiburones</b><span>por victorias</span></td><td><b>Tiburones</b><span>por victorias</span></td><td><b>Tiburones</b><span>por victorias</span></td></tr>
+            <tr><th scope="row">Gana solo el sábado <span>29-27</span></th><td><b>Tiburones</b><span>criterio a)</span></td><td><b>Tiburones</b><span>por victorias</span></td><td><b>Tiburones</b><span>por victorias</span></td></tr>
+            <tr><th scope="row">Gana solo el domingo <span>29-27</span></th><td class="lv-esc-x"><b>Águilas</b><span>criterio c)</span></td><td><b>Tiburones</b><span>por victorias</span></td><td><b>Tiburones</b><span>por victorias</span></td></tr>
+            <tr><th scope="row">Tiburones pierde 2 <span>28-28</span></th><td class="lv-esc-x"><b>Águilas</b><span>por victorias</span></td><td><b>Tiburones</b><span>criterio a)</span></td><td><b>Tiburones</b><span>por victorias</span></td></tr>
+          </tbody>
+        </table>
+
+        <p>De los 64 finales, 56 le dan el pase directo a Tiburones y ocho a Águilas. No todos son igual de probables: la proyección de este panel, con resultados hasta el 22 de diciembre, le da 79.8% a La Guaira y 20.2% a Zulia.</p>
+        <p>Los dos llegan en buen momento. Águilas trae siete triunfos seguidos y ganó nueve de sus últimos diez. Tiburones estrenó mánager el lunes 21, con <a href="https://lapatilla.com/2026/12/22/oficial-fernando-tatis-sr-no-seguira-como-manager-de-los-tiburones-de-la-guaira/" target="_blank" rel="noopener">Rouglas Odor en lugar de Fernando Tatis Sr.</a>, y desde entonces ganó sus dos juegos, ambos por una carrera. Eso sí, le toca un parque bravo: Cardenales tiene 19-7 en casa, y La Guaira, 10-16 en la carretera.</p>
+
+        <h3 class="lv-sub-h">Un detalle con Tigres</h3>
+        <p>Tigres (29-25) está clasificado, pero todavía puede ser tercero o cuarto. Tiburones solo lo pasa si gana sus dos juegos y Magallanes le gana los dos a Tigres. Con esa combinación, La Guaira termina tercera y Tigres, cuarto.</p>
+        <p>En cualquier empate entre ellos manda Tigres. A 29 victorias llegó primero. A 30 también llegaría primero si gana el sábado, y si gana el domingo lo respalda la serie particular, 5-3.</p>
+
+        <h3 class="lv-sub-h">El quinto puesto vale la casa y una vida más</h3>
+        <p>La Serie del Comodín se juega el 29 de diciembre y, si hace falta, el 30, siempre en el estadio del quinto. El trato no es parejo: al quinto le basta un triunfo y el sexto tiene que ganar los dos juegos.</p>
+        <p>Tiburones ya no baja del quinto. Magallanes puede llegar a 28 victorias, pero La Guaira ya las tiene, y en ese empate manda el criterio a). Si se le escapa el cupo directo, recibe a Magallanes en el Universitario.</p>
+        <p>Si el cupo es de Tiburones, el quinto sale entre Águilas y Magallanes. A Zulia le basta un triunfo propio o una derrota de Magallanes. Magallanes solo recibe la serie si le gana los dos a Tigres y Águilas pierde los dos con Leones.</p>
+        <p>¿Y si empatan? Siempre queda delante Águilas. Si ganó el sábado y terminan 28-28, por el criterio a). Si ganó el domingo, los dos llegan a 28 en el juego 56, la serie particular está 4-4 y las carreras son de Zulia, 50 a 41. Y si terminan 27-29, Águilas tiene sus 27 victorias desde el juego 54.</p>
+
+        <table class="lv-esc" id="esc-quinto">
+          <caption>Quién recibe el comodín si Tiburones va directo</caption>
+          <thead><tr><td></td><th scope="col">Magallanes gana 2 <span>28-28</span></th><th scope="col">Magallanes gana 1 <span>27-29</span></th><th scope="col">Magallanes pierde 2 <span>26-30</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Águilas gana 2 <span>29-27</span></th><td><b>Águilas</b><span>por victorias</span></td><td><b>Águilas</b><span>por victorias</span></td><td><b>Águilas</b><span>por victorias</span></td></tr>
+            <tr><th scope="row">Gana solo el sábado <span>28-28</span></th><td><b>Águilas</b><span>criterio a)</span></td><td><b>Águilas</b><span>por victorias</span></td><td><b>Águilas</b><span>por victorias</span></td></tr>
+            <tr><th scope="row">Gana solo el domingo <span>28-28</span></th><td><b>Águilas</b><span>criterio c)</span></td><td><b>Águilas</b><span>por victorias</span></td><td><b>Águilas</b><span>por victorias</span></td></tr>
+            <tr><th scope="row">Águilas pierde 2 <span>27-29</span></th><td class="lv-esc-x"><b>Magallanes</b><span>por victorias</span></td><td><b>Águilas</b><span>criterio a)</span></td><td><b>Águilas</b><span>por victorias</span></td></tr>
+          </tbody>
+        </table>
+
+        <p>Hasta un triple empate 28-28 es posible: Tiburones pierde los dos, Águilas gana uno y Magallanes gana los dos. El reglamento lo ordena sin sorpresas: Tiburones cuarto, Águilas quinto y Magallanes sexto.</p>
+
+        <h3 class="lv-sub-h">Las tres series posibles</h3>
+        <div class="lv-cruces">
+          <div class="lv-jug">
+            <p class="lv-jug-n">Magallanes @ Águilas</p>
+            <p class="lv-jug-r">Luis Aparicio, Maracaibo</p>
+            <dl><div><dt>Probabilidad</dt><dd>75.7%</dd></div></dl>
+            <p class="lv-jug-p">Si Tiburones va directo, salvo que Magallanes gane dos y Águilas pierda dos.</p>
+          </div>
+          <div class="lv-jug">
+            <p class="lv-jug-n">Magallanes @ Tiburones</p>
+            <p class="lv-jug-r">Universitario, Caracas</p>
+            <dl><div><dt>Probabilidad</dt><dd>20.2%</dd></div></dl>
+            <p class="lv-jug-p">Si Águilas gana sus dos juegos y Tiburones pierde el sábado.</p>
+          </div>
+          <div class="lv-jug">
+            <p class="lv-jug-n">Águilas @ Magallanes</p>
+            <p class="lv-jug-r">José Bernardo Pérez, Valencia</p>
+            <dl><div><dt>Probabilidad</dt><dd>4.1%</dd></div></dl>
+            <p class="lv-jug-p">Si Magallanes gana sus dos juegos y Águilas pierde los dos.</p>
+          </div>
+        </div>
+        <p>Los antecedentes pesan distinto en cada una. Entre Magallanes y Águilas la temporada quedó 4-4, pero Zulia ganó los cuatro últimos, del 18 al 22 de diciembre. Contra Tiburones, Magallanes perdió los ocho, cuatro de ellos en el Universitario. Allí tendría que ganar dos seguidos.</p>
+
+        <h3 class="lv-sub-h">Todos los empates, uno por uno</h3>
+        <table class="lv-table lv-empates" id="esc-empates">
+          <thead><tr><th scope="col">Empate</th><th scope="col">Queda delante</th><th scope="col">Lo decide</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tiburones y Águilas, 29-27</b><span>Tiburones gana solo el sábado y Águilas, los dos</span></td><td>Tiburones</td><td><b>a)</b> Llega a 29 en el juego 55; Águilas, en el 56</td></tr>
+            <tr><td><b>Tiburones y Águilas, 29-27</b><span>Tiburones gana solo el domingo y Águilas, los dos</span></td><td>Águilas</td><td><b>c)</b> Serie 4-4; carreras, 49 a 48</td></tr>
+            <tr><td><b>Tiburones y Águilas, 28-28</b><span>Tiburones pierde los dos y Águilas gana uno</span></td><td>Tiburones</td><td><b>a)</b> Tiene 28 desde el juego 54</td></tr>
+            <tr><td><b>Tiburones y Magallanes, 28-28</b><span>Tiburones pierde los dos y Magallanes gana los dos</span></td><td>Tiburones</td><td><b>a)</b> Tiene 28 desde el juego 54</td></tr>
+            <tr><td><b>Águilas y Magallanes, 28-28</b><span>Águilas gana solo el sábado y Magallanes, los dos</span></td><td>Águilas</td><td><b>a)</b> Llega a 28 en el juego 55; Magallanes, en el 56</td></tr>
+            <tr><td><b>Águilas y Magallanes, 28-28</b><span>Águilas gana solo el domingo y Magallanes, los dos</span></td><td>Águilas</td><td><b>c)</b> Serie 4-4; carreras, 50 a 41</td></tr>
+            <tr><td><b>Águilas y Magallanes, 27-29</b><span>Águilas pierde los dos y Magallanes gana uno</span></td><td>Águilas</td><td><b>a)</b> Tiene 27 desde el juego 54</td></tr>
+            <tr><td><b>Tigres y Tiburones, 30-26</b><span>Tiburones gana los dos y Tigres gana uno</span></td><td>Tigres</td><td><b>a)</b> si gana el sábado; <b>b)</b> si gana el domingo, por la serie 5-3</td></tr>
+            <tr><td><b>Tigres con Tiburones, Águilas o ambos, 29-27</b><span>Tigres pierde los dos</span></td><td>Tigres</td><td><b>a)</b> Tiene 29 desde el juego 54</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="lv-sub-h">Lo que hay que mirar</h3>
+        <p>El sábado abre Magallanes en Maracay, a las 4:00 p. m. Tiburones juega a las 6:00 y Águilas, a las 8:00. Si gana La Guaira, lo normal es que los zulianos se enteren en pleno juego de que el cupo directo se fue y de que lo suyo es amarrar el quinto. Si pierde, Maracaibo será el centro de la liga hasta que Águilas caiga o complete la barrida.</p>
+        <p>Leones tiene parte de la llave. Un triunfo suyo en el Luis Aparicio, cualquiera de los dos días, mete a Tiburones en el Round Robin. No será un favor: el Caracas todavía busca el primer lugar, y para alcanzarlo tiene que ganar los dos y que Tiburones le gane a Cardenales el sábado. Por una noche, a los dos les conviene lo mismo.</p>
+        <p>El premio va más allá de evitar un juego de vida o muerte. El Round Robin comienza el 2 de enero, y la cláusula 1.03.3 prevé que el ganador del comodín juegue ese mismo día. Quien tome el cupo directo tendrá cinco días para ordenar su pitcheo. Quien salga del comodín, dos o tres.</p>
+        <p>Y si Tiburones y Águilas terminan iguales el domingo, puede que todo se resuelva con una carrera de la semana anterior, en un 21-8 que parecía no tener más historia.</p>
+
+        <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 1.03 y 1.04) y <a href="https://lapatilla.com/2026/12/22/oficial-fernando-tatis-sr-no-seguira-como-manager-de-los-tiburones-de-la-guaira/" target="_blank" rel="noopener">La Patilla</a>. Los récords, las series y las carreras salen de los resultados oficiales hasta el 22/12/2026. Las probabilidades son de la proyección de este panel con esos mismos resultados.</p>
+      </div>
+    </div>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </article>
   <article class="lv-card lv-nota" id="noticia-guerra-olivares" lang="es-VE">
     <header class="lv-nota-head">
       <p class="lv-kicker">Análisis · Draft del Round Robin</p>

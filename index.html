@@ -345,6 +345,17 @@
   .lv-brand-head { color: #fff; height: 26px; }
   .lv-credit { display: flex; justify-content: flex-end; color: var(--color-fg-muted); opacity: .75; margin-top: 2px; }
 
+  /* Cuenta de Instagram: en la cabecera, al final de cada noticia y en el pie */
+  .lv-ig { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 44px; margin-top: 8px; padding: 8px 20px 8px 14px; border-radius: 999px; background: #fff; color: var(--lv-navy); font-size: 15px; line-height: 1.25; text-decoration: none; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .55); transition: background-color .15s; }
+  .lv-ig:hover { background: #e3e9ff; }
+  .lv-ig:focus-visible { outline: 3px solid var(--lv-yellow); outline-offset: 3px; }
+  .lv-ig b { font-weight: 700; white-space: nowrap; }
+  .lv-ig-i { flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Crect x='2.6' y='2.6' width='18.8' height='18.8' rx='5.6'/%3E%3Ccircle cx='12' cy='12' r='4.4'/%3E%3Ccircle cx='17.4' cy='6.6' r='1.35' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Crect x='2.6' y='2.6' width='18.8' height='18.8' rx='5.6'/%3E%3Ccircle cx='12' cy='12' r='4.4'/%3E%3Ccircle cx='17.4' cy='6.6' r='1.35' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .lv-foot .lv-ig { margin: 0; }
+  .lv-nota > .lv-credit { justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; opacity: 1; }
+  .lv-nota .lv-ig-t { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .lv-nota .lv-ig-t:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
   /* Pie cosido */
   .lv-foot { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 8px; padding: 22px 28px; border-radius: 22px; color: var(--lv-on-dark-2); background: linear-gradient(100deg, var(--lv-navy-d), var(--lv-navy) 70%, #2b3d9c); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .lv-foot::before { content: ""; position: absolute; left: 22px; right: 22px; top: -7px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M8 12.5L14 1.5' stroke='%23e01c24' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 22px 14px; }
@@ -413,6 +424,7 @@
       </div>
       <h1 class="lv-title">La LVBP en datos</h1>
       <p class="lv-sub">Resultados y juegos del día, clasificación y probabilidades, Round Robin, noticias, especial de Tiburones y asistencia. Con resultados hasta el <b data-draw="fecha" class="dash-skeleton">—</b><span class="lv-solo-ronda"> y <b data-draw="restantes" class="dash-skeleton">—</b> juegos por disputar.</span><span class="lv-solo-fin">, última jornada de la ronda eliminatoria. Sigue la <b>Serie del Comodín</b>.</span></p>
+      <a class="lv-ig" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener me"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a>
     </div>
     <div class="lv-seam" data-draw="costura" data-fill="bg" aria-hidden="true"></div>
   </header>
@@ -805,7 +817,7 @@
         <p class="lv-nota-src"><b>Fuentes:</b> prensa de la LVBP sobre el <a href="https://lvbp.com/noticias/andres-chaparro-le-dio-el-triunfo-a-aguilas-del-zulia-con-jonron/" target="_blank" rel="noopener">jonrón de Chaparro</a>, el <a href="https://lvbp.com/noticias/los-hermanos-chourio-consiguieron-en-leones-a-su-primera-victima/" target="_blank" rel="noopener">debut de Jackson Chourio</a>, el <a href="https://lvbp.com/noticias/mike-alvarez-le-cambio-el-vuelo-al-pitcheo-de-aguilas/" target="_blank" rel="noopener">trabajo de Mike Álvarez</a>, el <a href="https://lvbp.com/noticias/aguilas-apaleo-a-tiburones-a-punta-de-jonrones-y-esta-a-un-juego-del-cuarto-lugar/" target="_blank" rel="noopener">21-8 a Tiburones</a>, el <a href="https://lvbp.com/noticias/aguilas-dio-caza-a-magallanes-en-noche-historica-de-ali-castillo/" target="_blank" rel="noopener">récord de Alí Castillo</a> y el <a href="https://lvbp.com/noticias/aguilas-vencio-al-caracas-para-extender-su-racha-ganadora-e-igualar-el-cuarto-lugar/" target="_blank" rel="noopener">juego del 26</a>, y las <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 1.03 y 1.04). Los números de equipos, juegos y peloteros salen de la base de datos de MLB y de los resultados oficiales hasta el 27/12/2026. Las probabilidades son de la proyección de este panel.</p>
       </div>
     </div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </article>
   <article class="lv-card lv-nota" id="noticia-serie-del-comodin" lang="es-VE">
     <header class="lv-nota-head">
@@ -887,7 +899,7 @@
         <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 1.03 y 1.04), prensa de la LVBP sobre <a href="https://lvbp.com/noticias/tigres-supero-a-magallanes-y-aseguro-el-tercer-lugar/" target="_blank" rel="noopener">Tigres-Magallanes</a>, la <a href="https://lvbp.com/noticias/tigres-doblego-a-bravos-y-forzo-el-juego-definitivo-por-el-comodin/" target="_blank" rel="noopener">serie de 2022-23</a> y la <a href="https://lvbp.com/jugador-mas-valioso/jugador-de-la-semana/guilas-triunfo-para-forzar-el-decisivo-juego-por-el-comodin/" target="_blank" rel="noopener">de 2023-24</a>, y <a href="https://lapatilla.com/2026/12/22/oficial-fernando-tatis-sr-no-seguira-como-manager-de-los-tiburones-de-la-guaira/" target="_blank" rel="noopener">La Patilla</a>. Los números de equipos, juegos y peloteros salen de la base de datos de MLB y de los resultados oficiales hasta el 27/12/2026. Las probabilidades son de la proyección de este panel.</p>
       </div>
     </div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </article>
   <article class="lv-card lv-nota" id="noticia-cupo-directo" lang="es-VE">
     <header class="lv-nota-head">
@@ -1039,7 +1051,7 @@
         <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 1.03 y 1.04) y <a href="https://lapatilla.com/2026/12/22/oficial-fernando-tatis-sr-no-seguira-como-manager-de-los-tiburones-de-la-guaira/" target="_blank" rel="noopener">La Patilla</a>. Los récords, las series y las carreras salen de los resultados oficiales hasta el 22/12/2026. Las probabilidades son de la proyección de este panel con esos mismos resultados.</p>
       </div>
     </div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </article>
   <article class="lv-card lv-nota" id="noticia-guerra-olivares" lang="es-VE">
     <header class="lv-nota-head">
@@ -1108,7 +1120,7 @@
         <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 6.01 a 6.04 y 7.04), <a href="https://lvbp.com/noticias/junior-guerra-a-puerto-rico-con-cangrejeros-de-santurce/" target="_blank" rel="noopener">LVBP</a>, <a href="https://elemergente.com/2026/12/junior-guerra-y-edward-olivares-se-marchan-a-puerto-rico-y-dominicana-antes-del-draft-del-round-robin.html" target="_blank" rel="noopener">ElEmergente.com</a>, <a href="https://meridiano.net/beisbol/beisbol-del-caribe/lidom-edward-olivares-se-marcha-a-dominicana-como-nuevo-refuerzo-del-licey-20261223111500" target="_blank" rel="noopener">Meridiano</a>, <a href="https://www.elnacional.com/2026/12/juan-yepez-se-une-a-la-lista-de-jugadores-de-lvbp-cedidos-a-ligas-del-caribe/" target="_blank" rel="noopener">El Nacional</a> y <a href="https://www.primerahora.com/deportes/beisbol/notas/el-nuevo-grupo-operador-de-los-cangrejeros-sera-un-95-boricua/" target="_blank" rel="noopener">Primera Hora</a>. Las estadísticas son de las fichas oficiales, hasta el 22/12/2026.</p>
       </div>
     </div>
-    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </article>
   </div>
 
@@ -1389,6 +1401,7 @@
 
   <footer class="lv-foot" id="pie">
     <p class="lv-foot-t">Datos hasta el <span data-draw="fecha" class="dash-skeleton">—</span> · <span data-draw="sims" class="dash-skeleton">—</span> temporadas simuladas</p>
+    <a class="lv-ig" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener me"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a>
     <span class="lv-logo lv-logo-lockup lv-foot-logo" role="img" aria-label="GR Creative"></span>
   </footer>
 </div>

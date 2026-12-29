@@ -336,7 +336,37 @@
   .lv-empates td span { display: block; font-weight: 400; font-size: 13px; color: var(--color-fg-muted); }
   .lv-empates td:nth-child(2) { font-weight: 600; }
   .lv-empates td:nth-child(3) { width: 34%; }
-#com-duelos td:nth-child(3), #com-antes td:nth-child(3), #agu-series td:nth-child(3) { width: auto; }
+  #pub-parques th:nth-child(3), #pub-parques td:nth-child(4) { white-space: nowrap; }
+#com-duelos td:nth-child(3), #com-antes td:nth-child(3), #agu-series td:nth-child(3), #pub-parques td:nth-child(3) { width: auto; }
+
+  /* Noticias: foto de cada artículo y de su enlace en el índice */
+  .lv-nota-foto { position: relative; margin: 0; overflow: hidden; background: var(--lv-navy-d); }
+  .lv-nota-foto img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .lv-nota-foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 16px 10px; font-size: 12.5px; line-height: 1.45; color: #fff; background: linear-gradient(transparent, rgba(6, 9, 30, .62) 42%, rgba(6, 9, 30, .88)); }
+  .lv-nota-foto figcaption a { color: #fff; }
+  .lv-nota-foto figcaption a:focus-visible { outline-color: var(--lv-yellow); }
+  .lv-nota-tx { display: grid; gap: 12px; align-content: center; min-width: 0; padding: 26px 32px 28px; }
+  .lv-nota-head:has(> .lv-nota-foto) { padding: 0; gap: 0; }
+  .lv-indice a:has(img) { grid-template-rows: auto auto 1fr; padding: 0 0 14px; overflow: hidden; }
+  .lv-indice a > b { padding: 0 16px; font-weight: 600; }
+  .lv-indice a > span { padding: 0 16px; }
+  .lv-indice img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 9px; transition: opacity .15s; }
+  .lv-indice a:hover img { opacity: .88; }
+  @container (min-width: 860px) {
+    .lv-nota-head:has(> .lv-nota-foto) { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); }
+    .lv-nota-foto { order: 2; }
+    .lv-nota-foto img { position: absolute; inset: 0; aspect-ratio: auto; }
+    .lv-nota-foto { min-height: 400px; }
+    .lv-nota-head:has(> .lv-nota-foto) .lv-nota-t { font-size: clamp(30px, 3.6cqi, 44px); }
+  }
+  @container (max-width: 560px) {
+    .lv-nota-tx { padding: 20px 18px 22px; }
+    .lv-indice { gap: 10px; }
+    .lv-indice a:has(img) { grid-template-columns: 118px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 0 14px 0 0; }
+    .lv-indice img { grid-row: 1 / span 2; height: 100%; min-height: 96px; margin: 0; aspect-ratio: auto; }
+    .lv-indice a > span { padding: 11px 0 0; }
+    .lv-indice a > b { padding: 0 0 11px; line-height: 1.35; }
+  }
 
   /* Marca GR Creative */
   .lv-logo { display: inline-block; flex: none; background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
@@ -451,8 +481,8 @@
 
   <section class="lv-card" id="proxima-jornada">
     <h2 class="lv-h2"><span>Próxima jornada: <span data-draw="jornada-dia">—</span></span></h2>
-    <p class="lv-desc lv-solo-ronda">Visitante @ home club, hora de Venezuela.</p>
-    <p class="lv-desc lv-solo-fin">Serie del Comodín. Visitante @ home club, hora de Venezuela. El segundo juego se disputa solo si Magallanes gana el primero.</p>
+    <p class="lv-desc lv-solo-ronda">El primero es el visitante. Hora de Venezuela.</p>
+    <p class="lv-desc lv-solo-fin">Serie del Comodín. El primero es el visitante. Hora de Venezuela. El segundo juego se disputa solo si Magallanes gana el primero.</p>
     <div class="lv-tablewrap">
       <table class="lv-table">
         <thead><tr><th>Cuándo</th><th>Juego</th><th>Estadio</th><th>Dónde verlo</th></tr></thead>
@@ -509,7 +539,7 @@
   <section class="lv-card" id="serie-comodin">
     <h2 class="lv-h2">Serie del Comodín</h2>
     <div class="lv-cat lv-solo-fin">
-      <p class="lv-desc">Magallanes (6.º) @ Tiburones (5.º), el martes 29 y, si hace falta, el miércoles 30 de diciembre, los dos en el Estadio Universitario de Caracas. A Tiburones le basta una victoria; Magallanes tiene que ganar los dos. El que pase completa los cinco del Round Robin, que empieza el 2 de enero.</p>
+      <p class="lv-desc">Magallanes (6.º) vs Tiburones (5.º), el martes 29 y, si hace falta, el miércoles 30 de diciembre, los dos en el Estadio Universitario de Caracas. A Tiburones le basta una victoria; Magallanes tiene que ganar los dos. El que pase completa los cinco del Round Robin, que empieza el 2 de enero.</p>
       <div data-draw="abiertos"></div>
       <div class="lv-grid2">
         <div id="comodin-comparan-box">
@@ -524,7 +554,7 @@
         </div>
         <div id="comodin-juegos-box">
           <h3 class="lv-sub-h" id="comodin-juegos">Sus juegos en la temporada</h3>
-          <p class="lv-desc">Visitante @ home club. Los ocho los ganó Tiburones.</p>
+          <p class="lv-desc">El primero es el visitante. Los ocho los ganó Tiburones.</p>
           <div class="lv-tablewrap">
             <table class="lv-table">
               <thead><tr><th>Fecha</th><th>Juego</th><th class="lv-num">Marcador</th></tr></thead>
@@ -535,7 +565,7 @@
       </div>
     </div>
     <div class="lv-cat lv-solo-ronda">
-    <p class="lv-desc">6.º @ 5.º. Máximo dos juegos, ambos en casa del 5.º: le basta una victoria; el 6.º necesita ganar los dos.</p>
+    <p class="lv-desc">6.º vs 5.º. Máximo dos juegos, ambos en casa del 5.º: le basta una victoria; el 6.º necesita ganar los dos.</p>
     <div class="lv-grid2">
       <div id="comodin-pares-box">
         <h3 class="lv-sub-h" id="comodin-pares">Emparejamientos más probables</h3>
@@ -648,7 +678,7 @@
   <section class="lv-card lv-solo-ronda" id="juego-extra">
     <h2 class="lv-h2">Juego extra por el 6.º puesto</h2>
     <div class="lv-big"><span class="lv-big-n lv-grad dash-skeleton" data-draw="extra-total">—</span><span class="lv-big-t">de probabilidad de que haga falta</span></div>
-    <p class="lv-desc">Enfrentamientos más probables, visitante @ home club. Es home club el mejor posicionado según los criterios de desempate.</p>
+    <p class="lv-desc">Enfrentamientos más probables; el primero es el visitante. Es home club el mejor posicionado según los criterios de desempate.</p>
     <div class="lv-chart dash-skeleton" data-draw="extra"></div>
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
@@ -735,17 +765,105 @@
   <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
   <div class="lv-cat lv-cat-off" id="noticias">
   <nav class="lv-indice" aria-label="Artículos">
-    <a href="#noticia-remontada-aguilas"><span>28/12/2026</span>De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</a>
-    <a href="#noticia-serie-del-comodin"><span>28/12/2026</span>Magallanes y Tiburones se juegan el último boleto al Round Robin</a>
-    <a href="#noticia-cupo-directo"><span>24/12/2026</span>Queda un cupo directo al Round Robin y una carrera puede decidirlo</a>
-    <a href="#noticia-guerra-olivares"><span>23/12/2026</span>Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</a>
+    <a href="#noticia-publico-estadios"><img src="mini-publico-estadios.webp" width="480" height="270" alt="" decoding="async"><span>29/12/2026</span><b>La LVBP llevó 28% más gente por juego y el Caracas-Magallanes fijó el récord</b></a>
+    <a href="#noticia-remontada-aguilas"><img src="mini-remontada-aguilas.webp" width="480" height="270" alt="" decoding="async"><span>28/12/2026</span><b>De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</b></a>
+    <a href="#noticia-serie-del-comodin"><img src="mini-serie-del-comodin.webp" width="480" height="270" alt="" decoding="async"><span>28/12/2026</span><b>Magallanes y Tiburones se juegan el último boleto al Round Robin</b></a>
+    <a href="#noticia-cupo-directo"><img src="mini-cupo-directo.webp" width="480" height="270" alt="" decoding="async"><span>24/12/2026</span><b>Queda un cupo directo al Round Robin y una carrera puede decidirlo</b></a>
+    <a href="#noticia-guerra-olivares"><img src="mini-guerra-olivares.webp" width="480" height="270" alt="" decoding="async"><span>23/12/2026</span><b>Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</b></a>
   </nav>
+  <article class="lv-card lv-nota" id="noticia-publico-estadios" lang="es-VE">
+    <header class="lv-nota-head">
+      <figure class="lv-nota-foto"><img src="foto-publico-estadios.webp" width="877" height="658" alt="El Estadio Monumental lleno en un juego nocturno, visto desde la grada" decoding="async"><figcaption>El Monumental Simón Bolívar de Caracas, lleno en un juego nocturno. Foto: <a href="https://www.instagram.com/monumental_sb/" target="_blank" rel="noopener">@monumental_sb</a>, recortada.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Balance · Asistencia de la ronda regular</p>
+        <h2 class="lv-nota-t">La LVBP llevó 28% más gente por juego y el Caracas-Magallanes fijó el récord</h2>
+        <p class="lv-nota-s">Fueron 1.263.058 aficionados en los 182 juegos con cifra publicada. El Monumental tuvo la mayor entrada en la historia de la liga, Maracaibo fue la plaza que más creció y Margarita, la única que perdió público.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-29">29/12/2026</time></p>
+      </div>
+    </header>
+    <div class="lv-nota-body">
+      <div class="lv-nota-x">
+        <p>El miércoles 2 de diciembre entraron 39.969 personas al Monumental para ver a Leones ganarle 6-4 a Magallanes. <a href="https://meridiano.net/beisbol/beisbol-venezolano/la-lvbp-conquista-las-tribunas-caracas-marca-el-ritmo-de-la-asistencia-en-la-temporada-2026-2027-202612315320" target="_blank" rel="noopener">Nunca hubo tanta gente en un juego de la LVBP</a>. Fue la noche más grande de una ronda regular que subió en casi todos los parques: 6.940 aficionados por juego, un 28% más que los 5.416 de la temporada pasada.</p>
+        <p>En total fueron 1.263.058, y la cifra real es mayor. Tigres no publica su asistencia en Maracay y faltan otros 11 juegos, nueve de Puerto La Cruz y dos de Barquisimeto. Si en esos 11 hubiera entrado lo habitual de cada estadio, el aumento quedaría en 26%.</p>
+      </div>
+
+      <aside class="lv-nota-a" aria-label="La asistencia de un vistazo">
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Ronda regular 2026-27</p>
+          <p class="lv-jug-r">182 juegos con dato</p>
+          <dl><div><dt>Aficionados</dt><dd>1.263.058</dd></div><div><dt>Por juego</dt><dd>6.940</dd></div></dl>
+          <p class="lv-jug-p">29 juegos con 10.000 personas o más.</p>
+        </div>
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Ronda regular 2025-26</p>
+          <p class="lv-jug-r">191 juegos con dato</p>
+          <dl><div><dt>Aficionados</dt><dd>1.034.510</dd></div><div><dt>Por juego</dt><dd>5.416</dd></div></dl>
+          <p class="lv-jug-p">14 juegos con 10.000 personas o más.</p>
+        </div>
+        <div class="lv-orden">
+          <p class="lv-orden-t">Las cinco mayores entradas, todas en el Monumental</p>
+          <ol>
+            <li><b>39.969</b><span>Magallanes vs Leones, 2 de diciembre</span></li>
+            <li><b>39.031</b><span>Magallanes vs Leones, 17 de noviembre</span></li>
+            <li><b>35.641</b><span>Magallanes vs Leones, 15 de diciembre</span></li>
+            <li><b>34.950</b><span>Magallanes vs Leones, 24 de octubre</span></li>
+            <li><b>19.478</b><span>Tiburones vs Leones, 12 de diciembre</span></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="lv-nota-x">
+        <h3 class="lv-sub-h">Ocho juegos que pesaron como 35</h3>
+        <p>Leones y Magallanes se vieron ocho veces y <a href="https://www.elnacional.com/2026/12/lvbp-cuantos-aficionados-asistieron-a-los-estadios-en-los-ocho-juegos-caracas-magallanes/" target="_blank" rel="noopener">reunieron a 213.301 personas</a>, 26.663 por juego. El resto de la ronda promedió 6.033. A ese ritmo harían falta 35 juegos para juntar la misma gente. Esas ocho fechas son el 17% de todo el público del torneo.</p>
+        <p>En La Rinconada, las tres primeras visitas de Magallanes dejaron marca. Los 34.950 del 24 de octubre eran lo máximo que había visto la liga. Los 39.031 del 17 de noviembre <a href="https://elemergente.com/2026/11/el-caracas-magallanes-registra-la-mayor-asistencia-en-valencia-por-ronda-eliminatoria-en-casi-10-anos.html" target="_blank" rel="noopener">pasaron los 36.002</a> de la final de la Serie de las Américas, la mayor entrada del beisbol profesional en el país hasta esa noche. El 2 de diciembre entraron 938 más. «Tres juegos en Caracas, tres récords», <a href="https://eldiario.com/2026/12/03/record-asistencia-lvbp/" target="_blank" rel="noopener">resumió la LVBP</a>. El cuarto, el 15 de diciembre, bajó a 35.641. De los cuatro, solo el primero cayó en fin de semana.</p>
+        <p>Valencia respondió en los suyos con cuatro entradas de entre 15.871 y 15.974 personas. Para encontrar una mayor en el José Bernardo Pérez, en ronda regular, <a href="https://elemergente.com/2026/11/el-caracas-magallanes-registra-la-mayor-asistencia-en-valencia-por-ronda-eliminatoria-en-casi-10-anos.html" target="_blank" rel="noopener">hay que ir hasta noviembre de 2017</a>.</p>
+
+        <h3 class="lv-sub-h">Cuánto se debe a los dos grandes</h3>
+        <p>Bastante, aunque no todo. En los juegos con Leones, con Magallanes o con los dos, la asistencia subió 34%. En los 89 donde no estuvo ninguno subió 12%, de 3.839 a 4.308 por juego. El crecimiento fue menor, pero se repartió: de los siete parques con cifras, seis recibieron más gente que hace un año.</p>
+
+        <table class="lv-table lv-empates" id="pub-parques">
+          <thead><tr><th scope="col">Parque</th><th scope="col">Por juego</th><th scope="col">2025-26</th><th scope="col">Cambio</th><th scope="col">Mayor entrada</th></tr></thead>
+          <tbody>
+            <tr><td><b>Leones</b><span>Monumental, Caracas</span></td><td>12.974</td><td>9.942</td><td>+30%</td><td><b>39.969</b><span>Magallanes, 2/12</span></td></tr>
+            <tr><td><b>Tiburones</b><span>Universitario, Caracas</span></td><td>8.324</td><td>6.772</td><td>+23%</td><td><b>17.758</b><span>Leones, 20/10</span></td></tr>
+            <tr><td><b>Cardenales</b><span>Antonio Herrera Gutiérrez, Barquisimeto</span></td><td>8.214</td><td>5.807</td><td>+41%</td><td><b>12.994</b><span>Bravos, 14/10</span></td></tr>
+            <tr><td><b>Magallanes</b><span>José Bernardo Pérez, Valencia</span></td><td>7.358</td><td>5.865</td><td>+25%</td><td><b>15.974</b><span>Leones, 17/12</span></td></tr>
+            <tr><td><b>Águilas</b><span>Luis Aparicio, Maracaibo</span></td><td>4.392</td><td>2.963</td><td>+48%</td><td><b>11.808</b><span>Leones, 27/12</span></td></tr>
+            <tr><td><b>Caribes</b><span>“Chico” Carrasquel, Puerto La Cruz</span></td><td>4.262</td><td>3.132</td><td>+36%</td><td><b>11.103</b><span>Magallanes, 30/10</span></td></tr>
+            <tr><td><b>Bravos</b><span>Nueva Esparta, Guatamare</span></td><td>2.450</td><td>3.488</td><td>-30%</td><td><b>7.126</b><span>Caribes, 20/10</span></td></tr>
+          </tbody>
+        </table>
+
+        <p>Barquisimeto merece una línea aparte. Cardenales terminó primero, con 33-23, y el Antonio Herrera Gutiérrez pasó de 5.807 a 8.214 aficionados por juego. Quedó a 110 del Universitario, que es el segundo parque con más público de la liga.</p>
+
+        <h3 class="lv-sub-h">Maracaibo regresó con las victorias</h3>
+        <p>Ningún estadio creció tanto como el Luis Aparicio, y el gran salto llegó al final. Hasta noviembre promediaba 3.605 personas, con el equipo en el sótano. Desde el debut de Jackson Chourio, el 3 de diciembre, recibió ocho juegos con 6.361 de promedio, y Águilas los ganó todos. También ayudó el calendario, que le puso a Magallanes y a Leones en ese tramo.</p>
+        <p>El domingo 27, con el cupo directo en juego, <a href="https://digital58.com.ve/site/2026/12/27/aguilas-logra-la-gesta-y-clasifico-directamente-al-todos-contra-todos/" target="_blank" rel="noopener">entraron 11.808</a>. Fue la mejor asistencia de la temporada en Maracaibo, el día en que Zulia <a href="#noticia-remontada-aguilas">completó la remontada</a>.</p>
+
+        <h3 class="lv-sub-h">Margarita, la otra cara</h3>
+        <p>Bravos fue el único que perdió público: 2.450 por juego, un 30% menos. La apertura en Guatamare, el 20 de octubre, metió 7.126 personas contra Caribes. El equipo terminó último, con 21-35, y la grada se fue vaciando. Hubo nueve juegos con menos de mil aficionados; la temporada pasada, ninguno. El punto más bajo fue el 15 de noviembre, contra Tigres: 352.</p>
+
+        <h3 class="lv-sub-h">El visitante que todos quieren recibir</h3>
+        <p>Magallanes le arregla la taquilla a cualquiera. Donde juega entran 13.036 personas en promedio, más del doble de lo que reciben esos mismos parques con los demás rivales. Lo sigue Leones, con 10.171, y después Tiburones, con 6.813. Cardenales, el mejor equipo de la ronda, es el que menos gente lleva de visita: 4.598.</p>
+
+        <h3 class="lv-sub-h">La taquilla también espera al Comodín</h3>
+        <p>La <a href="#noticia-serie-del-comodin">Serie del Comodín</a> empieza este martes en el Universitario, donde Magallanes no bajó de 11.304 personas en sus cuatro visitas. Si gana los dos juegos, entra al Round Robin con Leones y habrá más Caracas-Magallanes en enero. Si pierde uno, el duelo que más gente llevó a los estadios se despide hasta la próxima temporada.</p>
+        <p>Los números de cada parque, semana por semana, están en la pestaña <a href="#asistencia">Asistencia</a> de este panel.</p>
+
+        <p class="lv-nota-src"><b>Fuentes:</b> asistencia de las fichas oficiales de cada juego (LVBP y base de datos de MLB) hasta el 27/12/2026, con tres juegos de Barquisimeto tomados de la prensa; una doble cartelera cuenta una vez. <a href="https://meridiano.net/beisbol/beisbol-venezolano/la-lvbp-conquista-las-tribunas-caracas-marca-el-ritmo-de-la-asistencia-en-la-temporada-2026-2027-202612315320" target="_blank" rel="noopener">Meridiano</a>, <a href="https://www.elnacional.com/2026/12/lvbp-cuantos-aficionados-asistieron-a-los-estadios-en-los-ocho-juegos-caracas-magallanes/" target="_blank" rel="noopener">El Nacional</a>, <a href="https://elemergente.com/2026/11/el-caracas-magallanes-registra-la-mayor-asistencia-en-valencia-por-ronda-eliminatoria-en-casi-10-anos.html" target="_blank" rel="noopener">El Emergente</a>, <a href="https://eldiario.com/2026/12/03/record-asistencia-lvbp/" target="_blank" rel="noopener">El Diario</a> y <a href="https://digital58.com.ve/site/2026/12/27/aguilas-logra-la-gesta-y-clasifico-directamente-al-todos-contra-todos/" target="_blank" rel="noopener">Noticias Digital58</a>. La LVBP habla de <a href="https://eldiario.com/2026/10/06/lvbp-2026-2027/" target="_blank" rel="noopener">más de un millón y medio de espectadores</a> en toda la temporada pasada; aquí se cuenta solo la ronda regular y los juegos con cifra publicada.</p>
+      </div>
+    </div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </article>
   <article class="lv-card lv-nota" id="noticia-remontada-aguilas" lang="es-VE">
     <header class="lv-nota-head">
-      <p class="lv-kicker">Crónica · Clasificados al Round Robin</p>
-      <h2 class="lv-nota-t">De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</h2>
-      <p class="lv-nota-s">El 2 de diciembre Zulia era último, con 15-25. Llegó Jackson Chourio, se encendió el novato Aron Estrada, el pitcheo cambió de cara y el equipo cerró con nueve victorias seguidas.</p>
-      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-28">28/12/2026</time></p>
+      <figure class="lv-nota-foto"><img src="foto-remontada-aguilas.webp" width="1080" height="810" alt="Jackson Chourio sonríe con la gorra de Milwaukee" decoding="async"><figcaption>Jackson Chourio, con Milwaukee en junio de 2025. Foto: <a href="https://commons.wikimedia.org/wiki/File:Jackson_Chourio.jpg" target="_blank" rel="noopener">IanStone20165</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, recortada.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Crónica · Clasificados al Round Robin</p>
+        <h2 class="lv-nota-t">De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</h2>
+        <p class="lv-nota-s">El 2 de diciembre Zulia era último, con 15-25. Llegó Jackson Chourio, se encendió el novato Aron Estrada, el pitcheo cambió de cara y el equipo cerró con nueve victorias seguidas.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-28">28/12/2026</time></p>
+      </div>
     </header>
     <div class="lv-nota-body">
       <div class="lv-nota-x">
@@ -785,15 +903,15 @@
         <table class="lv-table lv-empates" id="agu-series">
           <thead><tr><th scope="col">Fechas</th><th scope="col">Serie</th><th scope="col">Marcadores de Águilas</th><th scope="col">Récord</th></tr></thead>
           <tbody>
-            <tr><td>3 y 4/12</td><td>Águilas @ Leones</td><td>5-1 y 5-11</td><td><b>16-26</b></td></tr>
-            <tr><td>5 y 6/12</td><td>Cardenales @ Águilas</td><td>7-6 y 9-5</td><td><b>18-26</b></td></tr>
-            <tr><td>11 y 12/12</td><td>Águilas @ Tigres</td><td>9-1 y 5-3</td><td><b>20-26</b></td></tr>
-            <tr><td>13/12</td><td>Águilas @ Cardenales</td><td>5-6</td><td><b>20-27</b></td></tr>
-            <tr><td>15 y 16/12</td><td>Tigres @ Águilas</td><td>4-3 y 5-2</td><td><b>22-27</b></td></tr>
-            <tr><td>18 y 19/12</td><td>Magallanes @ Águilas</td><td>14-7 y 3-2</td><td><b>24-27</b></td></tr>
-            <tr><td>20/12</td><td>Águilas @ Tiburones</td><td>21-8</td><td><b>25-27</b></td></tr>
-            <tr><td>21 y 22/12</td><td>Águilas @ Magallanes</td><td>8-7 y 12-4</td><td><b>27-27</b></td></tr>
-            <tr><td>26 y 27/12</td><td>Leones @ Águilas</td><td>6-4 y 5-2</td><td><b>29-27</b></td></tr>
+            <tr><td>3 y 4/12</td><td>Águilas vs Leones</td><td>5-1 y 5-11</td><td><b>16-26</b></td></tr>
+            <tr><td>5 y 6/12</td><td>Cardenales vs Águilas</td><td>7-6 y 9-5</td><td><b>18-26</b></td></tr>
+            <tr><td>11 y 12/12</td><td>Águilas vs Tigres</td><td>9-1 y 5-3</td><td><b>20-26</b></td></tr>
+            <tr><td>13/12</td><td>Águilas vs Cardenales</td><td>5-6</td><td><b>20-27</b></td></tr>
+            <tr><td>15 y 16/12</td><td>Tigres vs Águilas</td><td>4-3 y 5-2</td><td><b>22-27</b></td></tr>
+            <tr><td>18 y 19/12</td><td>Magallanes vs Águilas</td><td>14-7 y 3-2</td><td><b>24-27</b></td></tr>
+            <tr><td>20/12</td><td>Águilas vs Tiburones</td><td>21-8</td><td><b>25-27</b></td></tr>
+            <tr><td>21 y 22/12</td><td>Águilas vs Magallanes</td><td>8-7 y 12-4</td><td><b>27-27</b></td></tr>
+            <tr><td>26 y 27/12</td><td>Leones vs Águilas</td><td>6-4 y 5-2</td><td><b>29-27</b></td></tr>
           </tbody>
         </table>
 
@@ -821,10 +939,13 @@
   </article>
   <article class="lv-card lv-nota" id="noticia-serie-del-comodin" lang="es-VE">
     <header class="lv-nota-head">
-      <p class="lv-kicker">Previa · Serie del Comodín</p>
-      <h2 class="lv-nota-t">Magallanes y Tiburones se juegan el último boleto al Round Robin</h2>
-      <p class="lv-nota-s">El martes 29, en el Universitario, a La Guaira le basta un triunfo. El campeón tiene que ganar dos seguidos en casa de un rival que lo venció en los ocho juegos de la temporada.</p>
-      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-28">28/12/2026</time></p>
+      <figure class="lv-nota-foto"><img src="foto-serie-del-comodin.webp" width="1080" height="810" alt="El Estadio Universitario de Caracas lleno en un juego nocturno, visto desde detrás del plato" decoding="async"><figcaption>El Universitario de Caracas, en enero de 2023. Foto: <a href="https://commons.wikimedia.org/wiki/File:Estadio_universitario_de_Beisbol_de_Caracas_Venezuela_1.jpg" target="_blank" rel="noopener">Ronnie Gómez</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0</a>, recortada.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Previa · Serie del Comodín</p>
+        <h2 class="lv-nota-t">Magallanes y Tiburones se juegan el último boleto al Round Robin</h2>
+        <p class="lv-nota-s">El martes 29, en el Universitario, a La Guaira le basta un triunfo. El campeón tiene que ganar dos seguidos en casa de un rival que lo venció en los ocho juegos de la temporada.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-28">28/12/2026</time></p>
+      </div>
     </header>
     <div class="lv-nota-body">
       <div class="lv-nota-x">
@@ -848,7 +969,7 @@
         <div class="lv-orden">
           <p class="lv-orden-t">Las fechas</p>
           <ol>
-            <li class="lv-aqui"><b>Martes 29 de diciembre</b><span>Magallanes @ Tiburones, en el Universitario de Caracas. Hora y televisión por confirmar.</span></li>
+            <li class="lv-aqui"><b>Martes 29 de diciembre</b><span>Magallanes vs Tiburones, en el Universitario de Caracas. Hora y televisión por confirmar.</span></li>
             <li><b>Miércoles 30 de diciembre</b><span>Segundo juego, de ser necesario, en el mismo estadio.</span></li>
             <li><b>2 de enero</b><span>Comienza el Round Robin. El ganador de la serie juega ese día.</span></li>
           </ol>
@@ -863,14 +984,14 @@
         <table class="lv-table lv-empates" id="com-duelos">
           <thead><tr><th scope="col">Fecha</th><th scope="col">Juego</th><th scope="col">Ganó Tiburones</th><th scope="col">Abridor de Magallanes</th></tr></thead>
           <tbody>
-            <tr><td>12/10</td><td>Tiburones @ Magallanes</td><td><b>10-6</b></td><td>Ricardo Sánchez<span>2.1 innings, 7 carreras</span></td></tr>
-            <tr><td>13/10</td><td>Magallanes @ Tiburones</td><td><b>10-6</b></td><td>Víctor Vargas<span>0.0 innings, 4 carreras</span></td></tr>
-            <tr><td>21/10</td><td>Tiburones @ Magallanes</td><td><b>8-6</b></td><td>Drew Parrish<span>2.1 innings, 4 carreras</span></td></tr>
-            <tr><td>27/10</td><td>Tiburones @ Magallanes</td><td><b>10-2</b></td><td>Drew Parrish<span>3.2 innings, 2 carreras</span></td></tr>
-            <tr><td>12/11</td><td>Tiburones @ Magallanes</td><td><b>6-5</b></td><td>Yorman Gómez<span>2.0 innings, 4 carreras</span></td></tr>
-            <tr><td>25/11</td><td>Magallanes @ Tiburones</td><td><b>9-3</b></td><td>Williander Moreno<span>0.0 innings, 5 carreras</span></td></tr>
-            <tr><td>05/12</td><td>Magallanes @ Tiburones</td><td><b>7-6</b></td><td>Ricardo Sánchez<span>0.1 innings, 5 carreras</span></td></tr>
-            <tr><td>14/12</td><td>Magallanes @ Tiburones</td><td><b>7-6</b></td><td>Gabriel Ynoa<span>3.1 innings, 3 carreras</span></td></tr>
+            <tr><td>12/10</td><td>Tiburones vs Magallanes</td><td><b>10-6</b></td><td>Ricardo Sánchez<span>2.1 innings, 7 carreras</span></td></tr>
+            <tr><td>13/10</td><td>Magallanes vs Tiburones</td><td><b>10-6</b></td><td>Víctor Vargas<span>0.0 innings, 4 carreras</span></td></tr>
+            <tr><td>21/10</td><td>Tiburones vs Magallanes</td><td><b>8-6</b></td><td>Drew Parrish<span>2.1 innings, 4 carreras</span></td></tr>
+            <tr><td>27/10</td><td>Tiburones vs Magallanes</td><td><b>10-2</b></td><td>Drew Parrish<span>3.2 innings, 2 carreras</span></td></tr>
+            <tr><td>12/11</td><td>Tiburones vs Magallanes</td><td><b>6-5</b></td><td>Yorman Gómez<span>2.0 innings, 4 carreras</span></td></tr>
+            <tr><td>25/11</td><td>Magallanes vs Tiburones</td><td><b>9-3</b></td><td>Williander Moreno<span>0.0 innings, 5 carreras</span></td></tr>
+            <tr><td>05/12</td><td>Magallanes vs Tiburones</td><td><b>7-6</b></td><td>Ricardo Sánchez<span>0.1 innings, 5 carreras</span></td></tr>
+            <tr><td>14/12</td><td>Magallanes vs Tiburones</td><td><b>7-6</b></td><td>Gabriel Ynoa<span>3.1 innings, 3 carreras</span></td></tr>
           </tbody>
         </table>
 
@@ -885,9 +1006,9 @@
         <table class="lv-table lv-empates" id="com-antes">
           <thead><tr><th scope="col">Temporada</th><th scope="col">Serie</th><th scope="col">Marcadores</th><th scope="col">Clasificó</th></tr></thead>
           <tbody>
-            <tr><td>2022-23</td><td>Tigres @ Bravos</td><td>10-4 y 12-5</td><td><b>Tigres</b><span>6.º</span></td></tr>
-            <tr><td>2023-24</td><td>Águilas @ Tigres</td><td>7-2 y 3-9</td><td><b>Tigres</b><span>5.º</span></td></tr>
-            <tr><td>2025-26</td><td>Tigres @ Caribes</td><td>5-4 y 12-13</td><td><b>Caribes</b><span>5.º</span></td></tr>
+            <tr><td>2022-23</td><td>Tigres vs Bravos</td><td>10-4 y 12-5</td><td><b>Tigres</b><span>6.º</span></td></tr>
+            <tr><td>2023-24</td><td>Águilas vs Tigres</td><td>7-2 y 3-9</td><td><b>Tigres</b><span>5.º</span></td></tr>
+            <tr><td>2025-26</td><td>Tigres vs Caribes</td><td>5-4 y 12-13</td><td><b>Caribes</b><span>5.º</span></td></tr>
           </tbody>
         </table>
         <p>La proyección de este panel le da a Tiburones 59.2% de ganar cada juego en su casa. En la serie eso se convierte en 83.3%, porque Magallanes tiene que acertar dos veces. Hay 40.8% de que haga falta el juego del miércoles.</p>
@@ -903,10 +1024,13 @@
   </article>
   <article class="lv-card lv-nota" id="noticia-cupo-directo" lang="es-VE">
     <header class="lv-nota-head">
-      <p class="lv-kicker">Análisis · Cierre de la ronda eliminatoria</p>
-      <h2 class="lv-nota-t">Queda un cupo directo al Round Robin y una carrera puede decidirlo</h2>
-      <p class="lv-nota-s">Tiburones lo asegura si gana el sábado o si Águilas pierde un juego. Zulia tiene una sola combinación, y a Magallanes solo le queda la Serie del Comodín. Estos son todos los finales posibles, con las reglas de desempate de la LVBP.</p>
-      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-24">24/12/2026</time></p>
+      <figure class="lv-nota-foto"><img src="foto-cupo-directo.webp" width="1080" height="810" alt="El terreno del Luis Aparicio El Grande visto desde la grada, con aficionados de espaldas" decoding="async"><figcaption>El Luis Aparicio de Maracaibo, en noviembre de 2011. Foto: <a href="https://commons.wikimedia.org/wiki/File:2_Estadio_Luis_Aparicio_el_Grande_Aguilas_del_Zulia_vs_Leones_del_Caracas_20-11-2011.jpg" target="_blank" rel="noopener">Wilfredo Rodríguez</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recortada.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Análisis · Cierre de la ronda eliminatoria</p>
+        <h2 class="lv-nota-t">Queda un cupo directo al Round Robin y una carrera puede decidirlo</h2>
+        <p class="lv-nota-s">Tiburones lo asegura si gana el sábado o si Águilas pierde un juego. Zulia tiene una sola combinación, y a Magallanes solo le queda la Serie del Comodín. Estos son todos los finales posibles, con las reglas de desempate de la LVBP.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-24">24/12/2026</time></p>
+      </div>
     </header>
     <div class="lv-nota-body">
       <div class="lv-nota-x">
@@ -935,10 +1059,10 @@
         <div class="lv-orden">
           <p class="lv-orden-t">Las fechas, en hora de Venezuela</p>
           <ol>
-            <li><b>Sábado 26, 4:00 p. m.</b><span>Magallanes @ Tigres, en Maracay.</span></li>
-            <li class="lv-aqui"><b>Sábado 26, 6:00 p. m.</b><span>Tiburones @ Cardenales, en Barquisimeto.</span></li>
-            <li><b>Sábado 26, 8:00 p. m.</b><span>Leones @ Águilas, en Maracaibo.</span></li>
-            <li><b>Domingo 27, 5:30 p. m.</b><span>Tiburones @ Cardenales, Leones @ Águilas y Tigres @ Magallanes, los tres a la vez.</span></li>
+            <li><b>Sábado 26, 4:00 p. m.</b><span>Magallanes vs Tigres, en Maracay.</span></li>
+            <li class="lv-aqui"><b>Sábado 26, 6:00 p. m.</b><span>Tiburones vs Cardenales, en Barquisimeto.</span></li>
+            <li><b>Sábado 26, 8:00 p. m.</b><span>Leones vs Águilas, en Maracaibo.</span></li>
+            <li><b>Domingo 27, 5:30 p. m.</b><span>Tiburones vs Cardenales, Leones vs Águilas y Tigres vs Magallanes, los tres a la vez.</span></li>
             <li><b>29 y 30 de diciembre</b><span>Serie del Comodín, en casa del quinto.</span></li>
             <li><b>2 de enero</b><span>Comienza el Round Robin.</span></li>
           </ol>
@@ -1006,19 +1130,19 @@
         <h3 class="lv-sub-h">Las tres series posibles</h3>
         <div class="lv-cruces">
           <div class="lv-jug">
-            <p class="lv-jug-n">Magallanes @ Águilas</p>
+            <p class="lv-jug-n">Magallanes vs Águilas</p>
             <p class="lv-jug-r">Luis Aparicio, Maracaibo</p>
             <dl><div><dt>Probabilidad</dt><dd>75.7%</dd></div></dl>
             <p class="lv-jug-p">Si Tiburones va directo, salvo que Magallanes gane dos y Águilas pierda dos.</p>
           </div>
           <div class="lv-jug">
-            <p class="lv-jug-n">Magallanes @ Tiburones</p>
+            <p class="lv-jug-n">Magallanes vs Tiburones</p>
             <p class="lv-jug-r">Universitario, Caracas</p>
             <dl><div><dt>Probabilidad</dt><dd>20.2%</dd></div></dl>
             <p class="lv-jug-p">Si Águilas gana sus dos juegos y Tiburones pierde el sábado.</p>
           </div>
           <div class="lv-jug">
-            <p class="lv-jug-n">Águilas @ Magallanes</p>
+            <p class="lv-jug-n">Águilas vs Magallanes</p>
             <p class="lv-jug-r">José Bernardo Pérez, Valencia</p>
             <dl><div><dt>Probabilidad</dt><dd>4.1%</dd></div></dl>
             <p class="lv-jug-p">Si Magallanes gana sus dos juegos y Águilas pierde los dos.</p>
@@ -1055,10 +1179,13 @@
   </article>
   <article class="lv-card lv-nota" id="noticia-guerra-olivares" lang="es-VE">
     <header class="lv-nota-head">
-      <p class="lv-kicker">Análisis · Draft del Round Robin</p>
-      <h2 class="lv-nota-t">Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</h2>
-      <p class="lv-nota-s">El lanzador con más innings de la LVBP se va a Santurce, club de los mismos dueños, y uno de los mejores bates del torneo refuerza al Licey. Ninguna cláusula lo prohíbe de forma expresa, pero los cinco equipos del Round Robin pierden dos opciones antes de escoger.</p>
-      <p class="lv-nota-f">GR Creative · <time datetime="2026-12-23">23/12/2026</time></p>
+      <figure class="lv-nota-foto"><img src="foto-guerra-olivares.webp" width="1080" height="810" alt="Edward Olivares posa con el casco en la mano" decoding="async"><figcaption>Edward Olivares, con Omaha en junio de 2021. Foto: <a href="https://commons.wikimedia.org/wiki/File:Edward_Olivares_(51226642420).jpg" target="_blank" rel="noopener">Minda Haas Kuhlmann</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>, recortada.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Análisis · Draft del Round Robin</p>
+        <h2 class="lv-nota-t">Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</h2>
+        <p class="lv-nota-s">El lanzador con más innings de la LVBP se va a Santurce, club de los mismos dueños, y uno de los mejores bates del torneo refuerza al Licey. Ninguna cláusula lo prohíbe de forma expresa, pero los cinco equipos del Round Robin pierden dos opciones antes de escoger.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-23">23/12/2026</time></p>
+      </div>
     </header>
     <div class="lv-nota-body">
       <div class="lv-nota-x">
@@ -1164,7 +1291,7 @@
       </div>
       <div class="lv-solo-fin">
         <h3 class="lv-sub-h" id="tib-magallanes">Los ocho juegos ante Magallanes</h3>
-        <p class="lv-desc">Visitante @ home club.</p>
+        <p class="lv-desc">El primero es el visitante.</p>
         <div class="lv-tablewrap">
           <table class="lv-table">
             <thead><tr><th>Fecha</th><th>Juego</th><th class="lv-num">Marcador</th></tr></thead>
@@ -1365,7 +1492,7 @@
 
   <section class="lv-card" id="asistencia-top">
     <h2 class="lv-h2">Las 10 mayores asistencias</h2>
-    <p class="lv-desc">Visitante @ home club.</p>
+    <p class="lv-desc">El primero es el visitante.</p>
     <div class="lv-tablewrap">
       <table class="lv-table lv-table-meter lv-tight">
         <thead><tr><th class="lv-c">#</th><th>Juego</th><th class="lv-num">Público</th><th>Fecha</th><th>Estadio</th></tr></thead>
@@ -1472,7 +1599,9 @@
     'Bravos': IMG['3136f3']
   };
   lv.logo = function (name) { return name == null ? null : lv.LOGO[String(name).normalize('NFC').trim()] || null; };
-  lv.teams = function (s) { return String(s == null ? '' : s).split(/\s+@\s+/).map(function (t) { return t.trim(); }); };
+  lv.teams = function (s) { return String(s == null ? '' : s).split(/\s+(?:@|vs)\s+/).map(function (t) { return t.trim(); }); };
+  // los datos guardan «visitante @ home club»; en pantalla se lee «visitante vs home club»
+  lv.vs = function (s) { return String(s == null ? '' : s).replace(/ @ /g, ' vs '); };
   lv.hasFocus = function (s) { return lv.teams(s).indexOf(lv.FOCUS) >= 0; };
 
   // logo como <img> (tablas y tarjetas)
@@ -1487,7 +1616,7 @@
   lv.teamCell = function (td, text, names, size) {
     var wrap = document.createElement('span'); wrap.className = 'lv-team';
     (names || []).forEach(function (n) { var im = lv.logoImg(n, size || 20); if (im) wrap.appendChild(im); });
-    var t = document.createElement('span'); t.textContent = text; wrap.appendChild(t);
+    var t = document.createElement('span'); t.textContent = lv.vs(text); wrap.appendChild(t);
     td.appendChild(wrap);
   };
   // logo dentro de un SVG
@@ -1898,7 +2027,7 @@
     el.replaceChildren();
     // sin juego extra posible, la página esconde esta sección
     if (!d.data.length) { var no = document.createElement('span'); no.className = 'lv-none'; el.appendChild(no); return; }
-    var lab = function (r) { return r.enfrentamiento; };
+    var lab = function (r) { return lv.vs(r.enfrentamiento); };
     lv.ranked(el, d.data, lab, function (r) { return r.prob; }, 'Barras: probabilidad de cada enfrentamiento de juego extra',
       { icons: function (r) { return lv.teams(lab(r)); } });
   });
@@ -1906,7 +2035,7 @@
   dash.draw('comodin', function (el) {
     var d = dash.data('comodin');
     if (!lv.ready(el, d)) return;
-    var lab = function (r) { return r.serie; };
+    var lab = function (r) { return lv.vs(r.serie); };
     lv.ranked(el, d.data, lab, function (r) { return r.prob; }, 'Barras: probabilidad de cada emparejamiento de la Serie del Comodín',
       { icons: function (r) { return lv.teams(lab(r)); } });
   });
@@ -2444,7 +2573,7 @@
       var b = h('span', 'lv-if-b'); b.appendChild(logos([g[0]], 26)); top.appendChild(b);
       var tt = h('div', 'lv-if-t');
       tt.appendChild(h('h3', 'lv-if-n', 'Si gana ' + g[0]));
-      tt.appendChild(h('span', 'lv-if-g', g[1][0].juego));
+      tt.appendChild(h('span', 'lv-if-g', lv.vs(g[1][0].juego)));
       top.appendChild(tt);
       card.appendChild(top);
       var ul = h('ul', 'lv-facts');
@@ -2773,7 +2902,7 @@
   dash.draw('asis-cambio', res(function (r) { return signo0(r.cambio); }));
   dash.draw('asis-antes', res(function (r) { return lv.num(r.antes); }));
   dash.draw('asis-record', res(function (r) { return lv.num(r.record); }));
-  dash.draw('asis-record-juego', res(function (r) { return r.record_juego + ' · ' + r.record_fecha; }));
+  dash.draw('asis-record-juego', res(function (r) { return lv.vs(r.record_juego) + ' · ' + r.record_fecha; }));
   dash.draw('asis-diezmil', res(function (r) { return lv.num(r.mas_10000); }));
   dash.draw('asis-diezmil-parte', res(function (r) { return lv.pct0(100 * r.mas_10000 / r.juegos); }));
   dash.draw('asis-hasta', res(function (r) { return r.hasta; }));
@@ -2849,7 +2978,7 @@
       tx.appendChild(x); tr.appendChild(tx);
       tr.appendChild(h('td', 'lv-num', lv.num(r.antes)));
       var tc = h('td', 'lv-num');
-      tc.appendChild(h('span', 'lv-n lv-delta ' + (r.cambio > 0 ? 'lv-up' : 'lv-down'), signo0(r.cambio)));
+      tc.appendChild(h('span', 'lv-n lv-delta ' + (r.cambio > 0 ? 'lv-up' : 'lv-down'), signo0(100 * (r.media / r.antes - 1))));
       tr.appendChild(tc);
       el.appendChild(tr);
     });

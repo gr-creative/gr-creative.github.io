@@ -359,6 +359,17 @@
     .lv-nota-foto { min-height: 400px; }
     .lv-nota-head:has(> .lv-nota-foto) .lv-nota-t { font-size: clamp(30px, 3.6cqi, 44px); }
   }
+  /* foto vertical: columna más estrecha, también en tableta */
+  .lv-foto-alta img { aspect-ratio: 9 / 10; object-position: 30% 0; }
+  @container (min-width: 561px) {
+    .lv-nota-head:has(> .lv-foto-alta) { grid-template-columns: minmax(0, 1fr) minmax(0, 40%); }
+    .lv-foto-alta { order: 2; min-height: 430px; }
+    .lv-foto-alta img { position: absolute; inset: 0; aspect-ratio: auto; }
+  }
+  @container (min-width: 860px) {
+    .lv-nota-head:has(> .lv-foto-alta) { grid-template-columns: minmax(0, 1fr) minmax(0, 34%); }
+    .lv-foto-alta { min-height: 440px; }
+  }
   @container (max-width: 560px) {
     .lv-nota-tx { padding: 20px 18px 22px; }
     .lv-indice { gap: 10px; }
@@ -767,7 +778,7 @@
   <nav class="lv-indice" aria-label="Artículos">
     <a href="#noticia-publico-estadios"><img src="mini-publico-estadios.webp" width="480" height="270" alt="" decoding="async"><span>29/12/2026</span><b>La LVBP llevó 28% más gente por juego y el Caracas-Magallanes fijó el récord</b></a>
     <a href="#noticia-remontada-aguilas"><img src="mini-remontada-aguilas.webp" width="480" height="270" alt="" decoding="async"><span>28/12/2026</span><b>De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</b></a>
-    <a href="#noticia-serie-del-comodin"><img src="mini-serie-del-comodin.webp" width="480" height="270" alt="" decoding="async"><span>28/12/2026</span><b>Magallanes y Tiburones se juegan el último boleto al Round Robin</b></a>
+    <a href="#noticia-serie-del-comodin"><img src="mini-serie-del-comodin.webp" width="720" height="405" alt="" decoding="async"><span>28/12/2026</span><b>Magallanes y Tiburones se juegan el último boleto al Round Robin</b></a>
     <a href="#noticia-cupo-directo"><img src="mini-cupo-directo.webp" width="480" height="270" alt="" decoding="async"><span>24/12/2026</span><b>Queda un cupo directo al Round Robin y una carrera puede decidirlo</b></a>
     <a href="#noticia-guerra-olivares"><img src="mini-guerra-olivares.webp" width="480" height="270" alt="" decoding="async"><span>23/12/2026</span><b>Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</b></a>
   </nav>
@@ -857,7 +868,7 @@
   </article>
   <article class="lv-card lv-nota" id="noticia-remontada-aguilas" lang="es-VE">
     <header class="lv-nota-head">
-      <figure class="lv-nota-foto"><img src="foto-remontada-aguilas.webp" width="1080" height="810" alt="Jackson Chourio sonríe con la gorra de Milwaukee" decoding="async"><figcaption>Jackson Chourio, con Milwaukee en junio de 2025. Foto: <a href="https://commons.wikimedia.org/wiki/File:Jackson_Chourio.jpg" target="_blank" rel="noopener">IanStone20165</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, recortada.</figcaption></figure>
+      <figure class="lv-nota-foto lv-foto-alta"><img src="foto-remontada-aguilas.webp" width="387" height="430" alt="Jackson Chourio sonríe con el uniforme de Águilas" decoding="async"><figcaption>Jackson Chourio, con Águilas del Zulia. Foto: <a href="https://www.instagram.com/jacksonbryaan/" target="_blank" rel="noopener">@jacksonbryaan</a>, recortada.</figcaption></figure>
       <div class="lv-nota-tx">
         <p class="lv-kicker">Crónica · Clasificados al Round Robin</p>
         <h2 class="lv-nota-t">De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</h2>
@@ -939,7 +950,7 @@
   </article>
   <article class="lv-card lv-nota" id="noticia-serie-del-comodin" lang="es-VE">
     <header class="lv-nota-head">
-      <figure class="lv-nota-foto"><img src="foto-serie-del-comodin.webp" width="1080" height="810" alt="El Estadio Universitario de Caracas lleno en un juego nocturno, visto desde detrás del plato" decoding="async"><figcaption>El Universitario de Caracas, en enero de 2023. Foto: <a href="https://commons.wikimedia.org/wiki/File:Estadio_universitario_de_Beisbol_de_Caracas_Venezuela_1.jpg" target="_blank" rel="noopener">Ronnie Gómez</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0</a>, recortada.</figcaption></figure>
+      <figure class="lv-nota-foto"><img src="foto-serie-del-comodin.webp" width="1080" height="810" alt="Los logos de Magallanes, 6.º con 26-30 y visitante, y de Tiburones, 5.º con 29-27 y home club, enfrentados" decoding="async"><figcaption>Gráfica: GR Creative.</figcaption></figure>
       <div class="lv-nota-tx">
         <p class="lv-kicker">Previa · Serie del Comodín</p>
         <h2 class="lv-nota-t">Magallanes y Tiburones se juegan el último boleto al Round Robin</h2>
@@ -1935,6 +1946,20 @@
         }
       });
     });
+    // las letras y las fotos llegan después y mueven la página: durante unos segundos se vuelve a colocar, salvo que ya se esté leyendo
+    var tocado = false, vigia = null;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) {
+      window.addEventListener(e, function () { tocado = true; }, { passive: true, capture: true });
+    });
+    var coloca = function (destino) {
+      destino.scrollIntoView();
+      if (!window.ResizeObserver) return;
+      if (vigia) vigia.disconnect();
+      tocado = false;
+      var ro = vigia = new ResizeObserver(function () { if (!tocado) destino.scrollIntoView(); });
+      ro.observe(document.body);
+      setTimeout(function () { ro.disconnect(); }, 6000);
+    };
     // enlace directo: …/#asistencia, o el de cualquier sección
     var ir = function () {
       var id = '';
@@ -1942,7 +1967,7 @@
       var destino = id && document.getElementById(id), caja = destino && destino.closest('.lv-cat');
       if (!caja) return;
       ver(caja.id);
-      if (destino !== caja) destino.scrollIntoView();
+      if (destino !== caja) coloca(destino);
     };
     window.addEventListener('hashchange', ir);
     ir();

@@ -341,7 +341,7 @@
   .lv-empates td:nth-child(2) { font-weight: 600; }
   .lv-empates td:nth-child(3) { width: 34%; }
   #pub-parques th:nth-child(3), #pub-parques td:nth-child(4) { white-space: nowrap; }
-#com-duelos td:nth-child(3), #com-antes td:nth-child(3), #agu-series td:nth-child(3), #pub-parques td:nth-child(3), #car-una td:nth-child(3) { width: auto; }
+#com-duelos td:nth-child(3), #com-antes td:nth-child(3), #agu-series td:nth-child(3), #pub-parques td:nth-child(3), #car-una td:nth-child(3), #pro-cambios td:nth-child(3), #pro-antes td:nth-child(3) { width: auto; }
 
   /* Noticias: foto de cada artículo y de su enlace en el índice */
   .lv-nota-foto { position: relative; margin: 0; overflow: hidden; background: var(--lv-navy-d); }
@@ -491,7 +491,7 @@
     <p class="lv-desc lv-solo-fin">Primer juego de la Serie del Comodín, en el Estadio Universitario de Caracas. El primero es el visitante. R: carreras, H: hits, E: errores. G, P y S: lanzador ganador, perdedor y salvado.</p>
     <p class="lv-desc lv-solo-ronda">Marcadores de la última jornada y cómo cambió la probabilidad de cada equipo: antes, con los resultados hasta el <span data-draw="res-ref">—</span>, y ahora. R: carreras, H: hits, E: errores. G, P y S: lanzador ganador, perdedor y salvado.</p>
     <div class="lv-games dash-skeleton" data-draw="resultados"></div>
-    <p class="lv-aviso lv-solo-fin"><b>Resultado bajo protesta.</b> Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones. El reglamento le da 24 horas para ratificar la protesta por escrito, y decide la Junta Directiva de la LVBP. Si prospera, el juego se repite desde el inicio.</p>
+    <p class="lv-aviso lv-solo-fin"><b>Resultado bajo protesta.</b> Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones. El reglamento le da 24 horas para ratificar la protesta por escrito, y decide la Junta Directiva de la LVBP. Si prospera, el juego se repite desde el inicio. <a href="#noticia-protesta-magallanes">El caso y sus antecedentes</a>.</p>
     <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
   </section>
 
@@ -569,7 +569,7 @@
     <h2 class="lv-h2">Serie del Comodín</h2>
     <div class="lv-cat lv-solo-fin">
       <p class="lv-desc">Tiburones (5.º) venció 4-2 a Magallanes (6.º) el martes 29 de diciembre en el Estadio Universitario de Caracas. Al quinto le bastaba una victoria, así que la serie terminó en un juego y Tiburones completa los cinco del Round Robin, que empieza el 2 de enero.</p>
-      <p class="lv-aviso lv-solo-fin"><b>Resultado bajo protesta.</b> Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones. El reglamento le da 24 horas para ratificar la protesta por escrito, y decide la Junta Directiva de la LVBP. Si prospera, el juego se repite desde el inicio.</p>
+      <p class="lv-aviso lv-solo-fin"><b>Resultado bajo protesta.</b> Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones. El reglamento le da 24 horas para ratificar la protesta por escrito, y decide la Junta Directiva de la LVBP. Si prospera, el juego se repite desde el inicio. <a href="#noticia-protesta-magallanes">El caso y sus antecedentes</a>.</p>
       <div class="lv-grid2">
         <div id="comodin-comparan-box">
           <h3 class="lv-sub-h" id="comodin-comparan">Cómo llegaron</h3>
@@ -806,6 +806,7 @@
   <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
   <div class="lv-cat lv-cat-off" id="noticias">
   <nav class="lv-indice" aria-label="Artículos">
+    <a href="#noticia-protesta-magallanes"><img src="mini-protesta-magallanes.webp" width="720" height="405" alt="" decoding="async"><span>30/12/2026</span><b>La protesta de Magallanes no empieza en Maikel García, sino en Oddanier Mosqueda</b></a>
     <a href="#noticia-debacle-caribes"><img src="mini-debacle-caribes.webp" width="720" height="405" alt="" decoding="async"><span>29/12/2026</span><b>De 15-4 a eliminado: Caribes perdió 28 de sus últimos 37 juegos</b></a>
     <a href="#noticia-publico-estadios"><img src="mini-publico-estadios.webp" width="480" height="270" alt="" decoding="async"><span>29/12/2026</span><b>La LVBP llevó 28% más gente por juego y el Caracas-Magallanes fijó el récord</b></a>
     <a href="#noticia-remontada-aguilas"><img src="mini-remontada-aguilas.webp" width="480" height="270" alt="" decoding="async"><span>28/12/2026</span><b>De último a clasificado: Águilas ganó 14 de sus últimos 16 y entró por una carrera</b></a>
@@ -813,6 +814,91 @@
     <a href="#noticia-cupo-directo"><img src="mini-cupo-directo.webp" width="480" height="270" alt="" decoding="async"><span>24/12/2026</span><b>Queda un cupo directo al Round Robin y una carrera puede decidirlo</b></a>
     <a href="#noticia-guerra-olivares"><img src="mini-guerra-olivares.webp" width="480" height="270" alt="" decoding="async"><span>23/12/2026</span><b>Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</b></a>
   </nav>
+  <article class="lv-card lv-nota" id="noticia-protesta-magallanes" lang="es-VE">
+    <header class="lv-nota-head">
+      <figure class="lv-nota-foto"><img src="foto-protesta-magallanes.webp" width="1080" height="810" alt="Los logos de Magallanes y Tiburones con el 2-4 del primer juego del Comodín y un sello que dice Bajo protesta" decoding="async"><figcaption>Gráfica: GR Creative.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Reglamento · Serie del Comodín</p>
+        <h2 class="lv-nota-t">La protesta de Magallanes no empieza en Maikel García, sino en Oddanier Mosqueda</h2>
+        <p class="lv-nota-s">El campeón alega que Tiburones hizo cuatro cambios en una semana, cuando el máximo es tres. La LVBP tiene que decidir si el 4-2 del Comodín vale o se juega otra vez, y mientras tanto el draft espera.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-30">30/12/2026</time> · 12:30 p. m. de Caracas</p>
+      </div>
+    </header>
+    <div class="lv-nota-body">
+      <div class="lv-nota-x">
+        <p>Maikel García acababa de ver el primer pitcheo de su temporada cuando Yadier Molina salió a hablar con el árbitro principal. No fue a discutir el conteo. Le avisó que Magallanes jugaba bajo protesta. Era la baja del primer inning de la Serie del Comodín. Al final de la noche, Tiburones había ganado 4-2, el campeón estaba eliminado y el resultado quedaba en manos de la Junta Directiva de la LVBP.</p>
+        <p>Al cierre de esta nota, la liga no había anunciado una decisión. El draft de adiciones y sustituciones, pautado para las 11:00 de la mañana de este miércoles, <a href="https://meridiano.net/beisbol/beisbol-venezolano/lvbp-draft-2026-2027-se-retrasa-por-protesta-de-los-navegantes-del-magallanes-20261230115000" target="_blank" rel="noopener">sigue sin hora</a>.</p>
+      </div>
+
+      <aside class="lv-nota-a" aria-label="El caso en fechas">
+        <div class="lv-orden">
+          <p class="lv-orden-t">El caso, paso a paso</p>
+          <ol>
+            <li><b>23 y 26 de diciembre</b><span>Tiburones completa tres sustituciones de criollos en la semana.</span></li>
+            <li><b>Domingo 27</b><span>Entra Oddanier Mosqueda, el cuarto. Lanza ante Cardenales.</span></li>
+            <li><b>Martes 29</b><span>Sale Mosqueda y entra Maikel García. Tiburones gana 4-2 y Magallanes protesta.</span></li>
+            <li class="lv-aqui"><b>Miércoles 30</b><span>La LVBP analiza el caso. El draft queda en espera.</span></li>
+          </ol>
+        </div>
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Si no prospera</p>
+          <p class="lv-jug-p">El 4-2 queda firme, Tiburones es el quinto del Round Robin y Magallanes entrega su lista para el draft.</p>
+        </div>
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Si prospera</p>
+          <p class="lv-jug-p">Se anula el resultado y el juego se repite desde el primer inning. Magallanes no gana en la mesa.</p>
+        </div>
+      </aside>
+
+      <div class="lv-nota-x">
+        <h3 class="lv-sub-h">El cuarto cambio</h3>
+        <p>El reclamo no discute si García puede jugar la postemporada. Puede: la <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">cláusula 7.06</a> deja inscribir peloteros hasta el 20 de enero. Lo que Magallanes cuestiona es el puesto que ocupó en el roster. Federico Rojas, su gerente deportivo, <a href="https://www.elnacional.com/2026/12/lvbp-por-que-navegantes-del-magallanes-puso-bajo-protesta-el-juego-ante-tiburones/" target="_blank" rel="noopener">lo explicó a Televen</a>: «Hicieron un ingreso de un jugador por otro que no debió ser inscrito».</p>
+        <p>Ese otro es el zurdo Oddanier Mosqueda. La cláusula 7.02 permite tres sustituciones de criollos por semana en el Roster Activo Semanal durante la ronda eliminatoria. <a href="https://elemergente.com/2026/12/transacciones-movimientos-masivos-en-los-rosters-antes-de-empezar-la-postemporada-de-la-lvbp.html" target="_blank" rel="noopener">La línea de transacciones de El Emergente</a>, que no es el registro oficial de la liga, muestra cuatro de Tiburones entre el 23 y el 27 de diciembre:</p>
+
+        <table class="lv-table lv-empates" id="pro-cambios">
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Entra</th><th scope="col">Sale</th><th scope="col">Van</th></tr></thead>
+          <tbody>
+            <tr><td>23/12</td><td>Javier Rivas y Rafael Cova</td><td>Máximo Acosta y Hedbert Pérez</td><td><b>2</b></td></tr>
+            <tr><td>26/12</td><td>Alberto Mota</td><td>Carlos Virahonda</td><td><b>3</b></td></tr>
+            <tr><td>27/12</td><td>Oddanier Mosqueda</td><td>Alberto Mota</td><td><b>4</b></td></tr>
+          </tbody>
+        </table>
+        <p>El dominicano Alvery De Los Santos también entró el 27, por el estadounidense Chris Devenski, pero ese movimiento va aparte: es importado por importado.</p>
+        <p>Mosqueda lanzó ese domingo en Barquisimeto. Sacó dos outs sin permitir carreras en el 6-1 sobre Cardenales. El martes dejó el roster y García tomó su lugar. De ahí sale el argumento de Magallanes: si el cuarto cambio no valía, tampoco vale el que se hizo encima.</p>
+
+        <h3 class="lv-sub-h">La respuesta de La Guaira</h3>
+        <p>En Tiburones lo ven distinto. Según <a href="https://x.com/Chuchoponte" target="_blank" rel="noopener">el periodista Jesús Ponte</a>, alegan que los rosters se reinician el martes y que un error de la semana anterior ya no se puede reclamar.</p>
+        <p>El reglamento les da de dónde agarrarse. Cada martes, antes de las 4:00 de la tarde, los equipos entregan un Roster Activo Semanal nuevo. Además, la 7.02 pone el tope de tres para la ronda eliminatoria, que terminó el 27. García entró el 29, en una etapa que las condiciones tratan por separado.</p>
+        <p><a href="https://x.com/DanielAlvarezEE" target="_blank" rel="noopener">Daniel Álvarez-Montes</a> agrega otro punto: el que debía reclamar por Mosqueda era Cardenales, el rival de ese día. La cláusula 3.02 es más amplia y deja protestar a cualquier equipo de la liga que advierta la violación. Eso sí, con el mismo procedimiento, y el plazo se vence al mediodía siguiente. No encontramos ninguna protesta por el juego del 27.</p>
+
+        <h3 class="lv-sub-h">Lo que tiene que resolver la junta</h3>
+        <p>Todo se reduce a una pregunta: ¿García fue inscrito contra las condiciones del campeonato, o la falta, si la hubo, se quedó en el domingo?</p>
+        <p>Si es lo primero, la cláusula 3.04 ordena anular el resultado y repetir el juego desde el inicio. Tiburones, como home club, tendría que pagar el viaje y el hotel de Magallanes. Si es lo segundo, el 4-2 se mantiene. En cualquiera de los dos casos, la misma cláusula permite una multa de hasta 500 dólares para el equipo que cometió la falta, aunque el juego no se repita.</p>
+        <p>Ponte <a href="https://elemergente.com/2026/12/viene-el-draft-de-adiciones-y-sustituciones-la-lvbp-debate-por-protesta-del-magallanes-en-desarrollo.html" target="_blank" rel="noopener">reporta</a> que dentro de la liga la mayoría cree que la protesta no va a prosperar. Es el ambiente, no un fallo.</p>
+
+        <h3 class="lv-sub-h">Tres antecedentes y una sola repetición</h3>
+        <table class="lv-table lv-empates" id="pro-antes">
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Protestó</th><th scope="col">Por quién</th><th scope="col">¿Se repitió?</th></tr></thead>
+          <tbody>
+            <tr><td>Octubre de 2016</td><td>Cardenales y Águilas, a Tigres</td><td>Alex Cabrera, sin la prueba antidopaje exigida</td><td><b>No hizo falta</b></td></tr>
+            <tr><td>Diciembre de 2019</td><td>Leones, a Magallanes</td><td>Adonis García, activado en el roster equivocado</td><td><b>Sí</b></td></tr>
+            <tr><td>Enero de 2023</td><td>Tiburones, a Leones</td><td>David Gutiérrez, en lista restrictiva</td><td><b>No</b></td></tr>
+          </tbody>
+        </table>
+        <p>El de 2019 es el más citado, y Magallanes estaba del otro lado. El 1 de diciembre le ganó 6-3 a Leones en el Universitario con Adonis García de tercera base y cuarto bate. Lo había activado en el roster semanal y no en el diario. Caracas protestó, <a href="https://elemergente.com/2019/12/los-leones-ganan-la-protesta-contra-el.html" target="_blank" rel="noopener">la junta le dio la razón</a> nueve días después y el juego se repitió el 23. <a href="https://loseternosrivales.com/serie-particular/temporada-2019-20/" target="_blank" rel="noopener">Magallanes volvió a ganar, 6-5</a>.</p>
+        <p>En 2016, la liga declaró <a href="https://lvbp.com/noticias/la-lvbp-decidio-sobre-las-protestas-de-lara-y-zulia-en-juegos-contra-aragua/" target="_blank" rel="noopener">procedentes las protestas</a> de Cardenales y Águilas por tres juegos en los que Tigres alineó a Cabrera. No ordenó repetirlos porque los que reclamaban ya habían ganado en el terreno. Queda un detalle útil para hoy: la liga puede darle la razón al que protesta sin que haya otro juego.</p>
+        <p>En la final de 2023, la que protestó fue La Guaira. Sostuvo que Gutiérrez, relevista de Leones, <a href="https://diariovea.com.ve/lvbp-desestimo-protesta-de-tiburones-contra-leones/" target="_blank" rel="noopener">estaba en lista restrictiva</a> cuando lanzó en el segundo juego. A los tres días, la LVBP respondió que <a href="https://caraotadigital.net/deportes/protesta-tiburones-contra-leones-por-pitcher-es-no-procedente-dice-la-lvbp/" target="_blank" rel="noopener">no era procedente</a>. Tiburones <a href="https://meridiano.net/beisbol/beisbol-venezolano/259912/lvbp--tiburones-de-la-guaira-apela-decision-de-la-liga-por-la-protesta-del-juego-dos.html" target="_blank" rel="noopener">apeló</a>, y su presidente, Antonio José Herrera, dijo que les habían dado parte de la razón, porque al lanzador lo devolvieron a la lista por el resto de la serie. El 8-5 no se tocó y Leones ganó la final en seis juegos.</p>
+        <p>Ninguno calza por completo. En los tres casos, el pelotero señalado fue el mismo que jugó. Ahora la supuesta falta es de un compañero que ya no estaba en el roster, dos días antes y en otra etapa. Tampoco encontramos una decisión anterior sobre el tope de cambios semanales. La que salga de esta reunión quedará como referencia.</p>
+
+        <h3 class="lv-sub-h">El calendario aprieta</h3>
+        <p>Si la protesta no prospera, Magallanes entrega su lista de disponibles y el draft arranca en este orden: Cardenales, Leones, Tigres, Águilas y Tiburones. Si prospera, la <a href="#noticia-serie-del-comodin">Serie del Comodín</a> vuelve a cero. A La Guaira le bastaría otra vez con un triunfo; Magallanes necesitaría dos, ante un rival que le ha ganado los nueve juegos de esta temporada. Y todo con el Año Nuevo de por medio y el Round Robin pautado para el sábado 2 de enero.</p>
+        <p>En el terreno, el martes, La Guaira hizo una en el sexto y tres en el séptimo, y Douglas Orellana sacó el último out con el empate en segunda. Falta que la liga diga hasta dónde llega un movimiento de roster hecho un domingo en Barquisimeto.</p>
+
+        <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusulas 3.01 a 3.04, 7.02 y 7.06), <a href="https://www.elnacional.com/2026/12/lvbp-por-que-navegantes-del-magallanes-puso-bajo-protesta-el-juego-ante-tiburones/" target="_blank" rel="noopener">El Nacional</a>, El Emergente sobre <a href="https://elemergente.com/2026/12/viene-el-draft-de-adiciones-y-sustituciones-la-lvbp-debate-por-protesta-del-magallanes-en-desarrollo.html" target="_blank" rel="noopener">el draft</a> y <a href="https://elemergente.com/2026/12/transacciones-movimientos-masivos-en-los-rosters-antes-de-empezar-la-postemporada-de-la-lvbp.html" target="_blank" rel="noopener">las transacciones</a>, <a href="https://meridiano.net/beisbol/beisbol-venezolano/lvbp-draft-2026-2027-se-retrasa-por-protesta-de-los-navegantes-del-magallanes-20261230115000" target="_blank" rel="noopener">Meridiano</a>, y los periodistas <a href="https://x.com/Chuchoponte" target="_blank" rel="noopener">Jesús Ponte</a> y <a href="https://x.com/DanielAlvarezEE" target="_blank" rel="noopener">Daniel Álvarez-Montes</a> en X. Antecedentes: LVBP (<a href="https://lvbp.com/noticias/la-lvbp-decidio-sobre-las-protestas-de-lara-y-zulia-en-juegos-contra-aragua/" target="_blank" rel="noopener">2016</a>), <a href="https://elemergente.com/2019/12/los-leones-ganan-la-protesta-contra-el.html" target="_blank" rel="noopener">El Emergente</a> y <a href="https://loseternosrivales.com/serie-particular/temporada-2019-20/" target="_blank" rel="noopener">Los Eternos Rivales</a> (2019), <a href="https://diariovea.com.ve/lvbp-desestimo-protesta-de-tiburones-contra-leones/" target="_blank" rel="noopener">Diario Vea</a>, <a href="https://caraotadigital.net/deportes/protesta-tiburones-contra-leones-por-pitcher-es-no-procedente-dice-la-lvbp/" target="_blank" rel="noopener">Caraota Digital</a> y <a href="https://meridiano.net/beisbol/beisbol-venezolano/259912/lvbp--tiburones-de-la-guaira-apela-decision-de-la-liga-por-la-protesta-del-juego-dos.html" target="_blank" rel="noopener">Meridiano</a> (2023). Marcadores y actuaciones, de la base de datos de MLB.</p>
+      </div>
+    </div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </article>
   <article class="lv-card lv-nota" id="noticia-debacle-caribes" lang="es-VE">
     <header class="lv-nota-head">
       <figure class="lv-nota-foto"><img src="foto-debacle-caribes.webp" width="1080" height="810" alt="El logo de Caribes de Anzoátegui y sus dos récords: 15-4 hasta el 3 de noviembre y 9-28 desde el 4 de noviembre" decoding="async"><figcaption>Gráfica: GR Creative.</figcaption></figure>
@@ -1079,7 +1165,7 @@
     </header>
     <div class="lv-nota-body">
       <div class="lv-nota-x">
-        <p class="lv-act"><b>Actualización del 30/12/2026.</b> Tiburones ganó el primer juego 4-2 y es el quinto del Round Robin, a la espera de la LVBP. Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones: si la protesta prospera, se repite desde el inicio. Lo que sigue es la previa, tal como se publicó.</p>
+        <p class="lv-act"><b>Actualización del 30/12/2026.</b> Tiburones ganó el primer juego 4-2 y es el quinto del Round Robin, a la espera de la LVBP. Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones: <a href="#noticia-protesta-magallanes">si la protesta prospera, se repite desde el inicio</a>. Lo que sigue es la previa, tal como se publicó.</p>
         <p>Magallanes defiende la corona de la LVBP y está a una derrota de entregarla. Terminó sexto, con 26-30, y este martes visita a Tiburones de La Guaira en el primer juego de la Serie del Comodín. Si pierde, se acaba su temporada. Si gana, habrá otro el miércoles 30, en el mismo Universitario, y el que lo gane será el quinto del Round Robin.</p>
         <p>Tiburones llega a esta serie por una carrera. El domingo venció 6-1 a Cardenales en Barquisimeto y no le alcanzó: Águilas también ganó, los dos terminaron 29-27 y el reglamento miró las carreras de los ocho juegos entre ellos, 49 a 48 para Zulia. La Guaira se quedó con el quinto puesto y con lo que ese puesto trae: la casa y una vida de más.</p>
       </div>
@@ -1402,7 +1488,7 @@
 
     <div class="lv-focus-body">
       <div class="lv-big lv-solo-fin"><span class="lv-big-n lv-grad">4-2</span><span class="lv-big-t">a Magallanes en la Serie del Comodín, el 29 de diciembre: quinto clasificado al Round Robin</span></div>
-      <p class="lv-aviso lv-solo-fin"><b>Resultado bajo protesta.</b> Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones. El reglamento le da 24 horas para ratificar la protesta por escrito, y decide la Junta Directiva de la LVBP. Si prospera, el juego se repite desde el inicio.</p>
+      <p class="lv-aviso lv-solo-fin"><b>Resultado bajo protesta.</b> Magallanes protestó el juego por la inscripción de Maikel García en el roster de Tiburones. El reglamento le da 24 horas para ratificar la protesta por escrito, y decide la Junta Directiva de la LVBP. Si prospera, el juego se repite desde el inicio. <a href="#noticia-protesta-magallanes">El caso y sus antecedentes</a>.</p>
       <div class="lv-big lv-solo-ronda"><span class="lv-big-n lv-grad dash-skeleton" data-draw="tib-rr">—</span><span class="lv-big-t">de probabilidad de llegar al Round Robin</span></div>
 
       <div class="lv-chart lv-split lv-solo-ronda dash-skeleton" data-draw="tib-split"></div>

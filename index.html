@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%23fff%22%20stroke%3D%22%23141b4d%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M15%2011c9%2011%209%2031%200%2042M49%2011c-9%2011-9%2031%200%2042%22%20fill%3D%22none%22%20stroke%3D%22%23de1c24%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%224%203%22/%3E%3C/svg%3E">
-<script>window.LV_RUTAS={"noticia-protesta-magallanes": "protesta-sin-lugar", "noticia-debacle-caribes": "debacle-caribes", "noticia-publico-estadios": "publico-estadios", "noticia-remontada-aguilas": "remontada-aguilas", "noticia-serie-del-comodin": "serie-del-comodin", "noticia-cupo-directo": "cupo-directo", "noticia-guerra-olivares": "guerra-olivares", "clasificacion": "clasificacion?30-12", "resultados-y-juegos": "resultados?30-12", "round-robin": "round-robin?30-12", "especial-tiburones": "tiburones?30-12", "asistencia": "asistencia?30-12"};</script>
+<script>window.LV_RUTAS={"noticia-protesta-magallanes": "protesta-sin-lugar", "noticia-debacle-caribes": "debacle-caribes", "noticia-publico-estadios": "publico-estadios", "noticia-remontada-aguilas": "remontada-aguilas", "noticia-serie-del-comodin": "serie-del-comodin", "noticia-cupo-directo": "cupo-directo", "noticia-guerra-olivares": "guerra-olivares", "clasificacion": "clasificacion?31-12", "resultados-y-juegos": "resultados?31-12", "round-robin": "round-robin?31-12", "especial-tiburones": "tiburones?31-12", "asistencia": "asistencia?31-12"};</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap">
 <style>
   /* Claro por defecto; oscuro si lo pide el dispositivo o el visor (data-theme) */
@@ -266,6 +266,24 @@
   .lv-eq-t b { font-family: var(--lv-cond); font-stretch: condensed; font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
   .lv-eq-t span { font-size: 12.5px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
   .lv-eq-b[aria-pressed="true"] .lv-eq-t span { color: var(--lv-on-dark-2); }
+
+  /* Refuerzos del draft: un desplegable por equipo */
+  .lv-ref { border: 1px solid var(--color-border-line); border-radius: 14px; }
+  .lv-ref + .lv-ref { margin-top: 10px; }
+  .lv-ref summary { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; cursor: pointer; list-style: none; }
+  .lv-ref summary::-webkit-details-marker { display: none; }
+  .lv-ref summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 6px 4px auto; border: solid var(--lv-c1); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .lv-ref[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+  .lv-ref summary:focus-visible { outline: 2px solid var(--lv-c1); outline-offset: 2px; }
+  .lv-ref-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; padding: 4px 14px 14px; }
+  .lv-ref .lv-eq-t { justify-items: start; }
+  .lv-ref-c .lv-ref-k { width: fit-content; margin: 8px 0 4px; padding: 3px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 600; background: var(--color-panel); color: var(--lv-c1); }
+  .lv-ref-c .lv-ref-a { background: var(--lv-c1); color: var(--color-panel); }
+  .lv-ref-t th, .lv-ref-t td { padding: 7px 5px; }
+  .lv-ref-t tbody th { font-size: 13.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--color-fg); vertical-align: middle; }
+  .lv-ref-t tbody tr:last-child th { border-bottom: 0; }
+  .lv-ref-t tbody tr:first-child th { font-weight: 600; }
+  .lv-ref-t .lv-ref-j th, .lv-ref-t .lv-ref-j td { font-weight: 700; color: var(--lv-c1); }
 
   /* Noticias */
   .lv-nota { padding: 0; gap: 0; overflow: hidden; }
@@ -763,6 +781,328 @@
 
   <!-- Categoría: Round Robin. Entra solo cada equipo que asegura el cupo directo -->
   <div class="lv-cat lv-cat-off" id="round-robin">
+  <!-- refuerzos: los escribe lvbp_refuerzos.py --panel -->
+  <section class="lv-card" id="rr-refuerzos">
+    <h2 class="lv-h2">Los refuerzos del draft</h2>
+    <p class="lv-desc">A quién suma cada equipo y cómo le fue a ese pelotero esta temporada contra los otros cuatro del Round Robin. Toca un equipo para ver a los suyos.</p>
+    <details class="lv-ref" open>
+      <summary><span class="lv-eq-i" data-logo="Cardenales" data-size="37"></span><span class="lv-eq-t"><b>Cardenales</b><span>Felipe Rivero, Yorvin Pantoja, Alexi Amarista y Herlis Rodríguez</span></span></summary>
+      <div class="lv-ref-g">
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Felipe Rivero</p>
+        <p class="lv-jug-r">Zurdo · de Magallanes</p>
+        <p class="lv-ref-k lv-ref-a">Adición</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>31</td><td class=lv-num>3.00</td><td class=lv-num>33.0</td><td class=lv-num>35</td><td class=lv-num>0.97</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>18</td><td class=lv-num>3.20</td><td class=lv-num>19.2</td><td class=lv-num>21</td><td class=lv-num>1.07</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>3</td><td class=lv-num>9.00</td><td class=lv-num>3.0</td><td class=lv-num>4</td><td class=lv-num>1.67</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>6</td><td class=lv-num>0.00</td><td class=lv-num>6.2</td><td class=lv-num>10</td><td class=lv-num>0.60</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>5</td><td class=lv-num>5.40</td><td class=lv-num>5.0</td><td class=lv-num>4</td><td class=lv-num>1.60</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>4</td><td class=lv-num>1.80</td><td class=lv-num>5.0</td><td class=lv-num>3</td><td class=lv-num>0.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Yorvin Pantoja</p>
+        <p class="lv-jug-r">Zurdo · de Caribes</p>
+        <p class="lv-ref-k">Cupo libre</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>30</td><td class=lv-num>2.73</td><td class=lv-num>26.1</td><td class=lv-num>22</td><td class=lv-num>1.10</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>18</td><td class=lv-num>1.06</td><td class=lv-num>17.0</td><td class=lv-num>13</td><td class=lv-num>0.94</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>2</td><td class=lv-num>0.00</td><td class=lv-num>1.2</td><td class=lv-num>0</td><td class=lv-num>0.60</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>4</td><td class=lv-num>3.38</td><td class=lv-num>2.2</td><td class=lv-num>3</td><td class=lv-num>1.88</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>6</td><td class=lv-num>0.00</td><td class=lv-num>6.0</td><td class=lv-num>3</td><td class=lv-num>0.67</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>6</td><td class=lv-num>1.35</td><td class=lv-num>6.2</td><td class=lv-num>7</td><td class=lv-num>0.90</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Alexi Amarista</p>
+        <p class="lv-jug-r">2B · de Bravos</p>
+        <p class="lv-ref-k">Cupo libre</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>54</td><td class=lv-num>.329</td><td class=lv-num>2</td><td class=lv-num>28</td><td class=lv-num>.805</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>31</td><td class=lv-num>.314</td><td class=lv-num>1</td><td class=lv-num>11</td><td class=lv-num>.805</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>8</td><td class=lv-num>.455</td><td class=lv-num>0</td><td class=lv-num>3</td><td class=lv-num>1.062</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>8</td><td class=lv-num>.370</td><td class=lv-num>0</td><td class=lv-num>6</td><td class=lv-num>.974</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>7</td><td class=lv-num>.214</td><td class=lv-num>1</td><td class=lv-num>2</td><td class=lv-num>.681</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>8</td><td class=lv-num>.200</td><td class=lv-num>0</td><td class=lv-num>0</td><td class=lv-num>.483</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Herlis Rodríguez</p>
+        <p class="lv-jug-r">CF · de Caribes</p>
+        <p class="lv-ref-k">Sustituye a Leam Méndez</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>54</td><td class=lv-num>.301</td><td class=lv-num>4</td><td class=lv-num>22</td><td class=lv-num>.837</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>32</td><td class=lv-num>.278</td><td class=lv-num>4</td><td class=lv-num>16</td><td class=lv-num>.825</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>8</td><td class=lv-num>.133</td><td class=lv-num>0</td><td class=lv-num>3</td><td class=lv-num>.424</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>8</td><td class=lv-num>.259</td><td class=lv-num>1</td><td class=lv-num>2</td><td class=lv-num>.819</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>8</td><td class=lv-num>.303</td><td class=lv-num>1</td><td class=lv-num>5</td><td class=lv-num>.940</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>8</td><td class=lv-num>.389</td><td class=lv-num>2</td><td class=lv-num>6</td><td class=lv-num>1.061</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </details>
+    <details class="lv-ref">
+      <summary><span class="lv-eq-i" data-logo="Leones" data-size="37"></span><span class="lv-eq-t"><b>Leones</b><span>Reid Birlingmair, Jesús Tinoco, Saúl Terán y Carlos Mendoza</span></span></summary>
+      <div class="lv-ref-g">
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Reid Birlingmair</p>
+        <p class="lv-jug-r">Derecho · importado · de Magallanes</p>
+        <p class="lv-ref-k lv-ref-a">Adición</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>32</td><td class=lv-num>2.08</td><td class=lv-num>30.1</td><td class=lv-num>18</td><td class=lv-num>1.32</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>20</td><td class=lv-num>1.42</td><td class=lv-num>19.0</td><td class=lv-num>12</td><td class=lv-num>1.11</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>4</td><td class=lv-num>0.00</td><td class=lv-num>3.2</td><td class=lv-num>1</td><td class=lv-num>1.91</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>6</td><td class=lv-num>1.59</td><td class=lv-num>5.2</td><td class=lv-num>5</td><td class=lv-num>1.06</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>6</td><td class=lv-num>3.00</td><td class=lv-num>6.0</td><td class=lv-num>4</td><td class=lv-num>1.17</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>4</td><td class=lv-num>0.00</td><td class=lv-num>3.2</td><td class=lv-num>2</td><td class=lv-num>0.27</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Jesús Tinoco</p>
+        <p class="lv-jug-r">Derecho · de Magallanes</p>
+        <p class="lv-ref-k">Sustituye a Ángel Obando</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>12</td><td class=lv-num>3.38</td><td class=lv-num>13.1</td><td class=lv-num>19</td><td class=lv-num>1.50</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>8</td><td class=lv-num>3.86</td><td class=lv-num>9.1</td><td class=lv-num>12</td><td class=lv-num>1.61</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>2</td><td class=lv-num>3.86</td><td class=lv-num>2.1</td><td class=lv-num>2</td><td class=lv-num>2.14</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>2</td><td class=lv-num>4.50</td><td class=lv-num>2.0</td><td class=lv-num>3</td><td class=lv-num>1.00</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>2</td><td class=lv-num>4.50</td><td class=lv-num>2.0</td><td class=lv-num>1</td><td class=lv-num>1.50</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>2</td><td class=lv-num>3.00</td><td class=lv-num>3.0</td><td class=lv-num>6</td><td class=lv-num>1.67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Saúl Terán</p>
+        <p class="lv-jug-r">Derecho · de Caribes</p>
+        <p class="lv-ref-k">Sustituye a Kevin Valdez</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>27</td><td class=lv-num>4.94</td><td class=lv-num>23.2</td><td class=lv-num>22</td><td class=lv-num>1.69</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>13</td><td class=lv-num>5.23</td><td class=lv-num>10.1</td><td class=lv-num>5</td><td class=lv-num>1.74</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>4</td><td class=lv-num>7.71</td><td class=lv-num>2.1</td><td class=lv-num>2</td><td class=lv-num>3.00</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>2</td><td class=lv-num>0.00</td><td class=lv-num>2.0</td><td class=lv-num>1</td><td class=lv-num>0.00</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>3</td><td class=lv-num>10.13</td><td class=lv-num>2.2</td><td class=lv-num>2</td><td class=lv-num>2.25</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>4</td><td class=lv-num>2.70</td><td class=lv-num>3.1</td><td class=lv-num>0</td><td class=lv-num>1.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Carlos Mendoza</p>
+        <p class="lv-jug-r">2B · de Caribes</p>
+        <p class="lv-ref-k">Sustituye a Cole Ayers</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>48</td><td class=lv-num>.333</td><td class=lv-num>4</td><td class=lv-num>25</td><td class=lv-num>.947</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>28</td><td class=lv-num>.314</td><td class=lv-num>1</td><td class=lv-num>15</td><td class=lv-num>.916</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>7</td><td class=lv-num>.167</td><td class=lv-num>0</td><td class=lv-num>2</td><td class=lv-num>.611</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>6</td><td class=lv-num>.333</td><td class=lv-num>0</td><td class=lv-num>4</td><td class=lv-num>.929</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>8</td><td class=lv-num>.444</td><td class=lv-num>1</td><td class=lv-num>3</td><td class=lv-num>1.212</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>7</td><td class=lv-num>.235</td><td class=lv-num>0</td><td class=lv-num>6</td><td class=lv-num>.756</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </details>
+    <details class="lv-ref">
+      <summary><span class="lv-eq-i" data-logo="Tigres" data-size="37"></span><span class="lv-eq-t"><b>Tigres</b><span>Rougned Odor, Enderson Franco y Gabriel Rincones Jr.</span></span></summary>
+      <div class="lv-ref-g">
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Rougned Odor</p>
+        <p class="lv-jug-r">3B · de Magallanes</p>
+        <p class="lv-ref-k lv-ref-a">Adición</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>42</td><td class=lv-num>.324</td><td class=lv-num>13</td><td class=lv-num>40</td><td class=lv-num>1.097</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>22</td><td class=lv-num>.377</td><td class=lv-num>10</td><td class=lv-num>25</td><td class=lv-num>1.336</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>4</td><td class=lv-num>.429</td><td class=lv-num>3</td><td class=lv-num>8</td><td class=lv-num>1.614</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>6</td><td class=lv-num>.364</td><td class=lv-num>2</td><td class=lv-num>8</td><td class=lv-num>1.290</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>8</td><td class=lv-num>.440</td><td class=lv-num>3</td><td class=lv-num>4</td><td class=lv-num>1.443</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>4</td><td class=lv-num>.250</td><td class=lv-num>2</td><td class=lv-num>5</td><td class=lv-num>.966</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Enderson Franco</p>
+        <p class="lv-jug-r">Derecho · de Magallanes</p>
+        <p class="lv-ref-k">Sustituye a Beau Philip</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>23</td><td class=lv-num>4.82</td><td class=lv-num>28.0</td><td class=lv-num>22</td><td class=lv-num>1.86</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>13</td><td class=lv-num>5.14</td><td class=lv-num>14.0</td><td class=lv-num>9</td><td class=lv-num>2.14</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>3</td><td class=lv-num>3.86</td><td class=lv-num>2.1</td><td class=lv-num>0</td><td class=lv-num>1.71</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>4</td><td class=lv-num>8.44</td><td class=lv-num>5.1</td><td class=lv-num>6</td><td class=lv-num>2.44</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>3</td><td class=lv-num>2.70</td><td class=lv-num>3.1</td><td class=lv-num>3</td><td class=lv-num>3.60</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>3</td><td class=lv-num>3.00</td><td class=lv-num>3.0</td><td class=lv-num>0</td><td class=lv-num>0.33</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Gabriel Rincones Jr.</p>
+        <p class="lv-jug-r">RF/LF · de Magallanes</p>
+        <p class="lv-ref-k">Sustituye a Zach Willeman</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>21</td><td class=lv-num>.322</td><td class=lv-num>3</td><td class=lv-num>10</td><td class=lv-num>.986</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>12</td><td class=lv-num>.350</td><td class=lv-num>1</td><td class=lv-num>5</td><td class=lv-num>.944</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>2</td><td class=lv-num>.000</td><td class=lv-num>0</td><td class=lv-num>0</td><td class=lv-num>.111</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>4</td><td class=lv-num>.400</td><td class=lv-num>0</td><td class=lv-num>0</td><td class=lv-num>.838</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>4</td><td class=lv-num>.500</td><td class=lv-num>0</td><td class=lv-num>4</td><td class=lv-num>1.292</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>2</td><td class=lv-num>.400</td><td class=lv-num>1</td><td class=lv-num>1</td><td class=lv-num>1.625</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </details>
+    <details class="lv-ref">
+      <summary><span class="lv-eq-i" data-logo="Águilas" data-size="37"></span><span class="lv-eq-t"><b>Águilas</b><span>Gabriel González, Leonard García, Eliezer Alfonzo y Darién Núñez</span></span></summary>
+      <div class="lv-ref-g">
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Gabriel González</p>
+        <p class="lv-jug-r">LF · de Caribes</p>
+        <p class="lv-ref-k lv-ref-a">Adición</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>55</td><td class=lv-num>.344</td><td class=lv-num>13</td><td class=lv-num>48</td><td class=lv-num>1.067</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>32</td><td class=lv-num>.324</td><td class=lv-num>9</td><td class=lv-num>22</td><td class=lv-num>1.098</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>8</td><td class=lv-num>.292</td><td class=lv-num>2</td><td class=lv-num>5</td><td class=lv-num>1.044</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>8</td><td class=lv-num>.323</td><td class=lv-num>4</td><td class=lv-num>7</td><td class=lv-num>1.188</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>8</td><td class=lv-num>.393</td><td class=lv-num>2</td><td class=lv-num>5</td><td class=lv-num>1.112</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>8</td><td class=lv-num>.286</td><td class=lv-num>1</td><td class=lv-num>5</td><td class=lv-num>1.012</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Leonard García</p>
+        <p class="lv-jug-r">Zurdo · de Caribes</p>
+        <p class="lv-ref-k">Sustituye a Nick Fanti</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>24</td><td class=lv-num>4.50</td><td class=lv-num>18.0</td><td class=lv-num>24</td><td class=lv-num>1.72</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>13</td><td class=lv-num>4.91</td><td class=lv-num>11.0</td><td class=lv-num>14</td><td class=lv-num>2.00</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>2</td><td class=lv-num>0.00</td><td class=lv-num>0.2</td><td class=lv-num>0</td><td class=lv-num>4.50</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>3</td><td class=lv-num>9.00</td><td class=lv-num>3.0</td><td class=lv-num>5</td><td class=lv-num>1.67</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>4</td><td class=lv-num>0.00</td><td class=lv-num>3.0</td><td class=lv-num>5</td><td class=lv-num>1.67</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>4</td><td class=lv-num>6.23</td><td class=lv-num>4.1</td><td class=lv-num>4</td><td class=lv-num>2.08</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Eliezer Alfonzo</p>
+        <p class="lv-jug-r">C/1B · de Magallanes</p>
+        <p class="lv-ref-k">Sustituye a Angelo Cabral</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>33</td><td class=lv-num>.342</td><td class=lv-num>6</td><td class=lv-num>23</td><td class=lv-num>1.024</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>13</td><td class=lv-num>.367</td><td class=lv-num>3</td><td class=lv-num>10</td><td class=lv-num>1.160</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>3</td><td class=lv-num>.250</td><td class=lv-num>0</td><td class=lv-num>0</td><td class=lv-num>.650</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>6</td><td class=lv-num>.391</td><td class=lv-num>2</td><td class=lv-num>7</td><td class=lv-num>1.326</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>2</td><td class=lv-num>.400</td><td class=lv-num>1</td><td class=lv-num>3</td><td class=lv-num>1.200</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>2</td><td class=lv-num>.375</td><td class=lv-num>0</td><td class=lv-num>0</td><td class=lv-num>1.125</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Darién Núñez</p>
+        <p class="lv-jug-r">Zurdo · importado · de Bravos</p>
+        <p class="lv-ref-k">Sustituye a Clay Helvey</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>23</td><td class=lv-num>3.98</td><td class=lv-num>20.1</td><td class=lv-num>20</td><td class=lv-num>1.52</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>13</td><td class=lv-num>2.92</td><td class=lv-num>12.1</td><td class=lv-num>12</td><td class=lv-num>1.22</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>3</td><td class=lv-num>0.00</td><td class=lv-num>2.1</td><td class=lv-num>3</td><td class=lv-num>2.14</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>3</td><td class=lv-num>6.75</td><td class=lv-num>2.2</td><td class=lv-num>2</td><td class=lv-num>1.50</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>3</td><td class=lv-num>0.00</td><td class=lv-num>3.1</td><td class=lv-num>4</td><td class=lv-num>0.60</td></tr>
+            <tr><th scope="row">Tiburones</th><td class=lv-num>4</td><td class=lv-num>4.50</td><td class=lv-num>4.0</td><td class=lv-num>3</td><td class=lv-num>1.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </details>
+    <details class="lv-ref">
+      <summary><span class="lv-eq-i" data-logo="Tiburones" data-size="37"></span><span class="lv-eq-t"><b>Tiburones</b><span>Alfonso Hernández, Gabriel Ynoa y Carlos Pérez</span></span></summary>
+      <div class="lv-ref-g">
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Alfonso Hernández</p>
+        <p class="lv-jug-r">Zurdo · de Bravos</p>
+        <p class="lv-ref-k lv-ref-a">Adición</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>17</td><td class=lv-num>2.73</td><td class=lv-num>29.2</td><td class=lv-num>31</td><td class=lv-num>1.15</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>8</td><td class=lv-num>5.19</td><td class=lv-num>8.2</td><td class=lv-num>8</td><td class=lv-num>1.27</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>3</td><td class=lv-num>9.00</td><td class=lv-num>3.0</td><td class=lv-num>3</td><td class=lv-num>1.33</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>2</td><td class=lv-num>4.91</td><td class=lv-num>3.2</td><td class=lv-num>1</td><td class=lv-num>0.82</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>0</td><td class=lv-num>-</td><td class=lv-num>0.0</td><td class=lv-num>0</td><td class=lv-num>-</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>3</td><td class=lv-num>0.00</td><td class=lv-num>2.0</td><td class=lv-num>4</td><td class=lv-num>2.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Gabriel Ynoa</p>
+        <p class="lv-jug-r">Derecho · importado · de Magallanes</p>
+        <p class="lv-ref-k">Sustituye a Triston McKenzie</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">EFE</th><th class="lv-num">INN</th><th class="lv-num">K</th><th class="lv-num">WHIP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>3</td><td class=lv-num>3.18</td><td class=lv-num>11.1</td><td class=lv-num>7</td><td class=lv-num>0.88</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>1</td><td class=lv-num>3.00</td><td class=lv-num>3.0</td><td class=lv-num>3</td><td class=lv-num>0.67</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>0</td><td class=lv-num>-</td><td class=lv-num>0.0</td><td class=lv-num>0</td><td class=lv-num>-</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>0</td><td class=lv-num>-</td><td class=lv-num>0.0</td><td class=lv-num>0</td><td class=lv-num>-</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>1</td><td class=lv-num>3.00</td><td class=lv-num>3.0</td><td class=lv-num>3</td><td class=lv-num>0.67</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>0</td><td class=lv-num>-</td><td class=lv-num>0.0</td><td class=lv-num>0</td><td class=lv-num>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lv-jug lv-ref-c">
+        <p class="lv-jug-n">Carlos Pérez</p>
+        <p class="lv-jug-r">1B/C · de Bravos</p>
+        <p class="lv-ref-k">Sustituye a Leonardo Taveras</p>
+        <table class="lv-table lv-ref-t">
+          <thead><tr><th>Contra</th><th class="lv-num">J</th><th class="lv-num">AVE</th><th class="lv-num">HR</th><th class="lv-num">CI</th><th class="lv-num">OPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporada</th><td class=lv-num>52</td><td class=lv-num>.300</td><td class=lv-num>14</td><td class=lv-num>34</td><td class=lv-num>.932</td></tr>
+            <tr class=lv-ref-j><th scope="row">Los cuatro</th><td class=lv-num>32</td><td class=lv-num>.303</td><td class=lv-num>11</td><td class=lv-num>28</td><td class=lv-num>1.005</td></tr>
+            <tr><th scope="row">Cardenales</th><td class=lv-num>8</td><td class=lv-num>.219</td><td class=lv-num>2</td><td class=lv-num>7</td><td class=lv-num>.688</td></tr>
+            <tr><th scope="row">Leones</th><td class=lv-num>8</td><td class=lv-num>.276</td><td class=lv-num>2</td><td class=lv-num>5</td><td class=lv-num>.930</td></tr>
+            <tr><th scope="row">Tigres</th><td class=lv-num>8</td><td class=lv-num>.355</td><td class=lv-num>2</td><td class=lv-num>8</td><td class=lv-num>1.057</td></tr>
+            <tr><th scope="row">Águilas</th><td class=lv-num>8</td><td class=lv-num>.367</td><td class=lv-num>5</td><td class=lv-num>8</td><td class=lv-num>1.357</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </details>
+    <p class="lv-desc">Son pocos juegos contra cada rival, ocho como mucho: en los lanzadores, mira siempre los innings. J: juegos. AVE: average. HR: jonrones. CI: impulsadas. EFE: efectividad. INN: innings. K: ponches. Ronda eliminatoria 2026-27, con los datos públicos de MLB sobre la LVBP.</p>
+    <div class="lv-credit"><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </section>
+
+  <!-- /refuerzos -->
   <section class="lv-card" id="rr-final">
     <h2 class="lv-h2">Quién llega a la final</h2>
     <p class="lv-desc">Probabilidad de cada equipo de terminar el Round Robin entre los dos primeros. Como pasan dos, los cinco porcentajes suman 200%.</p>
@@ -3100,6 +3440,9 @@
   };
   peloteros('tib', 'tib_bateo', 'tib_pitcheo').forEach(function (q) { dash.draw(q[0], q[1]); });
 
+  // ---- Refuerzos del draft: el texto ya viene en la página (lvbp_refuerzos.py --panel); aquí solo se ponen los logos
+  document.querySelectorAll('[data-logo]').forEach(function (e) { var im = lv.logoImg(e.dataset.logo, +e.dataset.size); if (im) e.replaceChildren(im); });
+
   // ---- Round Robin: quién llega a la final
   dash.draw('rr-final', function (el) {
     var d = dash.data('rr_final');
@@ -3125,7 +3468,8 @@
     [[dif < 20 ? 'Está muy parejo.' : 'Está abierto.', 'Del primero al último hay ' + dif + ' puntos.'],
      ['Ojo al empate.', 'En ' + diez + ' de cada diez simulaciones hace falta un juego extra para decidir a un finalista.'],
      ['Qué cuenta.', 'La temporada completa (la mitad), los últimos 15 juegos (un cuarto) y el roster oficial leído el ' + a.roster + ' (un cuarto). El home club gana el 55% de los juegos entre equipos parejos. Son 100.000 Round Robin simulados, con los desempates del reglamento.'],
-     ['Falta el draft.', 'Cada equipo puede sumar una adición y hacer hasta tres sustituciones. Las probabilidades se recalculan cuando se conozcan.']
+     document.getElementById('rr-refuerzos') ? ['Antes del draft.', 'Estas probabilidades todavía no cuentan a los refuerzos. Se recalculan con los nuevos rosters.'] :
+       ['Falta el draft.', 'Cada equipo puede sumar una adición y hacer hasta tres sustituciones. Las probabilidades se recalculan cuando se conozcan.']
     ].concat(a.protesta ? [['La protesta.', 'La estimación da por bueno el pase de ' + quinto + '. Si la LVBP ordena repetir el juego, cambia.']] : []).forEach(function (q) {
       var li = h('li'); li.appendChild(h('b', null, q[0])); li.appendChild(document.createTextNode(' ' + q[1])); el.appendChild(li);
     });

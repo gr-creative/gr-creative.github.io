@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%23fff%22%20stroke%3D%22%23141b4d%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M15%2011c9%2011%209%2031%200%2042M49%2011c-9%2011-9%2031%200%2042%22%20fill%3D%22none%22%20stroke%3D%22%23de1c24%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%224%203%22/%3E%3C/svg%3E">
-<script>window.LV_RUTAS={"noticia-protesta-magallanes": "protesta-sin-lugar", "noticia-debacle-caribes": "debacle-caribes", "noticia-publico-estadios": "publico-estadios", "noticia-remontada-aguilas": "remontada-aguilas", "noticia-serie-del-comodin": "serie-del-comodin", "noticia-cupo-directo": "cupo-directo", "noticia-guerra-olivares": "guerra-olivares", "clasificacion": "clasificacion?31-12", "resultados-y-juegos": "resultados?31-12", "round-robin": "round-robin?31-12", "especial-tiburones": "tiburones?31-12", "asistencia": "asistencia?31-12"};</script>
+<script>window.LV_RUTAS={"noticia-refuerzos": "refuerzos", "noticia-protesta-magallanes": "protesta-sin-lugar", "noticia-debacle-caribes": "debacle-caribes", "noticia-publico-estadios": "publico-estadios", "noticia-remontada-aguilas": "remontada-aguilas", "noticia-serie-del-comodin": "serie-del-comodin", "noticia-cupo-directo": "cupo-directo", "noticia-guerra-olivares": "guerra-olivares", "clasificacion": "clasificacion?31-12", "resultados-y-juegos": "resultados?31-12", "round-robin": "round-robin?31-12", "especial-tiburones": "tiburones?31-12", "asistencia": "asistencia?31-12"};</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap">
 <style>
   /* Claro por defecto; oscuro si lo pide el dispositivo o el visor (data-theme) */
@@ -323,6 +323,7 @@
   .lv-orden .lv-aqui::before { background: var(--lv-red); border-color: var(--lv-red); color: #fff; }
   .lv-orden li b { font-size: 14px; }
   .lv-orden li span { color: var(--color-fg-muted); }
+  .lv-orden a, .lv-aviso a { color: var(--lv-link, var(--lv-c1)); }
   .lv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @container (min-width: 960px) {
     .lv-nota-body { grid-template-columns: minmax(0, 700px) minmax(260px, 1fr); column-gap: 48px; row-gap: 8px; }
@@ -520,8 +521,8 @@
     <div class="lv-orden">
       <ol>
         <li class="lv-ya"><b>Martes 29/12 · Serie del Comodín</b><span>Tiburones venció 4-2 a Magallanes. Al quinto le bastaba una victoria, así que no hay segundo juego.</span></li>
-        <li class="lv-aqui"><b>Jueves 31/12 · Draft</b><span>A las 11:00 a. m. Cada clasificado escoge una adición y puede hacer hasta tres sustituciones con peloteros de los tres eliminados, en el orden en que terminó la tabla.</span></li>
-        <li><b>Sábado 2/1 · Empieza el Round Robin</b><span>Cardenales, Leones, Tigres, Águilas y Tiburones. Son 40 juegos, 16 por equipo: cuatro contra cada rival, dos en casa y dos de visita. Pasan los dos primeros. El calendario está por confirmar.</span></li>
+        <li class="lv-ya"><b>Jueves 31/12 · Draft</b><span>Los cinco clasificados tomaron 18 refuerzos de los tres eliminados: cinco adiciones y 13 sustituciones. <a href="#noticia-refuerzos">Quién va a cada equipo</a>.</span></li>
+        <li class="lv-aqui"><b>Sábado 2/1 · Empieza el Round Robin</b><span>Cardenales, Leones, Tigres, Águilas y Tiburones. Son 40 juegos, 16 por equipo: cuatro contra cada rival, dos en casa y dos de visita. Pasan los dos primeros. El calendario está por confirmar.</span></li>
         <li><b>Sábado 23/1 · Empieza la final</b><span>Al mejor de siete juegos. Arranca en casa del que termine mejor en el Round Robin.</span></li>
       </ol>
     </div>
@@ -1147,6 +1148,7 @@
   <!-- Categoría: noticias. La más reciente va primero; cada artículo tiene su id para enlazarlo -->
   <div class="lv-cat lv-cat-off" id="noticias">
   <nav class="lv-indice" aria-label="Artículos">
+    <a href="#noticia-refuerzos"><img src="mini-refuerzos.webp" width="720" height="405" alt="" decoding="async"><span>31/12/2026</span><b>El draft reparte 18 refuerzos: ocho son de Magallanes y Odor se va a Tigres</b></a>
     <a href="#noticia-protesta-magallanes"><img src="mini-protesta-magallanes.webp" width="720" height="405" alt="" decoding="async"><span>30/12/2026</span><b>Sin lugar la protesta de Magallanes: el 4-2 queda firme y Tiburones va al Round Robin</b></a>
     <a href="#noticia-debacle-caribes"><img src="mini-debacle-caribes.webp" width="720" height="405" alt="" decoding="async"><span>29/12/2026</span><b>De 15-4 a eliminado: Caribes perdió 28 de sus últimos 37 juegos</b></a>
     <a href="#noticia-publico-estadios"><img src="mini-publico-estadios.webp" width="480" height="270" alt="" decoding="async"><span>29/12/2026</span><b>La LVBP llevó 28% más gente por juego y el Caracas-Magallanes fijó el récord</b></a>
@@ -1155,7 +1157,109 @@
     <a href="#noticia-cupo-directo"><img src="mini-cupo-directo.webp" width="480" height="270" alt="" decoding="async"><span>24/12/2026</span><b>Queda un cupo directo al Round Robin y una carrera puede decidirlo</b></a>
     <a href="#noticia-guerra-olivares"><img src="mini-guerra-olivares.webp" width="480" height="270" alt="" decoding="async"><span>23/12/2026</span><b>Bravos deja ir a Guerra y Olivares antes del draft: ¿lo permite el reglamento?</b></a>
   </nav>
-  <article class="lv-card lv-nota" id="noticia-protesta-magallanes" data-enlace="protesta-sin-lugar" lang="es-VE">
+  <article class="lv-card lv-nota" id="noticia-refuerzos" lang="es-VE">
+    <header class="lv-nota-head">
+      <figure class="lv-nota-foto"><img src="foto-refuerzos.webp" width="1080" height="810" alt="El número 18, el texto Refuerzos para el Round Robin y los logos de Cardenales, Leones, Tigres, Águilas y Tiburones" decoding="async"><figcaption>Gráfica: GR Creative.</figcaption></figure>
+      <div class="lv-nota-tx">
+        <p class="lv-kicker">Draft · Round Robin</p>
+        <h2 class="lv-nota-t">El draft reparte 18 refuerzos: ocho son de Magallanes y Odor se va a Tigres</h2>
+        <p class="lv-nota-s">Cardenales y Leones fueron por relevistas, Tigres y Águilas por bates y Tiburones por abridores. Quién llega, quién deja el puesto y cómo le fue a cada uno contra los rivales que le esperan desde el sábado.</p>
+        <p class="lv-nota-f">GR Creative · <time datetime="2026-12-31">31/12/2026</time></p>
+      </div>
+    </header>
+    <div class="lv-nota-body">
+      <div class="lv-nota-x">
+        <p>Cinco turnos bastaron para saber qué le dolía a cada uno. Cardenales y Leones, los primeros en escoger, pidieron relevistas. Tigres y Águilas pidieron bate. Tiburones, el último de la fila, pidió un abridor.</p>
+        <p>Cuando terminó el <a href="https://lvbp.com/noticias/felipe-rivero-fue-el-primer-seleccionado-en-el-draft-de-adiciones-y-sustituciones/" target="_blank" rel="noopener">draft de este jueves</a>, 18 peloteros habían cambiado de uniforme para jugar en enero: cinco adiciones y 13 sustituciones. Ocho salieron de Magallanes, el campeón que quedó fuera el martes. Caribes puso seis y Bravos, cuatro.</p>
+      </div>
+
+      <aside class="lv-nota-a" aria-label="La primera ronda y los 18 refuerzos">
+        <div class="lv-orden">
+          <p class="lv-orden-t">La primera ronda, en orden</p>
+          <ol>
+            <li><b>Cardenales</b><span>Felipe Rivero, cerrador zurdo de Magallanes.</span></li>
+            <li><b>Leones</b><span>Reid Birlingmair, relevista derecho de Magallanes.</span></li>
+            <li><b>Tigres</b><span>Rougned Odor, infielder de Magallanes.</span></li>
+            <li><b>Águilas</b><span>Gabriel González, jardinero de Caribes.</span></li>
+            <li><b>Tiburones</b><span>Alfonso Hernández, abridor zurdo de Bravos.</span></li>
+          </ol>
+        </div>
+        <div class="lv-jug lv-jug-s">
+          <p class="lv-jug-n">Los 18 refuerzos</p>
+          <p class="lv-jug-p">Diez lanzadores, cinco de ellos zurdos, y ocho bates. Quince son criollos y tres, importados: Birlingmair, Gabriel Ynoa y Darién Núñez.</p>
+        </div>
+      </aside>
+
+      <div class="lv-nota-x">
+        <h3 class="lv-sub-h">Cardenales: dos zurdos para cuidar la ventaja</h3>
+        <p>Lara ganó la ronda eliminatoria con 33-23, pero 13 de esas 23 derrotas fueron de su bullpen, que terminó con 5.60 de efectividad. Rivero es el remedio más directo que había en las listas: tercero de la liga en salvados, con ocho, y dueño del mejor WHIP entre los que lanzaron 25 innings o más, 0.97. En los registros de MLB aparece como Felipe Vázquez.</p>
+        <p>El otro zurdo es Yorvin Pantoja, líder de la liga en ventajas preservadas, con 12. Leones, Tigres, Águilas y Tiburones le hicieron dos carreras limpias en 17 innings.</p>
+        <p>Alexi Amarista y Herlis Rodríguez llegan para darle fondo a la banca. El gerente Carlos Miguel Oropeza contó que Javier Sanoja arranca el Round Robin, aunque faltará unos días mientras tramita la visa. Amarista, que a los 37 años bateó .329, juega en el cuadro y en los jardines.</p>
+
+        <h3 class="lv-sub-h">Leones: alguien que saque los últimos outs</h3>
+        <p>Nadie salvó menos juegos que Leones: ocho en toda la ronda. Cinco eran de Sandy Gastón, y el gerente deportivo Robinson Chirinos confirmó que no regresa. Tampoco cuenta con Wikelman González ni con Ricardo Rodríguez.</p>
+        <p>Por eso los tres primeros turnos fueron para brazos derechos. Birlingmair dejó 2.08 de efectividad, la mejor entre los relevistas con 25 innings o más, y Chirinos lo imagina en el octavo o en el noveno. Jesús Tinoco ponchó a 19 en 13.1 innings. Saúl Terán salvó cinco juegos con Caribes, aunque con 4.94 de efectividad.</p>
+        <p>El cuarto fue un bate: Carlos Mendoza, segunda base, .333 y .947 de OPS. Según Chirinos, no viene a cubrir a Gleyber Torres, que estará todo el Round Robin.</p>
+
+        <h3 class="lv-sub-h">Tigres: el mejor bate seguía en la lista</h3>
+        <p>Cardenales y Leones prefirieron brazos y Odor le cayó a Tigres en el tercer turno. Sacó 13 jonrones en 42 juegos y terminó segundo de la liga en OPS, con 1.097. Diez de esos 13 se los dio a los cuatro equipos que ahora le tocan de rivales. Con Cardenales se ensañó: tres jonrones y ocho impulsadas en cuatro juegos.</p>
+        <p>Aragua ya era el que más jonrones había dado entre los cinco clasificados, con 70. Lo que más le costó fue el relevo, que desperdició 21 salvados, la cifra más alta de la liga. Ahí entra Enderson Franco, que trae 4.82 de efectividad y 5.14 contra los otros cuatro.</p>
+        <p>El tercero es Gabriel Rincones Jr., jardinero que debutó en Grandes Ligas en junio y bateó .322 en 21 juegos con Magallanes. El gerente Víctor Gárate guardó la última sustitución.</p>
+
+        <h3 class="lv-sub-h">Águilas: de dos nombres, quedaba uno</h3>
+        <p>Zulia tenía dos candidatos para su primer turno, Odor y Gabriel González, según contó su representante en el draft, Ciro Villalobos Jr. Con el primero ya en Maracay, no hubo mucho que pensar. González, candidato a Novato del Año, bateó .344 con 13 jonrones y 48 impulsadas. Nueve de esos jonrones fueron contra los otros cuatro del Round Robin, y cuatro de ellos, contra Leones.</p>
+        <p>Eliezer Alfonzo cubre a Yohel Pozo, que no estará en enero. Es receptor, puede jugar la primera y dejó 1.024 de OPS. Los zurdos Leonard García y Darién Núñez se suman a un bullpen que ya era el mejor de la liga, con 4.80.</p>
+
+        <h3 class="lv-sub-h">Tiburones: dos abridores y un bate de poder</h3>
+        <p>Los abridores de La Guaira terminaron con 6.53 de efectividad, la más alta de los cinco clasificados. Fernando Veracierto usó sus dos primeros turnos en eso. Alfonso Hernández empezó la temporada en el bullpen y la cerró en la rotación: en diciembre abrió cuatro veces y permitió tres carreras limpias en 19 innings. La última fue un <a href="https://lapatilla.com/2026/12/28/bravos-se-despidieron-a-lo-grande-con-blanqueo-de-alfonso-hernandez/" target="_blank" rel="noopener">blanqueo de siete innings a Caribes</a>, el único de un solo lanzador en toda la ronda.</p>
+        <p>Contra los otros cuatro clasificados le fue peor: 5.19 en 8.2 innings, y a Tigres no lo ha enfrentado. Ynoa, el otro abridor, tiene apenas tres salidas en la temporada.</p>
+        <p>Carlos Pérez, receptor y primera base, fue segundo de la liga en jonrones, con 14. Cinco se los dio a Águilas. La Guaira también dejó pasar su último turno. Veracierto espera saber en 48 horas si cuenta con Luis Lara y Ronald Acuña Jr.</p>
+
+        <h3 class="lv-sub-h">Las cinco adiciones contra lo que les viene</h3>
+        <table class="lv-table lv-empates" id="ref-adiciones">
+          <thead><tr><th scope="col">Refuerzo</th><th scope="col">Temporada</th><th scope="col">Contra los otros cuatro</th></tr></thead>
+          <tbody>
+            <tr><td>Felipe Rivero<span>a Cardenales</span></td><td>3.00<span>efectividad</span></td><td><b>3.20</b><span>en 19.2 innings</span></td></tr>
+            <tr><td>Reid Birlingmair<span>a Leones</span></td><td>2.08<span>efectividad</span></td><td><b>1.42</b><span>en 19.0 innings</span></td></tr>
+            <tr><td>Rougned Odor<span>a Tigres</span></td><td>1.097<span>OPS</span></td><td><b>1.336</b><span>en 22 juegos</span></td></tr>
+            <tr><td>Gabriel González<span>a Águilas</span></td><td>1.067<span>OPS</span></td><td><b>1.098</b><span>en 32 juegos</span></td></tr>
+            <tr><td>Alfonso Hernández<span>a Tiburones</span></td><td>2.73<span>efectividad</span></td><td><b>5.19</b><span>en 8.2 innings</span></td></tr>
+          </tbody>
+        </table>
+        <p>Son pocos juegos contra cada rival, ocho como mucho. Los números de los 18, equipo por equipo, están en <a href="#rr-refuerzos">Los refuerzos del draft</a>, en la pestaña Round Robin.</p>
+
+        <h3 class="lv-sub-h">Once que dejan el puesto</h3>
+        <p>Todos los que salen se parecen en dos cosas: son lanzadores y nacieron fuera de Venezuela. Los diez que llegaron a lanzar suman 5.40 de efectividad en 111.2 innings. En su lugar entran seis lanzadores y cinco bates. Cardenales hizo sus otras dos sustituciones con cupos de importado que tenía libres.</p>
+        <table class="lv-table lv-empates" id="ref-salen">
+          <thead><tr><th scope="col">Equipo</th><th scope="col">Sale</th><th scope="col">Su temporada</th><th scope="col">Entra</th></tr></thead>
+          <tbody>
+            <tr><td>Cardenales</td><td>Leam Méndez</td><td>5.66 en 20.2 inn.</td><td><b>Herlis Rodríguez</b></td></tr>
+            <tr><td>Leones</td><td>Ángel Obando</td><td>No lanzó</td><td><b>Jesús Tinoco</b></td></tr>
+            <tr><td>Leones</td><td>Kevin Valdez</td><td>9.00 en 13.0 inn.</td><td><b>Saúl Terán</b></td></tr>
+            <tr><td>Leones</td><td>Cole Ayers</td><td>11.12 en 5.2 inn.</td><td><b>Carlos Mendoza</b></td></tr>
+            <tr><td>Tigres</td><td>Beau Philip</td><td>4.91 en 11.0 inn.</td><td><b>Enderson Franco</b></td></tr>
+            <tr><td>Tigres</td><td>Zach Willeman</td><td>5.73 en 22.0 inn.</td><td><b>Gabriel Rincones Jr.</b></td></tr>
+            <tr><td>Águilas</td><td>Nick Fanti</td><td>1.50 en 12.0 inn.</td><td><b>Leonard García</b></td></tr>
+            <tr><td>Águilas</td><td>Angelo Cabral</td><td>3.09 en 11.2 inn.</td><td><b>Eliezer Alfonzo</b></td></tr>
+            <tr><td>Águilas</td><td>Clay Helvey</td><td>5.40 en 11.2 inn.</td><td><b>Darién Núñez</b></td></tr>
+            <tr><td>Tiburones</td><td>Triston McKenzie</td><td>3.00 en 3.0 inn.</td><td><b>Gabriel Ynoa</b></td></tr>
+            <tr><td>Tiburones</td><td>Leonardo Taveras</td><td>0.00 en 1.0 inn.</td><td><b>Carlos Pérez</b></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="lv-sub-h">Los que nadie llamó</h3>
+        <p>En las listas quedaron nombres de peso. Moisés Gómez y Ángel Reyes dieron 12 jonrones cada uno. Romer Cuadrado bateó .307 con diez, los mismos que Renato Núñez. Tampoco salieron Orlando Arcia ni Francisco Álvarez.</p>
+        <p>Todavía pueden jugar en enero. La <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">cláusula 6.04.3</a> deja que los criollos no escogidos firmen como refuerzos importados en otra liga cuando pasen 48 horas del draft. Las listas también sirven de reserva: si un equipo de Grandes Ligas reclama a un refuerzo, el reemplazo tiene que salir de ahí.</p>
+
+        <h3 class="lv-sub-h">El sábado se canta playball</h3>
+        <p>El Round Robin comienza el sábado 2 de enero: 16 juegos por equipo y dos boletos para la final, que arranca el 23. Al cierre de esta nota, la liga no había publicado el calendario.</p>
+        <p>Odor y González, los dos nombres que quería Zulia, van a verse cuatro veces, uno en cada dugout. En la ronda que terminó, Odor le bateó .440 a Águilas y González le bateó .393 a Tigres.</p>
+
+        <p class="lv-nota-src"><b>Fuentes:</b> <a href="https://lvbp.com/noticias/felipe-rivero-fue-el-primer-seleccionado-en-el-draft-de-adiciones-y-sustituciones/" target="_blank" rel="noopener">Prensa LVBP</a> (los movimientos y las declaraciones de los gerentes), la <a href="https://x.com/LVBP_Oficial/status/2138677795349741605" target="_blank" rel="noopener">cuenta oficial de la liga</a>, <a href="https://lvbp.com/condiciones/" target="_blank" rel="noopener">Condiciones del Campeonato 2026-2027</a> (cláusula 6.04), <a href="https://elemergente.com/2026/12/finaliza-el-draft-de-adiciones-y-sustituciones-asi-se-reforzaron-los-clasificados-al-round-robin.html" target="_blank" rel="noopener">El Emergente</a>, <a href="https://www.liderendeportes.com/baseball/lvbp/lvbp-realizo-el-draft-para-el-round-robin/" target="_blank" rel="noopener">Líder en Deportes</a>, <a href="https://eldiario.com/2026/12/31/draft-lvbp-2026-2027/" target="_blank" rel="noopener">El Diario</a>, <a href="https://meridiano.net/beisbol/beisbol-venezolano/draft-lvbp-refuerzos-y-sustituciones-de-cada-equipo-para-el-round-robin-20261231111700" target="_blank" rel="noopener">Meridiano</a>, <a href="https://lapatilla.com/2026/12/28/bravos-se-despidieron-a-lo-grande-con-blanqueo-de-alfonso-hernandez/" target="_blank" rel="noopener">La Patilla</a> y el periodista <a href="https://x.com/CarlosValmore" target="_blank" rel="noopener">Carlos Valmore</a> en X. Los números de equipos y peloteros son de la ronda eliminatoria y salen de la base de datos de MLB.</p>
+      </div>
+    </div>
+    <div class="lv-credit"><a class="lv-ig-t" href="https://www.instagram.com/lvbpendatos/" target="_blank" rel="noopener"><i class="lv-ig-i" aria-hidden="true"></i><span>Síguenos en Instagram <b>@lvbpendatos</b></span></a><span class="lv-logo lv-logo-mark" role="img" aria-label="GR Creative"></span></div>
+  </article>  <article class="lv-card lv-nota" id="noticia-protesta-magallanes" data-enlace="protesta-sin-lugar" lang="es-VE">
     <header class="lv-nota-head">
       <figure class="lv-nota-foto"><img src="foto-protesta-magallanes.webp" width="1080" height="810" alt="Los logos de Magallanes y Tiburones con el 2-4 del Comodín y un sello que dice Protesta sin lugar" decoding="async"><figcaption>Gráfica: GR Creative.</figcaption></figure>
       <div class="lv-nota-tx">

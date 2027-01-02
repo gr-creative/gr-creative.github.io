@@ -162,6 +162,18 @@
   .lv-run { font-size: 20px; font-weight: 700; color: var(--color-fg-muted); }
   .lv-run.lv-won { color: var(--color-fg); }
   .lv-he { font-size: 14px; color: var(--color-fg-muted); }
+  /* Marcador del Comodín: el resultado, en grande */
+  .lv-mk { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 22px clamp(10px, 3cqi, 24px); border-radius: 18px; color: #fff; background: var(--lv-hero-bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lv-mk p { margin: 0; }
+  .lv-mk-g { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px clamp(8px, 3cqi, 24px); width: 100%; max-width: 720px; min-height: 130px; }
+  .lv-mk-t { display: grid; justify-items: center; gap: 4px; min-width: 0; font-size: 13px; line-height: 1.4; text-wrap: balance; color: var(--lv-on-dark-2); }
+  .lv-mk-t .lv-ico { box-sizing: border-box; width: clamp(64px, 11cqi, 92px); height: clamp(64px, 11cqi, 92px); padding: 9px; border-radius: 50%; background: #fff; object-fit: contain; }
+  .lv-mk-t b { margin-top: 4px; font-family: var(--lv-cond); font-stretch: condensed; font-size: clamp(13px, 4.7cqi, 28px); line-height: 1.1; text-transform: uppercase; color: #fff; }
+  .lv-mk-s { display: flex; align-items: center; gap: .18em; font-family: var(--lv-numf); font-size: clamp(38px, 12.5cqi, 116px); font-weight: 700; line-height: 1; color: var(--lv-on-dark-3); }
+  .lv-mk-s i { width: .22em; height: .06em; background: var(--lv-red); }
+  .lv-mk-s .lv-won { color: var(--lv-yellow); }
+  .lv-mk .lv-mk-h { font-size: clamp(18px, 2.8cqi, 23px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+  .lv-mk-l { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; font-size: var(--cds-font-size-caption); line-height: 1.5; color: var(--lv-on-dark-2); }
   .lv-pitch { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
   .lv-changes { display: grid; gap: 10px; border-top: 1px solid var(--color-border-line); padding-top: 10px; }
   .lv-change { display: flex; align-items: center; gap: 9px; min-height: 34px; }
@@ -682,7 +694,14 @@
   <section class="lv-card" id="serie-comodin">
     <h2 class="lv-h2">Serie del Comodín</h2>
     <div class="lv-cat lv-solo-fin">
-      <p class="lv-desc">Tiburones (5.º) venció 4-2 a Magallanes (6.º) el martes 29 de diciembre en el Estadio Universitario de Caracas. Al quinto le bastaba una victoria, así que la serie terminó en un juego y Tiburones completa los cinco del Round Robin, que empieza el 2 de enero.</p>
+      <div class="lv-mk" id="comodin-resultado">
+        <p class="lv-kicker">Resultado final</p>
+        <div class="lv-mk-g dash-skeleton" data-draw="comodin-marcador"></div>
+        <p class="lv-mk-h">Tiburones gana la serie y completa los cinco del Round Robin</p>
+        <p class="lv-mk-l" data-draw="comodin-lanzadores"></p>
+        <p class="lv-mk-l"><span>Martes 29/12/2026</span><span>Estadio Universitario, Caracas</span></p>
+      </div>
+      <p class="lv-desc">Al quinto le bastaba una victoria, así que la serie terminó en un juego.</p>
       <p class="lv-aviso lv-solo-fin"><b>El 4-2 queda firme.</b> La LVBP declaró sin lugar la protesta de Magallanes por la inscripción de Maikel García. <a href="#noticia-protesta-magallanes">La decisión y el caso completo</a>.</p>
       <div class="lv-grid2">
         <div id="comodin-comparan-box">
@@ -3180,6 +3199,33 @@
       });
       card.appendChild(ch);
       el.appendChild(card);
+    });
+  });
+
+  // ---- Serie del Comodín: el marcador en grande (visitante a la izquierda)
+  dash.draw('comodin-marcador', function (el) {
+    var d = dash.data('resultados');
+    if (!lv.ready(el, d)) return;
+    var s = h('div', 'lv-mk-s');
+    el.replaceChildren();
+    d.data.slice(0, 2).forEach(function (r, i) {
+      var t = h('div', 'lv-mk-t');
+      t.appendChild(lv.logoImg(r.equipo, 92));
+      t.appendChild(h('b', null, r.equipo));
+      t.appendChild(h('span', null, r.puesto + '.º · ' + r.record));
+      t.appendChild(h('span', null, r.hits + ' hits, ' + r.errores + (r.errores === 1 ? ' error' : ' errores')));
+      if (i) s.appendChild(h('i'));
+      s.appendChild(h('span', r.gano ? 'lv-won' : null, r.carreras));
+      el.appendChild(t);
+      if (!i) el.appendChild(s);
+    });
+  });
+  dash.draw('comodin-lanzadores', function (el) {
+    var d = dash.data('resultados'), a = d.status === 'ok' && d.data[0];
+    if (!a) return;
+    el.replaceChildren();
+    [['Ganador', a.ganador], ['Perdedor', a.perdedor], ['Salvado', a.salvado]].forEach(function (q) {
+      if (q[1]) el.appendChild(h('span', null, q[0] + ': ' + q[1]));
     });
   });
 
